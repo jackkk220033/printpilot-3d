@@ -364,6 +364,8 @@ if(!configOK){
         id:String(p.id||'').slice(0,160),shopId:String(p.shopId||'').slice(0,32),
         name:String(p.name||'Sans nom').slice(0,160),category:String(p.category||'').slice(0,90),
         colors:String(p.colors||'').slice(0,140),price:Math.max(0,Number(p.price)||0),
+        // Temps de fabrication par unité (jours Excel). Jamais calculé à partir d'une vente.
+        printMinutes:Number.isFinite(Number(p.timeDays))&&Number(p.timeDays)>0?Math.round(Number(p.timeDays)*1440):null,
         stock:Math.max(0,Math.floor(Number(p.stock)||0))
       }));
       if(products.length>450)throw Error('Catalogue trop grand : maximum 450 variantes dans cette version.');

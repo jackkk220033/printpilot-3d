@@ -9,11 +9,15 @@ let boutiqueTab="home",cart=[],deliveries=[],receipts=[],planning=[],planningIma
 const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const photoId=key=>Array.from(new TextEncoder().encode(key),b=>b.toString(16).padStart(2,'0')).join('');
 const cad=v=>new Intl.NumberFormat('fr-CA',{style:'currency',currency:'CAD'}).format(v||0);
+// Durée unitaire provenant de la fiche produit JJ3D (pas le temps de livraison).
+const printDuration=minutes=>{const n=Number(minutes);if(!Number.isFinite(n)||n<=0)return 'Non renseigné';const total=Math.round(n),h=Math.floor(total/60),m=total%60;return h&&m?`${h} h ${String(m).padStart(2,'0')} min`:h?`${h} h`:`${m} min`;};
+const printDurationCard=p=>Number(p.printMinutes)>0?`<p class="sub jj-print-time">⏱ Impression : ${escapeHTML(printDuration(p.printMinutes))} / unité</p>`:'';
+
 function render(){
  const q=$('search').value.trim().toLocaleLowerCase('fr');const cat=$('category').value;const avail=$('availability').value;
  const list=products.filter(p=>(!onlyNew||isNew(p))&&(!cat||p.category===cat)&&(avail!=='instock'||p.stock>0)&&[p.name,p.colors,p.shopId,p.id,p.category].join(' ').toLocaleLowerCase('fr').includes(q));
  $('result-count').textContent=list.length+' produit(s)';$('empty').hidden=Boolean(list.length);
- $('cards').innerHTML=list.map(p=>`<article class="product"><button type="button" class="product-open" data-open-product="${escapeHTML(p.id)}" aria-label="Voir ${escapeHTML(p.name)} en détail"><div class="photo" data-photo="${escapeHTML(p.id)}">▧</div><div class="details">${isNew(p)?'<span class="new-product-pill">🆕 NOUVEAU</span>':''}<h3>${escapeHTML(p.name)}</h3><div class="price">${cad(p.price)}</div><p class="sub">#${escapeHTML(p.shopId)} · ${escapeHTML(p.category||'Autre')}</p><p class="sub">${escapeHTML(p.colors||'')}</p><span class="stock ${p.stock>0?'':'zero'}">${p.stock>0?p.stock+' disponible(s)':'Épuisé'}</span></div></button></article>`).join('');
+ $('cards').innerHTML=list.map(p=>`<article class="product"><button type="button" class="product-open" data-open-product="${escapeHTML(p.id)}" aria-label="Voir ${escapeHTML(p.name)} en détail"><div class="photo" data-photo="${escapeHTML(p.id)}">▧</div><div class="details">${isNew(p)?'<span class="new-product-pill">🆕 NOUVEAU</span>':''}<h3>${escapeHTML(p.name)}</h3><div class="price">${cad(p.price)}</div><p class="sub">#${escapeHTML(p.shopId)} · ${escapeHTML(p.category||'Autre')}</p><p class="sub">${escapeHTML(p.colors||'')}</p>${printDurationCard(p)}<span class="stock ${p.stock>0?'':'zero'}">${p.stock>0?p.stock+' disponible(s)':'Épuisé'}</span></div></button></article>`).join('');
  for(const element of document.querySelectorAll('[data-photo]')){
   const pId=element.dataset.photo;if(images.has(pId)){const img=document.createElement('img');img.src=images.get(pId);img.alt='Photo de '+(products.find(p=>p.id===pId)?.name||'produit');img.loading='lazy';element.replaceChildren(img);}
  }
@@ -56,6 +60,7 @@ function openProduct(id){
  $('detail-excel-id').textContent=p.id||'—';
  $('detail-category').textContent=p.category||'—';
  $('detail-colors').textContent=p.colors||'—';
+ $('detail-print-time').textContent=printDuration(p.printMinutes);
  const wrap=$('detail-photo');wrap.replaceChildren();
  if(images.has(id)){const im=document.createElement('img');im.src=images.get(id);im.alt='Photo de '+p.name;wrap.append(im);}else wrap.textContent='Aucune photo disponible';
  const quick=$('jj-quick-qty');if(quick)quick.value='1';if($('jj-quick-note'))$('jj-quick-note').value='';if($('jj-quick-status'))$('jj-quick-status').textContent='';const f=$('product-note-form');f.reset();f.querySelector('.send-status').textContent='';$('product-dialog').showModal();
@@ -65,7 +70,7 @@ function setBoutiqueTab(next){if(!['home','catalogue','orders','planning','speci
 $('boutique-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-btab]');if(b)setBoutiqueTab(b.dataset.btab);});document.querySelectorAll('.jj-pro-actions [data-btab]').forEach(b=>b.addEventListener('click',()=>setBoutiqueTab(b.dataset.btab))); 
 function updateOrderOptions(){const select=$('order-product');if(!select)return;const previous=select.value;select.replaceChildren(...products.map(p=>new Option(`${p.name} — ${p.colors||''} (#${p.shopId||'—'})`,p.id)));if(products.some(p=>p.id===previous))select.value=previous;}
 function renderCart(){const el=$('order-cart');$('order-count').textContent=`(${cart.reduce((a,x)=>a+x.quantity,0)} unités)`;el.innerHTML=cart.length?cart.map((item,i)=>`<div class="cart-row"><div><strong>${escapeHTML(item.name)}</strong><small> ${escapeHTML(item.colors||'')} · ${item.quantity} unité(s)</small></div><button type="button" data-remove-cart="${i}" aria-label="Retirer">✕</button></div>`).join(''):'<p class="sub">Aucun produit ajouté.</p>';$('order-send').disabled=cart.length===0;}
-// v4.11.75 Boutique PRO — toutes les déclarations utilisent la collection requests existante.
+// v4.11.76 Boutique PRO — toutes les déclarations utilisent la collection requests existante.
 // Le registre officiel reste privé à l'Atelier. L'historique sur cet appareil confirme seulement les envois.
 let cashCart=[];
 const localHistoryKey=()=>`jj3d-boutique-envois-v4.11.72:${owner}:${current?.uid||'anon'}`;
@@ -169,6 +174,7 @@ function updateBoutiqueAlerts(){const notices=[];const ready=planning.filter(p=>
  const el=$('jj-boutique-alerts');if(!el)return;el.hidden=!notices.length;el.textContent=notices.join(' · ');
 }
 const etaDate=v=>v&&Number.isFinite(Date.parse(v))?new Date(v).toLocaleString('fr-CA',{dateStyle:'medium',timeStyle:'short'}):null;
+const planningDuration=x=>Number(x.minutes)>0?'⏱ Durée prévue : '+printDuration(x.minutes):'';
 const planningDates=x=>x.estimatedEnd?`🕒 Début estimé : ${etaDate(x.estimatedStart)} · Fin estimée : ${etaDate(x.estimatedEnd)}`:'Durée / heure estimée à préciser';
 const planningStates={todo:'En attente',doing:'En impression',paused:'En pause',done:'Terminé',failed:'Échec'};
 function displayPlanningPhoto(id,src){
@@ -186,7 +192,7 @@ async function fetchPlanningPhoto(id){
 function renderPlanning(){
  const section=boutiqueTab==='special'?'special':'planning';const target=$(section==='special'?'special-planning-cards':'planning-cards');const visible=planning.filter(x=>section==='special'?x.kind==='custom':x.kind==='boutique');$(section==='special'?'special-planning-empty':'planning-empty').hidden=visible.length>0;
  // Même carte et mêmes classes que le catalogue, avec les informations de planification.
- target.innerHTML=visible.map(x=>`<article class="product"><button type="button" class="product-open" data-open-planning="${escapeHTML(x.id)}" aria-label="Voir ${escapeHTML(x.name)} en détail"><div class="photo" data-planning-photo="${escapeHTML(x.id)}">${x.hasPhoto?'Chargement de la photo…':'▧'}</div><div class="details"><h3>${escapeHTML(x.name)}</h3><p class="sub planning-card-status">${escapeHTML(planningStates[x.status]||'En attente')}</p><p class="sub">${Number(x.quantity)||1} unité(s)</p><p class="sub jj-planning-dates">${escapeHTML(planningDates(x))}</p></div></button></article>`).join('');
+ target.innerHTML=visible.map(x=>`<article class="product"><button type="button" class="product-open" data-open-planning="${escapeHTML(x.id)}" aria-label="Voir ${escapeHTML(x.name)} en détail"><div class="photo" data-planning-photo="${escapeHTML(x.id)}">${x.hasPhoto?'Chargement de la photo…':'▧'}</div><div class="details"><h3>${escapeHTML(x.name)}</h3><p class="sub planning-card-status">${escapeHTML(planningStates[x.status]||'En attente')}</p><p class="sub">${Number(x.quantity)||1} unité(s)</p>${planningDuration(x)?`<p class="sub jj-print-time">${escapeHTML(planningDuration(x))}</p>`:''}<p class="sub jj-planning-dates">${escapeHTML(planningDates(x))}</p></div></button></article>`).join('');
  for(const x of visible.filter(x=>x.hasPhoto)){
   if(planningImages.has(x.id)){displayPlanningPhoto(x.id,planningImages.get(x.id));continue;}
   fetchPlanningPhoto(x.id).then(src=>{if(!src){const el=[...target.querySelectorAll('[data-planning-photo]')].find(e=>e.dataset.planningPhoto===x.id);if(el)el.textContent='🖨';}}).catch(()=>{const el=[...target.querySelectorAll('[data-planning-photo]')].find(e=>e.dataset.planningPhoto===x.id);if(el)el.textContent='🖨';});
@@ -198,7 +204,7 @@ async function openPlanning(id){
  $('planning-detail-name').textContent=x.name||'Projet';
  $('planning-detail-status').textContent=planningStates[x.status]||'En attente';
  $('planning-detail-qty').textContent=(Number(x.quantity)||1)+' unité(s) prévues';
- $('planning-detail-note').textContent=(x.note||'Aucune précision ajoutée.')+' · '+planningDates(x)+' · Imprimante : '+(x.printer||'À préciser');
+ $('planning-detail-note').textContent=(x.note||'Aucune précision ajoutée.')+' · '+(planningDuration(x)?planningDuration(x)+' · ':'')+planningDates(x)+' · Imprimante : '+(x.printer||'À préciser');
  const photo=$('planning-detail-photo');photo.replaceChildren();
  if(planningImages.has(id)){const im=document.createElement('img');im.src=planningImages.get(id);im.alt='Capture du projet en grand';photo.replaceChildren(im);}
  else{photo.textContent=x.hasPhoto?'Chargement de la capture…':'Aucune photo disponible';}
@@ -248,7 +254,7 @@ async function sendNote(form,product){
  }catch(err){status.classList.add('error');status.textContent='Envoi impossible : '+(err.code||err.message)+'. Ton texte n’a pas été supprimé.';console.error('Message Boutique:',err);}
  finally{button.disabled=false;}
 }
-// v4.11.75 — Le QR ouvre déjà la bonne fiche : déclaration de vente en un geste.
+// v4.11.76 — Le QR ouvre déjà la bonne fiche : déclaration de vente en un geste.
 // Uniquement une demande Firestore; aucune modification directe du stock, aucun doublon dans le grand livre.
 $('jj-quick-sold')?.addEventListener('click',async()=>{
  const b=$('jj-quick-sold'),el=$('jj-quick-status'),p=products.find(x=>x.id===selectedProductId);
