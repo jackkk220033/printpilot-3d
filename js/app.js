@@ -385,8 +385,113 @@
   if(!persistExtras(next)){notify('Impossible de sauvegarder les couleurs.',true);return;}
   render();notify('✓ Couleurs des sets #20–22 mises à jour. Modifie ensuite leurs ID individuels avec Modifier.');
  }
- function productMaterialRow(rollId='',grams=''){
-  return `<div class="usage-line product-material-line"><select class="product-roll" aria-label="Bobine pour ce produit"><option value="">Choisir une bobine…</option>${rollId&&!rolls.some(r=>r.id===rollId||r.code===rollId)?`<option value="${esc(rollId)}" selected>Référence historique : ${esc(rollId)}</option>`:''}${rolls.filter(r=>safeNum(r.remaining)>0||r.id===rollId).map(r=>`<option value="${esc(r.id)}" ${r.id===rollId?'selected':''}>${esc(r.brand)} — ${esc(r.color)} (${esc(r.code||r.id)})</option>`).join('')}</select><input type="number" class="product-grams" aria-label="Grammes par unité" min="0.1" step="0.1" placeholder="Grammes" value="${esc(grams)}"><button type="button" class="secondary-btn product-remove-material" aria-label="Retirer">×</button></div>`;
+ // v4.11.75 — Les couleurs restent liées aux vraies bobines de l'inventaire.
+ // Aucun nouvel identifiant de filament n'est sauvegardé dans les historiques existants.
+ function filamentKey(text){return String(text||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLocaleLowerCase('fr-CA').replace(/\s+/g,' ');}
+ function filamentColorKey(text){const v=filamentKey(text);return ({white:'blanc',black:'noir',blue:'bleu',red:'rouge',green:'vert',grey:'gris',gray:'gris',yellow:'jaune',orange:'orange',pink:'rose',purple:'mauve',brown:'brun',gold:'or',silver:'argent'}[v]||v);}
+ function filamentChoices(items,selected='',empty='',normalizer=filamentKey){
+  const unique=new Map();items.filter(Boolean).forEach(v=>{const key=normalizer(v);if(key&&!unique.has(key))unique.set(key,String(v));});
+  if(selected&&!unique.has(normalizer(selected)))unique.set(normalizer(selected),String(selected));
+  return `<option value="">${esc(empty)}</option>`+[...unique.values()].sort((a,b)=>a.localeCompare(b,'fr')).map(value=>`<option value="${esc(value)}" ${normalizer(value)===normalizer(selected)?'selected':''}>${esc(value)}</option>`).join('');
+ }
+ function filamentLine(kind,rollId='',grams='',selection=null){
+  const legacy=rolls.find(r=>r.id===rollId||r.code===rollId);
+  const manual=Boolean(rollId&&!selection&&(kind!=='product'||!legacy));
+  const color=selection?.color??legacy?.color??'';
+  const brand=selection?.brand??''; // Par défaut : toute marque, même si le produit historique pointe sur une bobine.
+  const material=selection?.material??legacy?.material??'';
+  const prefix=kind==='product'?'product':kind==='off'?'off':'usage';
+  const qtyClass=kind==='product'?'product-grams':kind==='off'?'off-grams':'usage-grams';
+  const rowClass=kind==='product'?'usage-line product-material-line':kind==='off'?'pp-off-line':'usage-line';
+  const options=rolls.filter(r=>safeNum(r.remaining)>0||r.id===rollId).map(r=>`<option value="${esc(r.id)}" ${r.id===rollId?'selected':''}>${esc(r.brand)} — ${esc(r.color)} (${esc(r.code||r.id)}) · ${number(r.remaining,1)} g</option>`).join('');
+  const historical=rollId&&!rolls.some(r=>r.id===rollId||r.code===rollId)?`<option value="${esc(rollId)}" selected>Référence historique : ${esc(rollId)}</option>`:'';
+  const removeClass=kind==='product'?'product-remove-material':kind==='off'?'off-remove':'usage-remove';
+  return `<div class="${rowClass} jj-auto-filament-line" data-filament-kind="${kind}">
+  <div class="jj-filament-fields">
+    <label class="jj-filament-field">Couleur
+      <select class="jj-filament-color" aria-label="Couleur du filament">
+        ${filamentChoices(rolls.filter(r=>safeNum(r.remaining)>0).map(r=>r.color),color,'Choisir une couleur…',filamentColorKey)}
+        <option value="__manual__" ${manual?'selected':''}>⚙ Bobine précise…</option>
+      </select>
+    </label>
+    <label class="jj-filament-field jj-filament-brand-field" ${manual?'hidden':''}>Marque (facultatif)
+      <select class="jj-filament-brand" aria-label="Marque facultative">${filamentChoices(rolls.filter(r=>safeNum(r.remaining)>0).map(r=>r.brand),brand,'Toutes les marques')}</select>
+    </label>
+    <label class="jj-filament-field jj-filament-material-field" ${manual?'hidden':''}>Type de plastique
+      <select class="jj-filament-material" aria-label="Type de filament">${filamentChoices(rolls.filter(r=>safeNum(r.remaining)>0).map(r=>r.material),material,'Choisir un type…')}</select>
+    </label>
+    <label class="jj-filament-field jj-filament-manual-field" ${manual?'':'hidden'}>Bobine précise
+      <select class="${prefix}-roll jj-filament-manual" aria-label="Bobine spécifique"><option value="">Choisir une bobine…</option>${historical}${options}</select>
+    </label>
+  </div>
+  <label class="jj-filament-field jj-filament-quantity-field">Grammes
+   <input type="number" class="${qtyClass}" aria-label="Grammes" min="0.001" step="0.001" placeholder="Grammes" value="${esc(grams)}" required>
+  </label>
+  <button type="button" class="secondary-btn ${removeClass}" title="Retirer cette ligne">×</button>
+  <small class="jj-filament-auto-note">${manual?'Bobine sélectionnée manuellement.':'JJ3D choisira les bobines disponibles lors de l’enregistrement.'}</small>
+  </div>`;
+ }
+ function productMaterialRow(rollId='',grams='',selection=null){return filamentLine('product',rollId,grams,selection);}
+ // Calcul sans effet de bord; rembourse l’ancienne impression pour permettre sa modification.
+ function resolveFilamentRows(container,kind,existing=null){
+  const rows=[...document.querySelectorAll(`#${container} .jj-auto-filament-line`)].filter(row=>kind!=='product'||row.querySelector('.product-grams').value.trim()||row.querySelector('.jj-filament-color').value);
+  if(!rows.length)return {error:'Ajoute au moins une ligne de filament.',usage:[]};
+  const available=new Map(rolls.map(r=>[r.id,kind==='product'?Infinity:safeNum(r.remaining)]));
+  if(existing)for(const u of existing.usage||[])available.set(u.rollId,(available.get(u.rollId)||0)+safeNum(u.grams));
+  const allocations=new Map();
+  for(const row of rows){
+   const amountInput=row.querySelector(kind==='product'?'.product-grams':kind==='off'?'.off-grams':'.usage-grams');
+   const amount=Number(amountInput.value);
+   if(!amountInput.value||!Number.isFinite(amount)||amount<=0)return {error:'Entre un nombre de grammes positif pour chaque couleur.',usage:[]};
+   const color=row.querySelector('.jj-filament-color')?.value||'';
+   let candidates=[];
+   if(color==='__manual__'){
+    const id=row.querySelector('.jj-filament-manual')?.value;
+    candidates=rolls.filter(r=>r.id===id);
+    if(!candidates.length)return {error:'Sélectionne une bobine précise valide.',usage:[]};
+   }else{
+    const brand=row.querySelector('.jj-filament-brand')?.value||'';
+    const material=row.querySelector('.jj-filament-material')?.value||'';
+    if(!color||!material)return {error:'Choisis une couleur et un type de plastique pour chaque ligne.',usage:[]};
+    candidates=rolls.filter(r=>filamentColorKey(r.color)===filamentColorKey(color)&&filamentKey(r.material)===filamentKey(material)&&(!brand||filamentKey(r.brand)===filamentKey(brand)));
+    if(!candidates.length)return {error:`Aucune bobine ${color} ${material}${brand?' ('+brand+')':''} dans l’inventaire.`,usage:[]};
+   }
+   // Respecter l'ordre des bobines déjà enregistrées : terminer la première avant d'en ouvrir une autre.
+   let missing=Math.round(amount*1000)/1000;
+   for(const r of candidates){
+    if(missing<=0.0000001)break;
+    const take=Math.min(missing,Math.max(0,available.get(r.id)||0));
+    if(take<=0)continue;
+    allocations.set(r.id,(allocations.get(r.id)||0)+take);
+    available.set(r.id,(available.get(r.id)||0)-take);
+    missing=Math.round((missing-take)*1000)/1000;
+   }
+   if(missing>0.0000001)return {error:`Stock insuffisant pour ${color==='__manual__'?candidates[0].color:color} : il manque ${number(missing,3)} g. Aucune bobine n’a été modifiée.`,usage:[]};
+  }
+  return {usage:[...allocations].map(([rollId,grams])=>({rollId,grams:Math.round(grams*1000)/1000})),error:''};
+ }
+ function productMaterialLines(){
+  const active=[...document.querySelectorAll('#product-material-lines .product-material-line')].filter(row=>row.querySelector('.product-grams').value.trim());
+  if(!active.length)return {error:'',materials:[]};
+  const result=resolveFilamentRows('product-material-lines','product');
+  return result.error?{error:result.error,materials:[]}:{error:'',materials:result.usage.map(u=>({id:u.rollId,grams:u.grams,raw:String(u.grams)}))};
+ }
+ function refreshFilamentRow(row){
+  const manual=row.querySelector('.jj-filament-color')?.value==='__manual__';
+  row.querySelector('.jj-filament-manual-field').hidden=!manual;
+  row.querySelector('.jj-filament-brand-field').hidden=manual;
+  row.querySelector('.jj-filament-material-field').hidden=manual;
+  const info=row.querySelector('.jj-filament-auto-note');if(info)info.textContent=manual?'Bobine sélectionnée manuellement.':'JJ3D choisira les bobines disponibles lors de l’enregistrement.';
+  if(!manual){
+   const color=row.querySelector('.jj-filament-color').value;
+   const brand=row.querySelector('.jj-filament-brand');const material=row.querySelector('.jj-filament-material');
+   const candidates=rolls.filter(r=>safeNum(r.remaining)>0&&filamentColorKey(r.color)===filamentColorKey(color));
+   const keepBrand=candidates.some(r=>filamentKey(r.brand)===filamentKey(brand.value))?brand.value:'';
+   const keepMaterial=candidates.some(r=>filamentKey(r.material)===filamentKey(material.value))?material.value:'';
+   brand.innerHTML=filamentChoices(candidates.map(r=>r.brand),keepBrand,'Toutes les marques');
+   const brandFiltered=keepBrand?candidates.filter(r=>filamentKey(r.brand)===filamentKey(keepBrand)):candidates;
+   material.innerHTML=filamentChoices(brandFiltered.map(r=>r.material),brandFiltered.some(r=>filamentKey(r.material)===filamentKey(keepMaterial))?keepMaterial:brandFiltered[0]?.material||'','Choisir un type…');
+  }
  }
  // Composants : coût par unité sur la fiche Produit, déduction réelle dans Impressions.
  function hardwareRow(kind,id='',quantity=''){
@@ -408,10 +513,10 @@
   updatePrintCreationCost();
  }
  let newProductPhotoDraft=null;
- function productMaterialLines(){return [...document.querySelectorAll('#product-material-lines .product-material-line')].map(line=>({id:line.querySelector('.product-roll').value, grams:Number(line.querySelector('.product-grams').value),raw:line.querySelector('.product-grams').value}));}
+
  function productMaterialCost(materials){return materials.reduce((sum,m)=>{const r=rolls.find(x=>x.id===m.id||x.code===m.id);return sum+(r&&Number(r.initial)>0?Number(m.grams)*safeNum(r.price)/Number(r.initial):0);},0);}
  function updateProductCost(){
-  const f=document.getElementById('product-form');const lines=productMaterialLines().filter(m=>m.id&&m.raw!==''&&m.grams>0);
+  const f=document.getElementById('product-form');const lines=productMaterialLines().materials.filter(m=>m.id&&m.raw!==''&&m.grams>0);
   const filamentCost=productMaterialCost(lines),hardwarePerUnit=hardwareCost(getHardwareLines('product-hardware-lines').filter(x=>x.id&&x.raw)),otherCost=Number(f.elements.namedItem('otherCost').value)||0,price=Number(f.elements.namedItem('price').value)||0,rate=Number(f.elements.namedItem('commissionRate').value)||0;
   const hours=Number(f.elements.namedItem('hours').value)||0,mins=Number(f.elements.namedItem('mins').value)||0,hourlyRate=Number(f.elements.namedItem('hourlyRate').value)||0;
   const timeCharge=Math.max(0,hours+mins/60)*Math.max(0,hourlyRate);
@@ -496,7 +601,7 @@
  }
  function saveProduct(event){
   event.preventDefault();const f=event.currentTarget,raw=Object.fromEntries(new FormData(f)),err=document.getElementById('product-form-error');err.textContent='';
-  const name=String(raw.name||'').trim(),originalId=String(raw.originalId||''),originalShopId=String(raw.originalShopId||''),id=String(raw.id||'').trim()||originalId||'PROD-'+Date.now().toString(36).toUpperCase(),materialsRaw=productMaterialLines();
+  const name=String(raw.name||'').trim(),originalId=String(raw.originalId||''),originalShopId=String(raw.originalShopId||''),id=String(raw.id||'').trim()||originalId||'PROD-'+Date.now().toString(36).toUpperCase(),resolvedMaterials=productMaterialLines(),materialsRaw=resolvedMaterials.materials;
   const stock=Number(raw.stock),hours=Number(raw.hours),mins=Number(raw.mins),other=Number(raw.otherCost),price=Number(raw.price),rate=Number(raw.commissionRate),hourlyRate=Number(raw.hourlyRate);
   if(!name||!Number.isInteger(stock)||stock<0||!Number.isInteger(hours)||hours<0||!Number.isInteger(mins)||mins<0||mins>59||![other,price,rate,hourlyRate].every(Number.isFinite)||other<0||price<0||hourlyRate<0||rate<0||rate>100){err.textContent='Vérifie le nom, les durées (minutes 0–59), la quantité, le prix et les coûts.';return;}
   if(extras.products.some(p=>p.id===id&&String(p.shopId)!==originalShopId)){err.textContent='Cet ID est déjà utilisé par une autre variante. Choisis un ID unique.';return;}
@@ -508,7 +613,7 @@
     const linkedOff=(extras.nonCommercial||[]).some(v=>v.originProductId===originalId);
     if(linkedPrints||linkedSales||linkedOff){err.textContent='Cet ID est utilisé dans une impression, une vente ou un historique. Renommage bloqué pour préserver les liens.';return;}
   }
-  if(materialsRaw.some(m=>(m.id&&!m.raw)||(!m.id&&m.raw)||(m.id&&(!Number.isFinite(m.grams)||m.grams<=0)))){err.textContent='Sélectionne une bobine et des grammes positifs pour chaque ligne utilisée.';return;}
+  if(resolvedMaterials.error){err.textContent=resolvedMaterials.error;return;}
   const hardwareRaw=getHardwareLines('product-hardware-lines');if(!hardwareLinesValid(hardwareRaw)){err.textContent='Vérifie le composant et sa quantité entière par unité.';return;}const hardware=hardwareRaw.filter(h=>h.id).map(h=>({id:h.id,quantity:h.quantity}));
   const materials=materialsRaw.filter(m=>m.id&&m.grams>0).map(m=>({id:rolls.find(r=>r.id===m.id)?.code||m.id,grams:m.grams}));
   const unchangedMaterials=prev&&JSON.stringify(materials)===JSON.stringify(prev.materials||[]);const filamentCost=unchangedMaterials?safeNum(prev.filamentCost):productMaterialCost(materials),printTimeCost=(hours+mins/60)*hourlyRate,unitCost=filamentCost+hardwareCost(hardware)+other;
@@ -568,7 +673,7 @@
  function activeSales(){return extras.sales.filter(s=>!['cancelled','duplicate'].includes(s.status));}
  function salePrice(s){return safeNum(s.unitPrice);}
  function saleSummary(s){return {gross:activeSales().reduce((a,v)=>a+safeNum(v.gross),0),profit:activeSales().reduce((a,v)=>a+safeNum(v.profit),0)};}
- // v4.11.74 — CRM à lecture seule. Une fiche est une vue recalculée depuis les commandes
+ // v4.11.75 — CRM à lecture seule. Une fiche est une vue recalculée depuis les commandes
  // et les factures, non une seconde copie de données personnelles à synchroniser.
  let jjClientSearch='';
  let jjClientFocus='';
@@ -854,20 +959,17 @@
   const lines=document.getElementById('usage-lines');
   const rows=Array.isArray(p?.materials)?p.materials.filter(m=>safeNum(m.grams)>0):[];
   const box=document.getElementById('usage-excel-hint');
-  if(!rows.length){lines.innerHTML=usageRow();box.textContent=p?'Aucune bobine détaillée dans Excel : choisis-la manuellement.':'';return;}
+  if(!rows.length){lines.innerHTML=usageRow();box.textContent=p?'Aucun gramme détaillé dans Excel : entre la couleur et les grammes consommés.':'';return;}
   const qty=Math.max(1,Number(document.getElementById('print-form').elements.namedItem('quantity').value)||1);
   lines.innerHTML=rows.map(m=>{
    const r=rolls.find(x=>x.id===m.id || x.code===m.id);
-   return usageRow(r?.id||'',Number((safeNum(m.grams)*qty).toFixed(3)));
+   return usageRow('',Number((safeNum(m.grams)*qty).toFixed(3)),r?{color:r.color,material:r.material}:null);
   }).join('');
   const missing=rows.filter(m=>!rolls.some(r=>r.id===m.id||r.code===m.id)).map(m=>m.id);
-  box.textContent=`Suggestion Excel : ${number(excelUsageTotal(p),2)} g par unité, soit ${number(excelUsageTotal(p)*qty,2)} g pour ${qty} unité(s). Vérifie les grammes réels (purge/supports) avant Enregistrer et déduire.`+(missing.length?' ⚠ Références introuvables dans tes bobines : '+missing.join(', ')+'. Choisis les bonnes bobines avant de sauvegarder.':'');
+  box.textContent=`Suggestion du produit : ${number(excelUsageTotal(p),2)} g par unité, soit ${number(excelUsageTotal(p)*qty,2)} g pour ${qty} unité(s). JJ3D répartira la consommation selon la couleur et le type; vérifie les grammes réels (purge/supports inclus).`+(missing.length?' ⚠ Couleur/type à vérifier pour les références historiques : '+missing.join(', ')+'.':'');
  }
  function printCatalogRows(query=''){const items=filteredProducts('impressions',query);return items.length?`<div class="inventory-card-grid">${items.map(p=>`<article class="inventory-card"><div class="inventory-card-head"><div><h3>${esc(p.name)}</h3><small>ID stock #${esc(p.shopId)} · ${esc(p.id)}</small></div><strong>${money(p.price)}</strong></div><div class="detail-grid"><div><small>Couleurs</small><strong>${esc(p.colors||'—')}</strong></div><div><small>Quantité en stock</small><strong>${number(p.stock)}</strong></div><div><small>Temps d’impression (Excel)</small><strong>${esc(excelPrintDuration(p))}</strong></div><div><small>Unités fabriquées</small><strong>${number(p.printed||0)}</strong></div><div><small>Poids déclaré / unité</small><strong>${number(safeNum(p.grams),2)} g</strong></div><div><small>Matériaux détaillés / unité</small><strong>${number(excelUsageTotal(p),2)} g</strong></div></div><div class="material-history"><span class="material-heading">Bobines et grammes (Excel, par unité)</span>${excelMaterials(p)}</div><button type="button" class="secondary-btn" data-new-print-product="${esc(p.id)}">＋ Enregistrer une nouvelle impression</button>${safeNum(p.stock)>0&&safeNum(p.printed)>0?`<button type="button" class="secondary-btn" data-open-move-off="${esc(p.id)}">⚠ Déplacer 1 unité hors production</button>`:""}</article>`).join('')}</div>`:'<p class="empty">Aucun produit pour cette recherche.</p>';}
- function usageRow(rollId='',grams=''){
-  const opts=rolls.filter(r=>safeNum(r.remaining)>0||r.id===rollId).map(r=>`<option value="${esc(r.id)}" ${r.id===rollId?'selected':''}>${esc(r.brand)} — ${esc(r.color)} (${esc(r.code||r.id)}) · ${number(r.remaining,1)} g</option>`).join('');
-  return `<div class="usage-line"><select class="usage-roll" aria-label="Bobine utilisée" required><option value="">Choisir une bobine…</option>${opts}</select><input type="number" class="usage-grams" aria-label="Grammes consommés" min="0.1" step="0.1" placeholder="Grammes" value="${esc(grams)}" required><button class="secondary-btn usage-remove" type="button" title="Retirer cette bobine">×</button></div>`;
- }
+ function usageRow(rollId='',grams='',selection=null){return filamentLine('print',rollId,grams,selection);}
  // Données Excel affichées dans le formulaire; seules les mesures connues sont préremplies.
  function selectedProductInfo({prefillDuration=false}={}){
   const select=document.getElementById('print-product');
@@ -934,7 +1036,7 @@
   const target=document.getElementById('print-create-preview');if(!target||printMode()!=='__new__')return;
   const f=document.getElementById('print-form');
   const qty=Math.max(1,Number(f.elements.namedItem('quantity').value)||1);
-  const usage=[...document.querySelectorAll('#usage-lines .usage-line')].map(line=>({rollId:line.querySelector('.usage-roll').value,grams:Number(line.querySelector('.usage-grams').value)}));
+  const resolved=resolveFilamentRows('usage-lines','print',null);const usage=resolved.error?[]:resolved.usage;
   const cost=usage.reduce((sum,u)=>{const roll=rolls.find(r=>r.id===u.rollId);return sum+(roll?Math.max(0,u.grams||0)*safeNum(roll.price)/Math.max(1,safeNum(roll.initial)):0);},0)/qty;
   const hw=hardwareCost(getHardwareLines('print-hardware-lines').filter(x=>x.id&&x.raw))/qty;
   const price=Number(f.elements.namedItem('newPrice').value)||0,extra=Number(f.elements.namedItem('newOther').value)||0,rate=Number(f.elements.namedItem('newRate').value)||0;
@@ -948,9 +1050,8 @@
   const rate=Number(raw.newRate)/100,other=Number(raw.newOther),price=Number(raw.newPrice),unitCost=filamentCost+hardwareCost(hardware)+other;
   return {id,name:entry.product,category:choiceValue(document.getElementById('print-form'),'newCategory'),colors:choiceValue(document.getElementById('print-form'),'newColors'),printer:entry.printer,materials,hardware,grams:materials.reduce((a,m)=>a+m.grams,0),timeDays:entry.minutes/1440,filamentCost,otherCost:other,unitCost,price,commissionRate:rate,unitProfit:price-unitCost-price*rate,stock:qty,printed:qty,sold:0,shopId:'',source:'PrintPilot',notes:entry.notes};
  }
- function savePrint(event){event.preventDefault();const f=event.currentTarget;const error=document.getElementById('print-form-error');error.textContent='';const usages=[...document.querySelectorAll('#usage-lines .usage-line')].map(line=>({rollId:line.querySelector('.usage-roll').value,grams:Number(line.querySelector('.usage-grams').value),raw:line.querySelector('.usage-grams').value}));if(!usages.length||usages.some(u=>!u.rollId||!Number.isFinite(u.grams)||u.grams<=0||u.raw==='')){error.textContent='Sélectionne une bobine et une quantité positive pour chaque ligne.';return;}
+ function savePrint(event){event.preventDefault();const f=event.currentTarget;const error=document.getElementById('print-form-error');error.textContent='';const existing=editingPrintId?prints.find(p=>p.id===editingPrintId&&p.status==='active'):null;const resolved=resolveFilamentRows('usage-lines','print',existing);if(resolved.error){error.textContent=resolved.error;return;}const usages=resolved.usage;
   const hardwareRaw=getHardwareLines('print-hardware-lines');if(!hardwareLinesValid(hardwareRaw)){error.textContent='Sélectionne un composant et une quantité entière positive.';return;}const hardwareUsage=hardwareRaw.filter(h=>h.id).map(h=>({id:h.id,quantity:h.quantity}));
-  const existing=editingPrintId?prints.find(p=>p.id===editingPrintId&&p.status==='active'):null;
   const combined=new Map();for(const u of usages)combined.set(u.rollId,(combined.get(u.rollId)||0)+u.grams);
   for(const [id,qty] of combined){const r=rolls.find(x=>x.id===id);if(!r){error.textContent='Une bobine sélectionnée est introuvable.';return;}const refundable=existing?existing.usage.filter(u=>u.rollId===id).reduce((a,u)=>a+Number(u.grams),0):0;if(Number(r.remaining)+refundable+1e-7<qty){error.textContent=`Stock insuffisant pour ${r.brand} — ${r.color} : ${number(r.remaining,1)} g disponibles, ${number(qty,1)} g demandés.`;return;}}
   const oldHardware=new Map();for(const h of existing?.hardwareUsage||[])oldHardware.set(h.id,(oldHardware.get(h.id)||0)+safeNum(h.quantity));
@@ -978,7 +1079,7 @@
   }else if(product){const target=nextProducts.find(p=>p.id===product.id);target.stock=safeNum(target.stock)+quantity;target.printed=safeNum(target.printed)+quantity;target.hiddenOffProduction=false;}
   if(nextProducts.some(p=>safeNum(p.stock)<0)){error.textContent='Modification impossible : des produits de cette impression ont déjà été vendus. Vérifie leur stock avant de modifier.';return;}
   if(!persistWorkshop(nextRolls,nextPrints,{...extras,hardware:nextHardware,products:nextProducts})){error.textContent='Impossible de sauvegarder ensemble l’impression et le catalogue.';return;}
-  document.getElementById('print-dialog').close();editingPrintId=null;render();notify('✓ Impression enregistrée, bobines déduites et catalogue / stock mis à jour!');
+  document.getElementById('print-dialog').close();editingPrintId=null;render();notify('✓ Impression enregistrée : couleurs réparties sur les bobines et stock mis à jour!');
   if(photoDraft){const pic=photoDraft;photoDraft=null;Promise.all([setPhoto('print:'+entry.id,pic),...(creating&&entry.productId?[setPhoto(uniqueProductPhotoKey(extras.products.find(p=>p.id===entry.productId)||{shopId:entry.productId}),pic)]:[])]).then(()=>hydratePhotos()).catch(e=>{console.error(e);notify('Production enregistrée, mais photo non synchronisée; garde ta photo originale.',true);});}
 
  }
@@ -1098,7 +1199,7 @@
   return filters+kpis+charts+caution;
  }
  function exportFinanceSales(){const sales=financeSelectedSales();const rows=[['Date','Produit','Canal','Quantité','Vente hors taxes','Coût enregistré','Commission','Profit estimé','Source','ID'],...sales.map(s=>[s.date||s.createdAt||'',s.product||'',s.channel||'Direct',safeNum(s.quantity).toFixed(2),safeNum(s.gross).toFixed(2),safeNum(s.cost).toFixed(2),safeNum(s.commission).toFixed(2),safeNum(s.profit).toFixed(2),s.source||'',s.id||''])];const csv='\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(';')).join('\r\n');downloadText('jj3d-finances-ventes-'+new Date().toISOString().slice(0,10)+'.csv',csv,'text/csv;charset=utf-8');notify('✓ Ventes filtrées exportées en CSV.');}
- // v4.11.74 — PDFs générés localement, sans écriture en base de données.
+ // v4.11.75 — PDFs générés localement, sans écriture en base de données.
  function jjPdf(){const cls=window.jspdf?.jsPDF;if(!cls){notify('Générateur PDF indisponible. Vérifie ta connexion Internet.',true);return null;}return new cls({unit:'mm',format:'a4'});}
  function jjPdfHead(pdf,heading,sub){pdf.setFillColor(33,22,62);pdf.rect(0,0,210,37,'F');pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(22);pdf.text('JJ3D',15,16);pdf.setFontSize(14);pdf.text(heading,15,26);pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.text(sub,195,26,{align:'right'});pdf.setTextColor(34,32,45);return 47;}
  function jjPdfLine(pdf,left,right,y){pdf.setFont('helvetica','normal');pdf.setFontSize(10);const label=pdf.splitTextToSize(String(left||''),118);pdf.text(label,15,y);pdf.setFont('helvetica','bold');pdf.text(String(right||''),195,y,{align:'right'});return y+Math.max(8,4.8*label.length);}
@@ -1219,13 +1320,13 @@
   const f=document.getElementById('off-form');f.reset();f.elements.namedItem('date').value=new Date().toLocaleDateString('en-CA');
   document.getElementById('off-usage-lines').innerHTML=offUsageRow();document.getElementById('off-error').textContent='';document.getElementById('off-dialog').showModal();
  }
- function offUsageRow(){return `<div class="pp-off-line"><select class="off-roll" required aria-label="Bobine"><option value="">Choisir une bobine…</option>${rolls.filter(r=>safeNum(r.remaining)>0).map(r=>`<option value="${esc(r.id)}">${esc(r.brand)} — ${esc(r.color)} · ${number(r.remaining,1)} g</option>`).join('')}</select><input type="number" class="off-grams" min="0.001" step="0.001" placeholder="Grammes utilisés" required><button type="button" class="secondary-btn off-remove">×</button></div>`;}
+ function offUsageRow(){return filamentLine('off');}
  function saveOff(event){
   event.preventDefault();const f=event.currentTarget,err=document.getElementById('off-error');err.textContent='';
   const name=f.elements.namedItem('name').value.trim(),kind=f.elements.namedItem('kind').value,quantity=Number(f.elements.namedItem('quantity').value),h=Number(f.elements.namedItem('hours').value),m=Number(f.elements.namedItem('minutes').value);
-  const us=[...document.querySelectorAll('.pp-off-line')].map(row=>({rollId:row.querySelector('.off-roll').value,grams:Number(row.querySelector('.off-grams').value)}));
+  const resolved=resolveFilamentRows('off-usage-lines','off');const us=resolved.usage;
   if(!name||!['failed','personal','test'].includes(kind)||!Number.isInteger(quantity)||quantity<1||!Number.isInteger(h)||h<0||!Number.isInteger(m)||m<0||m>59||(!h&&!m)){err.textContent='Vérifie le nom, le nombre et la durée (HH:MM).';return;}
-  if(!us.length||us.some(u=>!u.rollId||!Number.isFinite(u.grams)||u.grams<=0)){err.textContent='Indique une bobine et le poids réel consommé pour chaque ligne.';return;}
+  if(resolved.error){err.textContent=resolved.error;return;}
   const sums=new Map();us.forEach(u=>sums.set(u.rollId,(sums.get(u.rollId)||0)+u.grams));
   for(const [id,g] of sums){const r=rolls.find(x=>x.id===id);if(!r||safeNum(r.remaining)+1e-7<g){err.textContent=`Stock insuffisant pour ${r?.brand||id}.`;return;}}
   const nextRolls=rolls.map(r=>sums.has(r.id)?{...r,remaining:Math.round((safeNum(r.remaining)-sums.get(r.id))*1000)/1000}:r);
@@ -1967,6 +2068,7 @@
  document.addEventListener('change',e=>{if(e.target.matches('[data-custom-status]'))updateCustomOrderStatus(e.target.dataset.customStatus,e.target.value);});
  document.addEventListener('change',e=>{if(e.target.id==='finance-period'){financeView.month=e.target.value;render();}else if(e.target.id==='finance-channel'){financeView.channel=e.target.value;render();}});
  document.getElementById('print-product').addEventListener('change',()=>{if(!editingPrintId){selectedProductInfo({prefillDuration:true});const p=extras.products.find(x=>String(x.id)===document.getElementById('print-product').value);suggestExcelUsage(p);suggestHardwareFromProduct();if(p?.printer)setChoiceValue(document.getElementById('print-form'),'printer',p.printer);refreshPrintCreation();}else{selectedProductInfo();refreshPrintCreation();}});
+ document.addEventListener('change',event=>{if(event.target.matches('.jj-filament-color, .jj-filament-brand')){const row=event.target.closest('.jj-auto-filament-line');if(row)refreshFilamentRow(row);updatePrintCreationCost();updateProductCost();}});
  document.getElementById('print-form').addEventListener('input',updatePrintCreationCost);document.getElementById('print-form').addEventListener('change',updatePrintCreationCost);
  document.getElementById('print-form').elements.namedItem('quantity').addEventListener('change',()=>{if(!editingPrintId){const p=extras.products.find(x=>String(x.id)===document.getElementById('print-product').value);if(p)suggestExcelUsage(p);suggestHardwareFromProduct();}});
  document.getElementById('off-form').addEventListener('submit',saveOff);
@@ -1990,7 +2092,7 @@
  document.getElementById('cancel-print-dialog').addEventListener('click',()=>document.getElementById('print-dialog').close());
  document.getElementById('catalog-detail-close').addEventListener('click',()=>document.getElementById('catalog-detail-dialog').close());
  document.getElementById('menu-toggle').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
- document.addEventListener('click',event=>{const add=event.target.closest('#add-roll');const edit=event.target.closest('[data-edit]');const del=event.target.closest('[data-delete]');const go=event.target.closest('[data-go]');if(event.target.closest('#add-printer'))openPrinter();else if(event.target.closest('[data-printer-edit]'))openPrinter(event.target.closest('[data-printer-edit]').dataset.printerEdit);else if(event.target.closest('[data-printer-history]'))showPrinterHistory(event.target.closest('[data-printer-history]').dataset.printerHistory);else if(add)openRoll();else if(edit)openRoll(edit.dataset.edit);else if(del)removeRoll(del.dataset.delete);else if(go)location.hash=go.dataset.go;else if(event.target.closest('#export-json'))exportData();else if(event.target.closest('#import-excel'))document.getElementById('excel-upload-file').click();else if(event.target.closest('#repair-variant-ids'))repairVariantIds();else if(event.target.closest('#fix-christmas-colors'))fixChristmasColors();else if(event.target.closest('#add-product')){convertingPrintId=null;openProduct();}else if(event.target.closest('[data-edit-product]'))openProduct(event.target.closest('[data-edit-product]').dataset.editProduct);else if(event.target.closest('#add-print'))openPrint();else if(event.target.closest('#add-sale'))openSale();else if(event.target.closest('[data-new-sale-product]')){location.hash='commandes';openSale(null,event.target.closest('[data-new-sale-product]').dataset.newSaleProduct);}else if(event.target.closest('[data-edit-sale]'))openSale(event.target.closest('[data-edit-sale]').dataset.editSale);else if(event.target.closest('[data-cancel-sale]'))cancelSale(event.target.closest('[data-cancel-sale]').dataset.cancelSale);else if(event.target.closest('#add-hardware'))openHardware();else if(event.target.closest('[data-edit-hardware]'))openHardware(event.target.closest('[data-edit-hardware]').dataset.editHardware);else if(event.target.closest('[data-delete-hardware]'))deleteHardware(event.target.closest('[data-delete-hardware]').dataset.deleteHardware);else if(event.target.closest('[data-new-print-product]')){location.hash='impressions';openPrint(null,event.target.closest('[data-new-print-product]').dataset.newPrintProduct);}else if(event.target.closest('[data-convert-print]'))createProductFromExistingPrint(event.target.closest('[data-convert-print]').dataset.convertPrint);else if(event.target.closest('[data-edit-print]'))openPrint(event.target.closest('[data-edit-print]').dataset.editPrint);else if(event.target.closest('#add-product-material')){document.getElementById('product-material-lines').insertAdjacentHTML('beforeend',productMaterialRow());updateProductCost();}else if(event.target.closest('.product-remove-material')){event.target.closest('.product-material-line').remove();updateProductCost();}else if(event.target.closest('#add-product-hardware')){document.getElementById('product-hardware-lines').insertAdjacentHTML('beforeend',hardwareRow('product'));updateProductCost();}else if(event.target.closest('#add-print-hardware')){document.getElementById('print-hardware-lines').insertAdjacentHTML('beforeend',hardwareRow('print'));updatePrintCreationCost();}else if(event.target.closest('.hardware-remove')){event.target.closest('.hardware-line').remove();updateProductCost();updatePrintCreationCost();}else if(event.target.closest('#add-usage'))document.getElementById('usage-lines').insertAdjacentHTML('beforeend',usageRow());else if(event.target.closest('.usage-remove')){const lines=document.querySelectorAll('#usage-lines .usage-line');if(lines.length>1)event.target.closest('.usage-line').remove();else notify('Il faut au moins une bobine.',true);}else if(event.target.closest('[data-move-print-off]'))movePrintOff(event.target.closest('[data-move-print-off]').dataset.movePrintOff);else if(event.target.closest('[data-open-move-off]')){const id=event.target.closest('[data-open-move-off]').dataset.openMoveOff;location.hash='horsproduction';setTimeout(()=>{const f=document.getElementById('move-off-form');if(f)f.elements.namedItem('productId').value=id;},0);}else if(event.target.closest('[data-restore-off]'))restoreOff(event.target.closest('[data-restore-off]').dataset.restoreOff);else if(event.target.closest('[data-delete-off]'))deleteOffEntry(event.target.closest('[data-delete-off]').dataset.deleteOff);else if(event.target.closest('#add-off'))openOffDialog();else if(event.target.closest('#add-off-usage'))document.getElementById('off-usage-lines').insertAdjacentHTML('beforeend',offUsageRow());else if(event.target.closest('.off-remove')){if(document.querySelectorAll('.pp-off-line').length>1)event.target.closest('.pp-off-line').remove();}else if(event.target.closest('[data-cancel-print]'))cancelPrint(event.target.closest('[data-cancel-print]').dataset.cancelPrint);else if(event.target.closest('#export-full'))exportFull();else if(event.target.closest('#apply-reconciliation'))chooseReconciliation();else if(event.target.closest('#export-finance'))exportFinance();else if(event.target.closest('#export-finance-sales'))exportFinanceSales();else if(event.target.closest('[data-view-admin-product]'))openCatalogDetails(event.target.closest('[data-view-admin-product]').dataset.viewAdminProduct,true);else if(event.target.closest('[data-view-catalog]'))openCatalogDetails(event.target.closest('[data-view-catalog]').dataset.viewCatalog);else if(event.target.closest('#download-catalog'))exportCatalog();else if(event.target.closest('#download-catalog-csv'))catalogCsv();else if(event.target.closest('[data-upload-product]')){document.getElementById('product-photo').dataset.productId=event.target.closest('[data-upload-product]').dataset.uploadProduct;document.getElementById('product-photo').click();}else if(event.target.closest('[data-camera-product]')){const file=document.getElementById('product-camera');file.dataset.productId=event.target.closest('[data-camera-product]').dataset.cameraProduct;file.click();}});
+ document.addEventListener('click',event=>{const add=event.target.closest('#add-roll');const edit=event.target.closest('[data-edit]');const del=event.target.closest('[data-delete]');const go=event.target.closest('[data-go]');if(event.target.closest('#add-printer'))openPrinter();else if(event.target.closest('[data-printer-edit]'))openPrinter(event.target.closest('[data-printer-edit]').dataset.printerEdit);else if(event.target.closest('[data-printer-history]'))showPrinterHistory(event.target.closest('[data-printer-history]').dataset.printerHistory);else if(add)openRoll();else if(edit)openRoll(edit.dataset.edit);else if(del)removeRoll(del.dataset.delete);else if(go)location.hash=go.dataset.go;else if(event.target.closest('#export-json'))exportData();else if(event.target.closest('#import-excel'))document.getElementById('excel-upload-file').click();else if(event.target.closest('#repair-variant-ids'))repairVariantIds();else if(event.target.closest('#fix-christmas-colors'))fixChristmasColors();else if(event.target.closest('#add-product')){convertingPrintId=null;openProduct();}else if(event.target.closest('[data-edit-product]'))openProduct(event.target.closest('[data-edit-product]').dataset.editProduct);else if(event.target.closest('#add-print'))openPrint();else if(event.target.closest('#add-sale'))openSale();else if(event.target.closest('[data-new-sale-product]')){location.hash='commandes';openSale(null,event.target.closest('[data-new-sale-product]').dataset.newSaleProduct);}else if(event.target.closest('[data-edit-sale]'))openSale(event.target.closest('[data-edit-sale]').dataset.editSale);else if(event.target.closest('[data-cancel-sale]'))cancelSale(event.target.closest('[data-cancel-sale]').dataset.cancelSale);else if(event.target.closest('#add-hardware'))openHardware();else if(event.target.closest('[data-edit-hardware]'))openHardware(event.target.closest('[data-edit-hardware]').dataset.editHardware);else if(event.target.closest('[data-delete-hardware]'))deleteHardware(event.target.closest('[data-delete-hardware]').dataset.deleteHardware);else if(event.target.closest('[data-new-print-product]')){location.hash='impressions';openPrint(null,event.target.closest('[data-new-print-product]').dataset.newPrintProduct);}else if(event.target.closest('[data-convert-print]'))createProductFromExistingPrint(event.target.closest('[data-convert-print]').dataset.convertPrint);else if(event.target.closest('[data-edit-print]'))openPrint(event.target.closest('[data-edit-print]').dataset.editPrint);else if(event.target.closest('#add-product-material')){document.getElementById('product-material-lines').insertAdjacentHTML('beforeend',productMaterialRow());updateProductCost();}else if(event.target.closest('.product-remove-material')){event.target.closest('.product-material-line').remove();updateProductCost();}else if(event.target.closest('#add-product-hardware')){document.getElementById('product-hardware-lines').insertAdjacentHTML('beforeend',hardwareRow('product'));updateProductCost();}else if(event.target.closest('#add-print-hardware')){document.getElementById('print-hardware-lines').insertAdjacentHTML('beforeend',hardwareRow('print'));updatePrintCreationCost();}else if(event.target.closest('.hardware-remove')){event.target.closest('.hardware-line').remove();updateProductCost();updatePrintCreationCost();}else if(event.target.closest('#add-usage'))document.getElementById('usage-lines').insertAdjacentHTML('beforeend',usageRow());else if(event.target.closest('.usage-remove')){const lines=document.querySelectorAll('#usage-lines .usage-line');if(lines.length>1)event.target.closest('.usage-line').remove();else notify('Il faut au moins une couleur de filament.',true);}else if(event.target.closest('[data-move-print-off]'))movePrintOff(event.target.closest('[data-move-print-off]').dataset.movePrintOff);else if(event.target.closest('[data-open-move-off]')){const id=event.target.closest('[data-open-move-off]').dataset.openMoveOff;location.hash='horsproduction';setTimeout(()=>{const f=document.getElementById('move-off-form');if(f)f.elements.namedItem('productId').value=id;},0);}else if(event.target.closest('[data-restore-off]'))restoreOff(event.target.closest('[data-restore-off]').dataset.restoreOff);else if(event.target.closest('[data-delete-off]'))deleteOffEntry(event.target.closest('[data-delete-off]').dataset.deleteOff);else if(event.target.closest('#add-off'))openOffDialog();else if(event.target.closest('#add-off-usage'))document.getElementById('off-usage-lines').insertAdjacentHTML('beforeend',offUsageRow());else if(event.target.closest('.off-remove')){if(document.querySelectorAll('.pp-off-line').length>1)event.target.closest('.pp-off-line').remove();}else if(event.target.closest('[data-cancel-print]'))cancelPrint(event.target.closest('[data-cancel-print]').dataset.cancelPrint);else if(event.target.closest('#export-full'))exportFull();else if(event.target.closest('#apply-reconciliation'))chooseReconciliation();else if(event.target.closest('#export-finance'))exportFinance();else if(event.target.closest('#export-finance-sales'))exportFinanceSales();else if(event.target.closest('[data-view-admin-product]'))openCatalogDetails(event.target.closest('[data-view-admin-product]').dataset.viewAdminProduct,true);else if(event.target.closest('[data-view-catalog]'))openCatalogDetails(event.target.closest('[data-view-catalog]').dataset.viewCatalog);else if(event.target.closest('#download-catalog'))exportCatalog();else if(event.target.closest('#download-catalog-csv'))catalogCsv();else if(event.target.closest('[data-upload-product]')){document.getElementById('product-photo').dataset.productId=event.target.closest('[data-upload-product]').dataset.uploadProduct;document.getElementById('product-photo').click();}else if(event.target.closest('[data-camera-product]')){const file=document.getElementById('product-camera');file.dataset.productId=event.target.closest('[data-camera-product]').dataset.cameraProduct;file.click();}});
  document.addEventListener('input',event=>{if(event.target.id==='print-history-search'){const q=normFilter(event.target.value);document.querySelectorAll('#print-history-table tbody tr').forEach(row=>{row.hidden=!normFilter(row.textContent).includes(q);});}else if(event.target.id==='print-catalog-search'){uiFilters.impressions.q=event.target.value;updateFilteredView('impressions');}else if(event.target.id==='roll-search'){search=event.target.value;document.getElementById('inventory-rows').innerHTML=tableRows();}else if(event.target.id==='finance-search'){document.getElementById('finance-products').innerHTML=financeProductRows(event.target.value);}else if(event.target.id==='catalog-search'){uiFilters.catalogue.q=event.target.value;updateFilteredView('catalogue');}else if(event.target.id==='sales-search'){document.getElementById('sales-results').innerHTML=salesCards(event.target.value);}else if(event.target.id==='product-search'){uiFilters.produits.q=event.target.value;updateFilteredView('produits');}});
  async function selectPrintPhoto(file){if(!file)return;try{photoDraft=await fileToPhoto(file);const preview=document.getElementById('photo-preview');preview.replaceChildren();const img=document.createElement('img');img.src=photoDraft;img.alt='Aperçu de la photo';preview.appendChild(img);}catch(e){notify(e.message,true);}}
  document.getElementById('print-photo').addEventListener('change',event=>selectPrintPhoto(event.target.files[0]));

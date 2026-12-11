@@ -1,4 +1,23 @@
-# JJ3D v4.11.74 — Gestion PRO : 7 améliorations
+# JJ3D v4.11.75 — Filaments attribués automatiquement
+
+## Ce qui change
+
+- Quand tu enregistres une impression, tu choisis seulement la couleur (et le type de plastique) et tu entres les grammes réels consommés.
+- Tu peux filtrer sur une marque si nécessaire. Sinon toutes les marques compatibles sont considérées.
+- JJ3D prend les bobines par leur ordre existant dans l’inventaire; si l’une est insuffisante, il passe automatiquement à la suivante et enregistre les vrais IDs de bobines dans l’historique.
+- « Bobine précise… » reste disponible pour forcer une bobine. Les anciennes impressions s'ouvrent en mode bobine précise afin de préserver les données historiques.
+- Cette saisie est aussi disponible pour les entrées Personnel / Échecs / Tests, ainsi que pour les estimations de matière des fiches produits.
+- Les déductions restent atomiques via les mécanismes existants de JJ3D; insuffisance de stock = aucune déduction. Une modification d’impression retourne d’abord les anciens grammes virtuellement avant le nouveau calcul.
+
+## IMPORTANT
+
+- JJ3D ne peut pas savoir quelle bobine est physiquement montée sur l’imprimante : il s’agit d’une règle d’affectation d’inventaire logique, pas d’une détection par capteur. Si tu as chargé une marque/bobine différente, choisis la marque ou « Bobine précise » pour conserver un suivi exact.
+- Les grammes réels du slicer, y compris les supports/purges, doivent toujours être indiqués.
+- Le calcul du coût de création d’un produit n’entraîne pas de déduction; seule l’impression terminée ou une entrée hors production enregistre une consommation.
+- Fais une sauvegarde JSON avant de mettre à jour; teste un petit print et vérifie la déduction par bobine.
+- Boutique/Atelier/Factures/Messages version 4.11.75.
+
+# JJ3D v4.11.75 — Gestion PRO : 7 améliorations
 
 **Fichier complet** à décompresser et publier sur GitHub Pages. Même numéro de version sur toutes les pages, y compris Boutique. Aucun abonnement requis.
 
@@ -22,7 +41,7 @@
 Tests syntaxiques JavaScript et intégrité du ZIP. Pas de tests live sur le compte Firebase ni sur smartphone.
 
 
-## v4.11.74 — Boutique PRO
+## v4.11.75 — Boutique PRO
 - Accueil Boutique : stock catalogue publié, nombre de produits, prochaines productions et bons à recevoir, nouveautés et raccourcis.
 - Caisse Boutique : panier multi-articles, recherche par nom/ID, photos, quantités et total indicatif.
 - Depuis les fiches produit / QR : ajouter à la caisse sans saisir le nom.
@@ -33,13 +52,13 @@ Tests syntaxiques JavaScript et intégrité du ZIP. Pas de tests live sur le com
 - Sauvegarder les données JSON avant publication.
 - Réception : bouton « Tout reçu » qui préremplit les quantités dans le formulaire existant; la validation administrateur demeure obligatoire.
 
-## v4.11.74 — Espacement Boutique
+## v4.11.75 — Espacement Boutique
 - Plus d’espace sous « Ajouter au panier », sous la photo et avant le texte d’astuce.
 - Espacement vertical plus généreux entre les cartes Caisse et Historique, ainsi que les cartes Accueil.
 - Padding intérieur augmenté sur ordinateur et téléphone.
 - Aucun changement aux ventes, stock ou logique Firebase. Historique local des déclarations conservé sous sa clé d’origine v4.11.72.
 
-## v4.11.74 — Espacements des cartes Boutique corrigés
+## v4.11.75 — Espacements des cartes Boutique corrigés
 - Espacement vertical réel de 32 px entre sections Accueil et Caisse, via `display:flex` et `row-gap` sur leur conteneur.
 - Espacement de 28 px sur mobile; espacement entre les deux colonnes de la caisse lorsque celles-ci s’empilent.
 - Préserve le padding interne, les fonctions, les données et l’historique local des ventes.

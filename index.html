@@ -2,26 +2,26 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100c1f">
-<title>JJ3D v4.11.74</title>
-<link rel="stylesheet" href="css/style.css?v=4.11.74">
+<title>JJ3D v4.11.75</title>
+<link rel="stylesheet" href="css/style.css?v=4.11.75">
 <!-- Handlebars est facultatif : si ce CDN est bloqué, les fonctions continuent de marcher. -->
 <script defer src="https://cdn.jsdelivr.net/npm/handlebars@4.7.8/dist/handlebars.min.js"></script>
 <!-- Données Excel volontairement absentes des fichiers publiables : elles viennent du stockage local ou de Firebase. -->
 <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
-<script defer src="js/invoices.js?v=4.11.74"></script>
-<script defer src="js/pro-tools.js?v=4.11.74"></script>
-<script defer src="js/app.js?v=4.11.74"></script>
-<script defer src="js/firebase-config.js?v=4.11.74"></script>
-<script defer src="js/notifications.js?v=4.11.74"></script>
-<script defer src="js/push-mobile.js?v=4.11.74"></script>
-<script type="module" src="js/cloud.js?v=4.11.74"></script>
+<script defer src="js/invoices.js?v=4.11.75"></script>
+<script defer src="js/pro-tools.js?v=4.11.75"></script>
+<script defer src="js/app.js?v=4.11.75"></script>
+<script defer src="js/firebase-config.js?v=4.11.75"></script>
+<script defer src="js/notifications.js?v=4.11.75"></script>
+<script defer src="js/push-mobile.js?v=4.11.75"></script>
+<script type="module" src="js/cloud.js?v=4.11.75"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="JJ3D">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script defer src="js/pwa-install.js?v=4.11.74"></script>
+<script defer src="js/pwa-install.js?v=4.11.75"></script>
 <style id="jj3d-brand-styles">
 /* Identité JJ3D — texte et page de démarrage (sans modifier les modules métier). */
 #jj3d-splash {position:fixed;z-index:2147483647;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle at 50% 38%,#312052,#110d20 65%,#090b17);color:#f8f5ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;opacity:1;transition:opacity .4s ease;pointer-events:auto}
@@ -34,7 +34,7 @@
 @keyframes jj3d-load{from{transform:translateX(-80%)}to{transform:translateX(280%)}}
 @media(prefers-reduced-motion:reduce){#jj3d-splash .jj3d-loading span{animation:none;width:100%}#jj3d-splash{transition:none}}
 </style>
-<style id="jj3d-header-logo-css">.jj3d-header-logo{width:44px;height:44px;object-fit:contain;vertical-align:middle;border-radius:11px;margin-right:10px;box-shadow:0 2px 12px #a34af555}.brand .jj3d-header-logo{flex-shrink:0}@media(max-width:600px){.jj3d-header-logo{width:36px;height:36px;margin-right:7px}}</style><link rel="stylesheet" href="css/invoices.css?v=4.11.74">
+<style id="jj3d-header-logo-css">.jj3d-header-logo{width:44px;height:44px;object-fit:contain;vertical-align:middle;border-radius:11px;margin-right:10px;box-shadow:0 2px 12px #a34af555}.brand .jj3d-header-logo{flex-shrink:0}@media(max-width:600px){.jj3d-header-logo{width:36px;height:36px;margin-right:7px}}</style><link rel="stylesheet" href="css/invoices.css?v=4.11.75">
 </head>
 <body>
 <div id="jj3d-splash" role="status" aria-label="Ouverture de JJ3D">
@@ -97,7 +97,7 @@ setTimeout(removeSplash,4200)})();</script>
      </div>
    </details>
  </nav>
- <div class="sidebar-foot"><div class="local-label" id="sidebar-storage">● &nbsp;Stockage local actif</div><p>v4.11.74 • Synchronisation Firebase</p></div>
+ <div class="sidebar-foot"><div class="local-label" id="sidebar-storage">● &nbsp;Stockage local actif</div><p>v4.11.75 • Synchronisation Firebase</p></div>
  </aside>
  <div class="workarea">
  <header class="topbar"><div><button type="button" id="menu-toggle" aria-label="Ouvrir le menu">☰</button><span>Atelier / <b id="page-name">Tableau de bord</b></span></div><div class="topright"><button type="button" class="secondary-btn cloud-open" id="open-cloud">☁ Synchronisation</button><button type="button" id="jj3d-live-bell" class="jj3d-live-bell" title="Centre de notifications" aria-label="Ouvrir le centre de notifications" aria-expanded="false" aria-controls="jj3d-notify-panel">🔔 <span id="jj3d-live-bell-count">0</span></button><span id="jj3d-boutique-sync-indicator" data-state="idle" role="status" aria-live="polite" class="jj3d-sync-pill">Boutique : connexion…</span><span id="today"></span><span class="avatar">3D</span></div></header>
@@ -160,7 +160,7 @@ setTimeout(removeSplash,4200)})();</script>
  </div>
 </nav>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<dialog id="off-dialog" class="dialog pp-off-dialog"><form id="off-form"><div class="dialog-head"><h2>Nouvelle utilisation hors production</h2><button type="button" class="close" id="off-close" aria-label="Fermer">×</button></div><div class="form-grid"><label>Type<select name="kind"><option value="failed">Impression ratée</option><option value="personal">Projet personnel</option><option value="test">Test / calibration</option></select></label><label>Nom / description<input name="name" required maxlength="150" placeholder="Ex. Dragon raté"></label><label>Date<input name="date" type="date" required></label><label>Imprimante<input name="printer" placeholder="Anycubic Kobra X"></label><label>Nombre d’unités<input name="quantity" type="number" min="1" step="1" value="1" required></label><label>Heures réellement écoulées<input name="hours" type="number" min="0" step="1" placeholder="0" required></label><label>Minutes<input name="minutes" type="number" min="0" max="59" step="1" placeholder="0" required></label></div><p class="small-hint">Indique le temps réel perdu/utilisé par cette impression, et les grammes réellement consommés. Si tu as déjà suivi ce produit dans Excel, utilise plutôt « Déplacer un produit » pour ne pas déduire deux fois.</p><div class="pp-off-usage-head"><h3>Bobines consommées</h3><button id="add-off-usage" type="button" class="secondary-btn">＋ Bobine</button></div><div id="off-usage-lines"></div><label>Notes<textarea name="notes" rows="2" placeholder="Cause de l’échec, détails du test…"></textarea></label><p id="off-error" class="form-error" role="alert"></p><button type="submit" class="primary-btn">Enregistrer et déduire le filament</button></form></dialog>
+<dialog id="off-dialog" class="dialog pp-off-dialog"><form id="off-form"><div class="dialog-head"><h2>Nouvelle utilisation hors production</h2><button type="button" class="close" id="off-close" aria-label="Fermer">×</button></div><div class="form-grid"><label>Type<select name="kind"><option value="failed">Impression ratée</option><option value="personal">Projet personnel</option><option value="test">Test / calibration</option></select></label><label>Nom / description<input name="name" required maxlength="150" placeholder="Ex. Dragon raté"></label><label>Date<input name="date" type="date" required></label><label>Imprimante<input name="printer" placeholder="Anycubic Kobra X"></label><label>Nombre d’unités<input name="quantity" type="number" min="1" step="1" value="1" required></label><label>Heures réellement écoulées<input name="hours" type="number" min="0" step="1" placeholder="0" required></label><label>Minutes<input name="minutes" type="number" min="0" max="59" step="1" placeholder="0" required></label></div><p class="small-hint">Indique le temps réel perdu/utilisé par cette impression, et les grammes réellement consommés. Si tu as déjà suivi ce produit dans Excel, utilise plutôt « Déplacer un produit » pour ne pas déduire deux fois.</p><div class="pp-off-usage-head"><h3>Filaments consommés par couleur</h3><button id="add-off-usage" type="button" class="secondary-btn">＋ Couleur</button></div><div id="off-usage-lines"></div><label>Notes<textarea name="notes" rows="2" placeholder="Cause de l’échec, détails du test…"></textarea></label><p id="off-error" class="form-error" role="alert"></p><button type="submit" class="primary-btn">Enregistrer et déduire le filament</button></form></dialog>
 <!-- Le formulaire est permanent et jamais remplacé par le rendu des pages. -->
 <dialog id="roll-dialog" class="dialog">
  <form id="roll-form" novalidate>
@@ -206,15 +206,15 @@ setTimeout(removeSplash,4200)})();</script>
    <label>Quantité produite<input type="number" name="quantity" value="1" min="1" step="1" required></label>
    <label>Durée — heures<input type="number" name="hours" value="0" min="0" step="1" required></label><label>Durée — minutes<input type="number" name="minutePart" value="0" min="0" max="59" step="1" required></label><input type="hidden" name="minutes" value="0">
   </div>
-  <h3 class="usage-title">Consommation des bobines</h3>
-  <p class="small-hint">Entre les grammes <strong>totaux</strong> consommés pour cette impression, purge et supports compris. Tu peux utiliser plusieurs bobines.</p>
+  <h3 class="usage-title">Consommation par couleur</h3>
+  <p class="small-hint">Choisis la <strong>couleur</strong>, le <strong>type</strong> (PLA, PETG…) et les <strong>grammes totaux</strong>, supports et purge compris. Marque facultative. JJ3D répartit automatiquement les grammes sur tes bobines en stock; « Bobine précise » reste disponible.</p>
   <div id="usage-lines"></div>
   <p class="small-hint" id="usage-excel-hint" aria-live="polite"></p>
   <h3 class="usage-title">Hardware / composants utilisés</h3>
   <p class="small-hint">Ex. Clicker bleu ou rouge : indique la quantité TOTALE utilisée dans ce lot. Le coût est calculé et les pièces sont déduites lors de l’enregistrement de l’impression.</p>
   <div id="print-hardware-lines"></div>
   <button type="button" id="add-print-hardware" class="secondary-btn add-usage">＋ Ajouter un composant</button>
-  <button type="button" id="add-usage" class="secondary-btn add-usage">＋ Ajouter une bobine</button>
+  <button type="button" id="add-usage" class="secondary-btn add-usage">＋ Ajouter une couleur</button>
   <div class="form-grid notes-wrap"><label>Notes<textarea name="notes" rows="2" maxlength="500" placeholder="Options, détails, observations…"></textarea></label></div>
   <div class="photo-upload"><label for="print-photo">📷 Photo de l’impression (facultatif)</label><div class="photo-buttons"><button type="button" id="print-camera-button" class="secondary-btn">📸 Prendre une photo</button><label class="secondary-btn file-label" for="print-photo">🖼 Choisir une image</label></div><input id="print-photo" class="visually-hidden" type="file" accept="image/png,image/jpeg,image/webp,image/*"><input id="print-camera" type="file" accept="image/*" capture="environment" hidden><div id="photo-preview" class="photo-preview"></div><p class="small-hint">Photo compressée; sauvegardée sur ce navigateur puis dans Firestore si tu es connecté. La caméra directe dépend du téléphone et du navigateur.</p></div>
   <p id="print-form-error" class="form-error" role="alert"></p>
@@ -244,9 +244,9 @@ setTimeout(removeSplash,4200)})();</script>
    <label>Notes<input name="notes" maxlength="400" placeholder="Détails facultatifs"></label>
   </div>
   <h3 class="usage-title">Filaments utilisés par unité</h3>
-  <p class="small-hint">Sélectionne la bobine et les grammes pour calculer le coût réel. Créer une fiche produit ne déduit pas encore les bobines : seule une impression enregistrée le fait.</p>
+  <p class="small-hint">Choisis la couleur, le type de plastique et les grammes par unité. JJ3D estime le coût avec les bobines enregistrées; seule une impression réelle déduit les grammes du stock.</p>
   <div id="product-material-lines"></div>
-  <button class="secondary-btn" type="button" id="add-product-material">＋ Ajouter une bobine</button>
+  <button class="secondary-btn" type="button" id="add-product-material">＋ Ajouter une couleur</button>
   <h3 class="usage-title">Hardware / composants par unité</h3>
   <p class="small-hint">Ex. 1 mécanisme de clicker par produit. Ce champ calcule le coût, sans diminuer le stock tant qu’une impression n’est pas enregistrée.</p>
   <div id="product-hardware-lines"></div>
