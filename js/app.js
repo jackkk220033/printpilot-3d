@@ -385,7 +385,7 @@
   if(!persistExtras(next)){notify('Impossible de sauvegarder les couleurs.',true);return;}
   render();notify('✓ Couleurs des sets #20–22 mises à jour. Modifie ensuite leurs ID individuels avec Modifier.');
  }
- // v4.11.76 — Les couleurs restent liées aux vraies bobines de l'inventaire.
+ // v4.11.77 — Les couleurs restent liées aux vraies bobines de l'inventaire.
  // Aucun nouvel identifiant de filament n'est sauvegardé dans les historiques existants.
  function filamentKey(text){return String(text||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLocaleLowerCase('fr-CA').replace(/\s+/g,' ');}
  function filamentColorKey(text){const v=filamentKey(text);return ({white:'blanc',black:'noir',blue:'bleu',red:'rouge',green:'vert',grey:'gris',gray:'gris',yellow:'jaune',orange:'orange',pink:'rose',purple:'mauve',brown:'brun',gold:'or',silver:'argent'}[v]||v);}
@@ -673,7 +673,7 @@
  function activeSales(){return extras.sales.filter(s=>!['cancelled','duplicate'].includes(s.status));}
  function salePrice(s){return safeNum(s.unitPrice);}
  function saleSummary(s){return {gross:activeSales().reduce((a,v)=>a+safeNum(v.gross),0),profit:activeSales().reduce((a,v)=>a+safeNum(v.profit),0)};}
- // v4.11.76 — CRM à lecture seule. Une fiche est une vue recalculée depuis les commandes
+ // v4.11.77 — CRM à lecture seule. Une fiche est une vue recalculée depuis les commandes
  // et les factures, non une seconde copie de données personnelles à synchroniser.
  let jjClientSearch='';
  let jjClientFocus='';
@@ -781,9 +781,11 @@
    +`<section class="panel"><div class="panel-head"><div><h2>Journal des ventes</h2><p>${number(commission,2)} $ de commissions · ${number(active.reduce((a,v)=>a+safeNum(v.quantity),0))} unités vendues</p></div><input id="sales-search" class="table-filter" type="search" placeholder="Produit, ID, canal…"></div><div id="sales-results">${salesCards('')}</div></section>`;
  }
  function salesCards(query=''){
-  const q=String(query).trim().toLowerCase();const records=extras.sales.slice().reverse().filter(v=>v.source!=='JJ3D Facture'||v.status==='active').filter(v=>[v.product,v.productId,v.shopId,v.channel,v.notes,v.date].join(' ').toLowerCase().includes(q));
-  if(!records.length)return '<p class="empty">Aucune vente. Clique sur « Enregistrer une vente » pour commencer.</p>';
-  return `<div class="inventory-card-grid">${records.map(v=>{const editable=Boolean(v.id&&String(v.id).startsWith('sale-'));const canceled=v.status==='cancelled';const linkedInvoice=v.source==='JJ3D Facture';return `<article class="inventory-card"><div class="inventory-card-head"><div><h3>${esc(v.product||'Produit')}</h3><small>${esc(v.date||'Date Excel non précisée')} · ${esc(v.channel||'Autre')} · ${v.shopId?'ID #'+esc(v.shopId):'Vente Excel'}</small></div><span class="pill ${canceled?'low':'ok'}">${canceled?'Annulée':(linkedInvoice?'Facture payée':editable?'Enregistrée':'Excel')}</span></div><div class="detail-grid"><div><small>Quantité</small><strong>${number(v.quantity)}</strong></div><div><small>Prix unitaire</small><strong>${money(v.unitPrice)}</strong></div><div><small>Vente brute</small><strong>${money(v.gross)}</strong></div><div><small>Commission</small><strong>${money(v.commission)}</strong></div><div><small>Coût total</small><strong>${money(v.cost)}</strong></div><div><small>Profit estimé</small><strong>${money(v.profit)}</strong></div></div>${v.notes?`<p class="small-hint">${esc(v.notes)}</p>`:''}${editable&&!canceled?`<div class="actions"><button type="button" class="secondary-btn" data-edit-sale="${esc(v.id)}">Modifier</button><button type="button" class="secondary-btn danger" data-cancel-sale="${esc(v.id)}">Annuler / remettre le stock</button></div>`:''}</article>`}).join('')}</div>`;
+  const q=String(query).trim().toLowerCase();const records=extras.sales.slice().reverse().filter(v=>v.status!=='duplicate').filter(v=>v.source!=='JJ3D Facture'||v.status==='active').filter(v=>[v.product,v.productId,v.shopId,v.channel,v.notes,v.date].join(' ').toLowerCase().includes(q));
+  const hiddenDuplicates=extras.sales.filter(v=>v.status==='duplicate');
+  const hiddenInfo=hiddenDuplicates.length?`<details class="jj-hidden-sales" style="margin-top:18px;padding:14px 16px;border:1px solid var(--border, #38445e);border-radius:12px"><summary>${hiddenDuplicates.length} doublon(s) masqué(s) — exclu(s) du total et du journal</summary><div class="actions" style="margin-top:12px;flex-wrap:wrap">${hiddenDuplicates.map(v=>`<button type="button" class="secondary-btn" data-restore-duplicate-sale="${esc(v.id)}">Rétablir : ${esc(v.product||'Vente')} (${money(v.gross)})</button>`).join('')}</div></details>`:'';
+  if(!records.length)return '<p class="empty">Aucune vente visible.</p>'+hiddenInfo;
+  return `<div class="inventory-card-grid">${records.map(v=>{const editable=Boolean(v.id&&String(v.id).startsWith('sale-'));const canceled=v.status==='cancelled';const linkedInvoice=v.source==='JJ3D Facture';return `<article class="inventory-card"><div class="inventory-card-head"><div><h3>${esc(v.product||'Produit')}</h3><small>${esc(v.date||'Date Excel non précisée')} · ${esc(v.channel||'Autre')} · ${v.shopId?'ID #'+esc(v.shopId):'Vente Excel'}</small></div><span class="pill ${canceled?'low':'ok'}">${canceled?'Annulée':(linkedInvoice?'Facture payée':editable?'Enregistrée':'Excel')}</span></div><div class="detail-grid"><div><small>Quantité</small><strong>${number(v.quantity)}</strong></div><div><small>Prix unitaire</small><strong>${money(v.unitPrice)}</strong></div><div><small>Vente brute</small><strong>${money(v.gross)}</strong></div><div><small>Commission</small><strong>${money(v.commission)}</strong></div><div><small>Coût total</small><strong>${money(v.cost)}</strong></div><div><small>Profit estimé</small><strong>${money(v.profit)}</strong></div></div>${v.notes?`<p class="small-hint">${esc(v.notes)}</p>`:''}${editable&&!canceled?`<div class="actions"><button type="button" class="secondary-btn" data-edit-sale="${esc(v.id)}">Modifier</button><button type="button" class="secondary-btn danger" data-cancel-sale="${esc(v.id)}">Annuler / remettre le stock</button></div>`:''}</article>`}).join('')}</div>${hiddenInfo}`;
  }
  function openSale(id=null, preselect=null){
   const prev=id?extras.sales.find(s=>s.id===id&&s.status!=='cancelled'):null;
@@ -1199,7 +1201,7 @@
   return filters+kpis+charts+caution;
  }
  function exportFinanceSales(){const sales=financeSelectedSales();const rows=[['Date','Produit','Canal','Quantité','Vente hors taxes','Coût enregistré','Commission','Profit estimé','Source','ID'],...sales.map(s=>[s.date||s.createdAt||'',s.product||'',s.channel||'Direct',safeNum(s.quantity).toFixed(2),safeNum(s.gross).toFixed(2),safeNum(s.cost).toFixed(2),safeNum(s.commission).toFixed(2),safeNum(s.profit).toFixed(2),s.source||'',s.id||''])];const csv='\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(';')).join('\r\n');downloadText('jj3d-finances-ventes-'+new Date().toISOString().slice(0,10)+'.csv',csv,'text/csv;charset=utf-8');notify('✓ Ventes filtrées exportées en CSV.');}
- // v4.11.76 — PDFs générés localement, sans écriture en base de données.
+ // v4.11.77 — PDFs générés localement, sans écriture en base de données.
  function jjPdf(){const cls=window.jspdf?.jsPDF;if(!cls){notify('Générateur PDF indisponible. Vérifie ta connexion Internet.',true);return null;}return new cls({unit:'mm',format:'a4'});}
  function jjPdfHead(pdf,heading,sub){pdf.setFillColor(33,22,62);pdf.rect(0,0,210,37,'F');pdf.setTextColor(255,255,255);pdf.setFont('helvetica','bold');pdf.setFontSize(22);pdf.text('JJ3D',15,16);pdf.setFontSize(14);pdf.text(heading,15,26);pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.text(sub,195,26,{align:'right'});pdf.setTextColor(34,32,45);return 47;}
  function jjPdfLine(pdf,left,right,y){pdf.setFont('helvetica','normal');pdf.setFontSize(10);const label=pdf.splitTextToSize(String(left||''),118);pdf.text(label,15,y);pdf.setFont('helvetica','bold');pdf.text(String(right||''),195,y,{align:'right'});return y+Math.max(8,4.8*label.length);}
