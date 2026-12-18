@@ -1,12 +1,15 @@
-# JJ3D v4.11.81 — Dashboard et compteurs corrigés
+# JJ3D v4.11.82 — RÉPARATION DU CHARGEMENT
 
-- Page Tableau de bord véritablement simplifiée : 4 cartes et 4 panneaux (pas les dizaines de statistiques Excel).
-- Les anciennes statistiques restent accessibles via **Voir toutes les statistiques détaillées**.
-- Carte **Compteur Kobra X** : dernier relevé déclaré, initialement 1 431,6 h le 17 décembre 2026. Non connecté automatiquement à la machine.
-- Carte **Filament réellement utilisé** : demande une saisie manuelle (en kg) dans **Outils & statistiques → Imprimantes → Kobra X → Modifier la fiche**. Sans relevé réel, indique *À renseigner* et affiche l'estimation de l'inventaire à part. N'invente pas un total réel.
-- Les statistiques Excel et heures d'impression saisies sont des données historiques distinctes du compteur machine.
-- **Cache navigateur corrigé** : fichiers `js/app-v4.11.81.js` et `css/style-v4.11.81.css` à URLs nouvelles afin d'éviter qu'une ancienne PWA conserve l'ancienne page.
-- Atelier, Boutique, onglets HTML et service worker : même version.
-- Conserver les dossiers `js/`, `css/` et les fichiers versionnés dans la racine du dépôt GitHub Pages. Ne pas modifier la base de données lors du déploiement.
-- Après publication : vérifier que le tableau comporte la mention **JJ3D · VUE ESSENTIELLE · v4.11.81**. Sinon, GitHub Pages ou le navigateur servent toujours l'ancienne application : actualiser avec Ctrl+Maj+R, vérifier les fichiers Actions, éventuellement nettoyer les données mises en cache pour ce site sans effacer les données locales si non sauvegardées.
-- Les données de stock et les factures ne sont pas changées par cette mise à jour.
+**Correctif urgent de la version 4.11.81** : la page n’était plus stylisée et restait bloquée sur « Chargement de JJ3D ».
+
+- Les chemins d'origine `css/style.css` et `js/app.js` sont rétablis dans `index.html` et `sw.js`.
+- Le cache PWA passe à `printpilot-static-v4.11.82` et les URLs des scripts/feuilles de style portent `?v=4.11.82`.
+- Les fichiers temporaires `css/style-v4.11.81.css` et `js/app-v4.11.81.js` ne sont plus nécessaires.
+- Le dashboard épuré de la version précédente, le relevé Kobra X (1 431,6 h déclaré) et la saisie des kilos réels sont conservés.
+- Aucune donnée Firestore n'est modifiée par ce ZIP.
+
+## Installation sur GitHub Pages
+
+**Déployer TOUT le contenu du ZIP, y compris les répertoires `css/` et `js/`.** Vérifier que GitHub Actions termine et que les fichiers `https://jackkk220033.github.io/printpilot-3d/css/style.css` et `https://jackkk220033.github.io/printpilot-3d/js/app.js` répondent bien.
+
+En cas de page blanche : effectuer Ctrl+Maj+R sur le site et vérifier que `css/style.css?v=4.11.82` et `js/app.js?v=4.11.82` retournent HTTP 200 dans l'onglet Réseau des outils développeur. Ne pas effacer les données du site/localStorage sans sauvegarde préalable.

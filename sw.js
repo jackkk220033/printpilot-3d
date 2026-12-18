@@ -1,12 +1,12 @@
-/* JJ3D — PWA 4.11.81
+/* JJ3D — PWA 4.11.82
    Cache uniquement les ressources locales statiques et les pages publiques.
    Les requêtes Firebase, APIs, auth et images distantes ne sont pas interceptées.
    L'installation ne garantit pas le fonctionnement hors ligne des données Firebase. */
-const CACHE = 'printpilot-static-v4.11.81';
+const CACHE = 'printpilot-static-v4.11.82';
 const STATIC = [
   './', './index.html', './boutique.html', './atelier-plus.html', './messages.html',
-  './css/style-v4.11.81.css', './css/boutique.css', './css/atelier-plus.css',
-  './js/app-v4.11.81.js', './js/boutique.js', './js/atelier-plus.js',
+  './css/style-v4.11.82.css', './css/boutique.css', './css/atelier-plus.css',
+  './js/app-v4.11.82.js', './js/boutique.js', './js/atelier-plus.js',
   './js/messages.js', './js/notifications.js', './js/push-mobile.js', './js/invoices.js', './css/invoices.css', './facture.html', './bon-boutique.html', './js/dialog-dismiss.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/splash-logo.png'
 ];
