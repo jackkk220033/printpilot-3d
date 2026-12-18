@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr-CA"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101222"><title>JJ3D Data v4.11.89 — Tableau de bord</title><style id="jj3d-data-embedded-css">/* JJ3D Data v4.11.89 - new independent read-only dashboard modeled after Les tricots de Jo */
+<!doctype html><html lang="fr-CA"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101222"><title>JJ3D Data v4.11.90 — Tableau de bord</title><style id="jj3d-data-embedded-css">/* JJ3D Data v4.11.90 - new independent read-only dashboard modeled after Les tricots de Jo */
 :root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:dark;--bg:#101222;--surface:#1b2338;--surface2:#171d31;--edge:#5d4b78;--ink:#f9f5ff;--muted:#b6b8d0;--purple:#9b78ee;--green:#8bd8b3}
 *{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;font-size:15px}
 .top{position:sticky;top:0;z-index:8;background:#121728;border-bottom:1px solid #303754;padding:12px max(22px,calc((100vw - 1320px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px}
@@ -9,7 +9,7 @@ main{max-width:1320px;margin:0 auto;padding:29px 24px 55px}.heading{display:flex
 @media(max-width:700px){.panel-grid{grid-template-columns:1fr}.top{padding:11px 14px}main{padding:20px 15px}.month{width:100%}.heading{gap:14px}.kpis{gap:11px}.card{padding:17px}.kpi{min-height:130px}.kpi strong{font-size:24px}.panel{min-height:250px}.channels span{font-size:11px}.top a{font-size:12px}.status{padding:8px 14px}}
 @media(max-width:700px){.settlement .total{flex-wrap:wrap}.settlement .total strong{white-space:normal;overflow-wrap:anywhere}.kpi small{overflow-wrap:anywhere}}
 
-/* v4.11.89: robust dashboard layout even with host/app CSS in cache */
+/* v4.11.90: robust dashboard layout even with host/app CSS in cache */
 html{background:#101222!important}body{background:#101222!important;color:#f9f5ff!important}
 main{display:block!important;max-width:1320px!important;margin:0 auto!important;padding:30px 26px 65px!important}
 main .kpis{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important;margin-bottom:20px!important}
@@ -54,7 +54,7 @@ function productionTime(monthValue){const rows=array(data.prints).filter(p=>p.st
 function render(){if(!data)return;const key=monthKey(month);$('month-label').textContent=fmt.format(month);$('next').disabled=key>=monthKey(current);
 const sales=activeSales(data), ms=sales.filter(s=>dateMonth(s.date||s.paidDate||s.createdAt)===key),gross=sum(ms,'gross'),profit=sum(ms,'profit'),units=sum(ms,'quantity');
 $('revenue').textContent=money(gross);$('sales-count').textContent=`${ms.length} vente(s) · ${num(units)} article(s)`;$('profit').textContent=money(profit);
-const timed=productionTime(key),h=Math.floor(timed.minutes/60),m=Math.round(timed.minutes%60);$('hours').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:00`;$('sessions').textContent=`${timed.count} impression(s) datée(s) · Kobra X : ${num(realHours(data),1)} h au dernier relevé`;
+const timed=productionTime(key),h=Math.floor(timed.minutes/60),m=Math.round(timed.minutes%60);$('hours').textContent=timed.count?`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:00`:'—';$('sessions').textContent=timed.count?`${timed.count} impression(s) datée(s) dans JJ3D · Kobra X : ${num(realHours(data),1)} h au total`:`Durée mensuelle non disponible : aucune session datée dans JJ3D. Compteur Kobra X : ${num(realHours(data),1)} h (total machine).`;
 const products=array(data.products).filter(p=>!p.hiddenOffProduction);$('stock').textContent=num(products.reduce((v,p)=>v+Math.max(0,Number(p.stock)||0),0));$('models').textContent=`${products.filter(p=>Number(p.stock)>0).length} modèle(s) en stock`;
 const six=Array.from({length:6},(_,i)=>shift(month,i-5)),totals=six.map(d=>sum(sales.filter(x=>dateMonth(x.date||x.paidDate||x.createdAt)===monthKey(d)),'gross'));
 $('six-months').textContent=short.format(six[0])+' '+six[0].getFullYear()+' – '+short.format(month)+' '+month.getFullYear();const max=Math.max(...totals,1);
@@ -70,11 +70,38 @@ const local=localSnapshot();if(local){data=local;source='local';render();status(
 try{const cfg=window.PRINTPILOT_FIREBASE_CONFIG;if(!cfg?.projectId)throw Error('Configuration Firebase manquante');const [{initializeApp,getApps,getApp},{getAuth,onAuthStateChanged},{getFirestore,doc,onSnapshot}]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')]);const app=getApps().length?getApp():initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 onAuthStateChanged(auth,user=>{if(unsub){unsub();unsub=null}if(!user){status(local?'Données locales affichées · Connecte-toi dans l’Atelier pour les données Firebase.':'Non connecté à Firebase · Retourne à l’Atelier pour te connecter.');return;}status('Synchronisation du tableau depuis Firebase…');unsub=onSnapshot(doc(db,'workspaces',user.uid),snap=>{const d=snap.data()?.data;if(d&&Array.isArray(d.products)&&Array.isArray(d.sales)){data=d;render();status('Données JJ3D synchronisées · lecture seule · '+new Date().toLocaleString('fr-CA'));}else status(local?'Aucune sauvegarde cloud disponible · données locales affichées.':'Aucune donnée JJ3D trouvée dans Firebase.')},err=>status('Lecture Firebase impossible ('+(err.code||'erreur')+') · '+(local?'données locales affichées.':'connecte-toi dans l’Atelier.')))});
 }catch(e){status('Firebase indisponible · '+(local?'données locales affichées.':'reconnecte-toi à l’Atelier.'));console.warn('JJ3D Data',e)}
-</script></head><body>
+</script><style id="jj90-embedded-style">
+body.jj90-embedded .top,body.jj90-embedded .status{display:none!important}
+body.jj90-embedded main{max-width:1320px!important;padding:28px 24px 50px!important}
+@media(max-width:700px){body.jj90-embedded main{padding:16px 12px 40px!important}}
+</style></head><body>
 <div class="top"><div class="brand"><img src="icons/icon-192.png" alt="Logo JJ3D"><span>JJ3D <span class="muted">DATA</span></span></div><a href="index.html#dashboard">← Retour à l'Atelier</a></div>
 <p class="status" id="source-status" role="status">Initialisation… Si les données ne se chargent pas, ouvre JJ3D Atelier et connecte-toi.</p>
 <main><header class="heading"><div><div class="eyebrow">JJ3D DATA</div><h1>Tableau de bord</h1></div><div class="month"><button id="prev" aria-label="Mois précédent">‹</button><strong id="month-label">Décembre 2026</strong><button id="next" aria-label="Mois suivant">›</button></div></header>
 <section class="kpis" aria-label="Indicateurs du mois"><article class="card kpi"><h2><span class="icon">▢</span> Ventes du mois</h2><strong id="revenue">—</strong><small id="sales-count">—</small></article><article class="card kpi"><h2><span class="icon">↗</span> Pour JJ3D</h2><strong id="profit" class="positive">—</strong><small>Profit estimé après coûts et commissions saisis</small></article><article class="card kpi"><h2><span class="icon">◷</span> Temps du mois</h2><strong id="hours">—</strong><small id="sessions">Temps enregistré ce mois · compteur réel séparé</small></article><article class="card kpi"><h2><span class="icon">⬡</span> Stock actuel</h2><strong id="stock">—</strong><small id="models">—</small></article></section>
 <section class="panel-grid"><article class="card panel"><div class="panel-head"><h2>Ventes mensuelles</h2><small id="six-months">Six derniers mois</small></div><div id="chart" class="empty">Chargement…</div><div id="channels" class="channels"><div><span>Marché</span><strong>—</strong></div><div><span>Facebook / Direct</span><strong>—</strong></div><div><span>Boutique</span><strong>—</strong></div></div></article><article class="card panel"><div class="panel-head"><h2>Meilleures ventes</h2><small>Top 5 du mois</small></div><div id="best" class="empty">Chargement…</div></article><article class="card panel"><div class="panel-head"><h2>Créations en cours</h2><button class="link" id="open-queue">À imprimer →</button></div><div id="ongoing" class="ongoing"><div class="empty">Chargement…</div></div></article><article class="card panel"><div class="panel-head"><h2>Commissions boutique</h2><button class="link" id="open-sales">Ventes →</button></div><div id="settlements" class="settlement"><div class="empty">Chargement…</div></div></article></section>
 <div class="subnote" id="readings">Les heures et kilogrammes calculés à partir de ton historique JJ3D ne doivent pas être confondus avec les compteurs physiques de la Kobra X.</div>
-</main></body></html>
+</main><script id="jj90-shell-bridge">
+(function(){
+ const params=new URLSearchParams(location.search);
+ const embedded=params.get('embedded')==='1' && window.parent!==window;
+ if(!embedded)return;
+ document.body.classList.add('jj90-embedded');
+ let prior=-1;
+ const notify=()=>{try{
+  const height=Math.ceil(Math.max(document.documentElement.scrollHeight,document.body.scrollHeight));
+  if(Math.abs(height-prior)>2){prior=height;parent.postMessage({type:'JJ3D_DATA_HEIGHT',height},location.origin)}
+ }catch(e){}};
+ if('ResizeObserver' in window)new ResizeObserver(notify).observe(document.body);
+ window.addEventListener('resize',notify);
+ window.addEventListener('load',notify);
+ setTimeout(notify,100);setTimeout(notify,850);setTimeout(notify,2500);
+ // Navigate through the main sidebar rather than inside an iframe.
+ document.addEventListener('click',event=>{
+  const b=event.target.closest('#open-queue,#open-sales');if(!b)return;
+  event.preventDefault();event.stopImmediatePropagation();
+  const target=b.id==='open-queue'?'atelier-queue':'atelier-reports';
+  try{parent.location.hash=target;}catch(e){window.open('index.html#'+target,'_top')}
+ },true);
+})();
+</script></body></html>
