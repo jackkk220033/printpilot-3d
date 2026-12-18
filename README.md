@@ -10,7 +10,7 @@
 - Validation inclut vérification de syntaxe JS, liens aux assets, essais navigateur local sur desktop/mobile, sans connexion à Firebase.
 
 
-## v4.11.87 — JJ3D DATA
+## v4.11.89 — JJ3D DATA
 Nouvelle page **jj3d-data.html** avec le même agencement que le tableau de bord des Tricots de Jo, en couleurs JJ3D. Accessible depuis le menu Atelier sous Tableau de bord. Elle est indépendante et en lecture seule, n'altère aucune commande/facture/stock.
 Données lues de Firestore `workspaces/{uid}.data` lorsque connecté; solution de repli localStorage du navigateur courant. En cas de déconnexion ou de données indisponibles, la page l'indique.
 Ventes, profits, top cinq, canaux et commission calculés depuis les ventes non annulées/masquées; temps mensuel depuis impressions datées; stock depuis les produits enregistrés. L'historique des versements de commission n'est pas établi dans la vente standard : indiqué comme non suivi, sans inventer de paiement.
@@ -18,7 +18,7 @@ Ventes, profits, top cinq, canaux et commission calculés depuis les ventes non 
 Pour charger l'interface, il faut publier TOUS les fichiers du ZIP (`jj3d-data.html`, `css/jj3d-data.css`, `js/jj3d-data.js` inclus).
 
 
-## v4.11.87 — Classement hors production accessible
+## v4.11.89 — Classement hors production accessible
 - Le bouton « Classer hors production » est affiché sur toutes les fiches produits, même si stock=0 ou fabriqués=0.
 - Avec des unités fabriquées et disponibles : l’action existante « Déplacer des unités » est conservée.
 - Sinon : classement administratif de la fiche (masquée du catalogue actif), sans toucher aux quantités, au temps, aux consommations ni aux ventes.
@@ -26,5 +26,23 @@ Pour charger l'interface, il faut publier TOUS les fichiers du ZIP (`jj3d-data.h
 - Le filtre « hiddenOffProduction » déjà en place est réutilisé pour éviter les doubles statuts.
 
 
-## 4.11.87 — JJ3D Data autonome
+## 4.11.89 — JJ3D Data autonome
 Les styles CSS, la configuration publique Firebase et le script JS de `jj3d-data.html` sont intégrés directement dans le HTML. La page n'a plus besoin de `css/jj3d-data.css` ni de `js/jj3d-data.js` pour afficher la grille. Les fichiers séparés sont conservés dans le site pour compatibilité. Les modules Firebase doivent pouvoir être accessibles via internet pour lire les données en direct. Le tableau classique est conservé.
+
+
+## v4.11.89 — chargement forcé des boutons « Hors production »
+- Correctif spécifique aux produits : le bouton est présent pour toute fiche active, y compris les produits créés aujourd'hui.
+- Nouvelle ressource `js/app-v4.11.89.js` créée physiquement et référencée par `index.html` : évite la collision de cache avec l'ancien `js/app.js`.
+- L'ancienne ressource `js/app.js` reste identique en solution de repli.
+- Le code ne déduit pas de filament une seconde fois; le déplacement d'unités reste soumis à confirmation.
+- La version affichée dans la Boutique est synchronisée.
+- Les données Firebase et le stockage local ne sont pas modifiés au déploiement.
+
+
+## v4.11.89 — Correctifs visuels et actions Produits
+- `JJ3D Data` conserve son CSS ET son JavaScript intégrés au HTML : aucun asset spécifique à la page à charger pour obtenir la grille sombre.
+- Navigation vers `jj3d-data.html?v=4.11.89` pour éviter le HTML ancien de la PWA.
+- Grille 4 cartes, deux grands panneaux puis deux panneaux en dessous, responsive.
+- Fiches de produits : bouton « ⚠ Hors production » avec stock et unités fabriquées, ou classement administratif si aucune unité fabriquée.
+- `js/app-v4.11.89.js` existe réellement et est référencé dans `index.html`, sans dépendre de l'ancienne version en cache.
+- Aucun changement apporté au schéma Firebase ni aux commandes.
