@@ -8,3 +8,11 @@
 - Le `sw.js` actuel n'intercepte plus les HTML, CSS, JS afin d'éviter la page blanche par ressources incohérentes en cache.
 - **Livraison complète** : remplacer tous les fichiers et dossiers, pas simplement la racine HTML. Atelier + Boutique v4.11.84.
 - Validation inclut vérification de syntaxe JS, liens aux assets, essais navigateur local sur desktop/mobile, sans connexion à Firebase.
+
+
+## v4.11.85 — JJ3D DATA
+Nouvelle page **jj3d-data.html** avec le même agencement que le tableau de bord des Tricots de Jo, en couleurs JJ3D. Accessible depuis le menu Atelier sous Tableau de bord. Elle est indépendante et en lecture seule, n'altère aucune commande/facture/stock.
+Données lues de Firestore `workspaces/{uid}.data` lorsque connecté; solution de repli localStorage du navigateur courant. En cas de déconnexion ou de données indisponibles, la page l'indique.
+Ventes, profits, top cinq, canaux et commission calculés depuis les ventes non annulées/masquées; temps mensuel depuis impressions datées; stock depuis les produits enregistrés. L'historique des versements de commission n'est pas établi dans la vente standard : indiqué comme non suivi, sans inventer de paiement.
+
+Pour charger l'interface, il faut publier TOUS les fichiers du ZIP (`jj3d-data.html`, `css/jj3d-data.css`, `js/jj3d-data.js` inclus).
