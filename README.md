@@ -1,15 +1,28 @@
-# JJ3D v4.11.77 — Journal des ventes : doublons masqués
+# JJ3D v4.11.78 — Nouveau tableau de bord inspiré de Jo
+
+- Vue d’ensemble avec 4 cartes : ventes, profits estimés, unités vendues, temps imprimé.
+- Filtre mensuel du journal des ventes (les montants et le Top 5 suivent le filtre).
+- Graphique des ventes des 6 derniers mois (les ventes sans date ne figurent pas dans la courbe).
+- Top 5 produits par chiffre d’affaires, statistiques atelier et stock, accès rapides.
+- Toutes les anciennes métriques restent dans le panneau repliable « Afficher toutes les statistiques détaillées ».
+- Aucune écriture de données nouvelle; graphiques calculés à partir des données locales/Firebase chargées par JJ3D.
+- Ventes annulées et masquées comme doublons exclues.
+- Les coûts et profits estimés ne remplacent pas une comptabilité officielle.
+- Atelier et Boutique synchronisés à la version 4.11.78; pas de nouvelle dépendance.
+- Avant publication : exporter une sauvegarde JSON. Après publication : rafraîchir (Ctrl+F5), se connecter, vérifier les montants et le filtre.
+
+# JJ3D v4.11.78 — Journal des ventes : doublons masqués
 
 - Corrige le Journal des ventes : une vente dont `status` est `duplicate` n’apparaît plus comme une vente normale.
 - Le journal et les statistiques partagent désormais la même exclusion des doublons.
 - Une zone repliable permet de retrouver et rétablir manuellement les doublons précédemment masqués, sans détruire des données.
 - Aucune vente, facture ou stock n'est supprimé automatiquement.
 - Préserve les fonctions de v4.11.76, incluant temps d'impression Boutique et filaments automatiques.
-- Boutique et Atelier affichent v4.11.77.
+- Boutique et Atelier affichent v4.11.78.
 
 **Avant publication :** exporter une sauvegarde JSON. Publication GitHub Pages des fichiers décompressés. Tester le journal sur la base Firebase réelle.
 
-# JJ3D v4.11.77 — Filaments attribués automatiquement
+# JJ3D v4.11.78 — Filaments attribués automatiquement
 
 ## Ce qui change
 
@@ -26,9 +39,9 @@
 - Les grammes réels du slicer, y compris les supports/purges, doivent toujours être indiqués.
 - Le calcul du coût de création d’un produit n’entraîne pas de déduction; seule l’impression terminée ou une entrée hors production enregistre une consommation.
 - Fais une sauvegarde JSON avant de mettre à jour; teste un petit print et vérifie la déduction par bobine.
-- Boutique/Atelier/Factures/Messages version 4.11.77.
+- Boutique/Atelier/Factures/Messages version 4.11.78.
 
-# JJ3D v4.11.77 — Gestion PRO : 7 améliorations
+# JJ3D v4.11.78 — Gestion PRO : 7 améliorations
 
 **Fichier complet** à décompresser et publier sur GitHub Pages. Même numéro de version sur toutes les pages, y compris Boutique. Aucun abonnement requis.
 
@@ -52,7 +65,7 @@
 Tests syntaxiques JavaScript et intégrité du ZIP. Pas de tests live sur le compte Firebase ni sur smartphone.
 
 
-## v4.11.77 — Boutique PRO
+## v4.11.78 — Boutique PRO
 - Accueil Boutique : stock catalogue publié, nombre de produits, prochaines productions et bons à recevoir, nouveautés et raccourcis.
 - Caisse Boutique : panier multi-articles, recherche par nom/ID, photos, quantités et total indicatif.
 - Depuis les fiches produit / QR : ajouter à la caisse sans saisir le nom.
@@ -63,20 +76,20 @@ Tests syntaxiques JavaScript et intégrité du ZIP. Pas de tests live sur le com
 - Sauvegarder les données JSON avant publication.
 - Réception : bouton « Tout reçu » qui préremplit les quantités dans le formulaire existant; la validation administrateur demeure obligatoire.
 
-## v4.11.77 — Espacement Boutique
+## v4.11.78 — Espacement Boutique
 - Plus d’espace sous « Ajouter au panier », sous la photo et avant le texte d’astuce.
 - Espacement vertical plus généreux entre les cartes Caisse et Historique, ainsi que les cartes Accueil.
 - Padding intérieur augmenté sur ordinateur et téléphone.
 - Aucun changement aux ventes, stock ou logique Firebase. Historique local des déclarations conservé sous sa clé d’origine v4.11.72.
 
-## v4.11.77 — Espacements des cartes Boutique corrigés
+## v4.11.78 — Espacements des cartes Boutique corrigés
 - Espacement vertical réel de 32 px entre sections Accueil et Caisse, via `display:flex` et `row-gap` sur leur conteneur.
 - Espacement de 28 px sur mobile; espacement entre les deux colonnes de la caisse lorsque celles-ci s’empilent.
 - Préserve le padding interne, les fonctions, les données et l’historique local des ventes.
 - Boutique et Atelier sur la même version.
 
 
-## v4.11.77 — Temps d'impression visible à la Boutique
+## v4.11.78 — Temps d'impression visible à la Boutique
 - Le catalogue publié contient désormais `printMinutes` (minutes/unité), issu de `timeDays` des fiches Atelier. Les données de coûts, de filaments et de profits ne sont pas publiées.
 - Temps d'impression affiché sous les couleurs dans les cartes du catalogue et dans la fiche détaillée ouverte depuis un QR.
 - `Non renseigné` dans le détail si aucune durée valide; pas de fausse durée à zéro sur les cartes.
