@@ -1,12 +1,12 @@
-/* JJ3D — PWA 4.11.83
+/* JJ3D — PWA 4.11.84
    Cache uniquement les ressources locales statiques et les pages publiques.
    Les requêtes Firebase, APIs, auth et images distantes ne sont pas interceptées.
    L'installation ne garantit pas le fonctionnement hors ligne des données Firebase. */
-const CACHE = 'printpilot-static-v4.11.83';
+const CACHE = 'printpilot-static-v4.11.84';
 const STATIC = [
   './', './index.html', './boutique.html', './atelier-plus.html', './messages.html',
-  './css/style-v4.11.83.css', './css/style.css', './css/boutique.css', './css/atelier-plus.css',
-  './js/app-v4.11.83.js', './js/app.js', './js/boutique.js', './js/atelier-plus.js',
+  './css/style.css', './css/boutique.css', './css/atelier-plus.css',
+  './js/app.js', './js/boutique.js', './js/atelier-plus.js',
   './js/messages.js', './js/notifications.js', './js/push-mobile.js', './js/invoices.js', './css/invoices.css', './facture.html', './bon-boutique.html', './js/dialog-dismiss.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/splash-logo.png'
 ];
@@ -25,27 +25,9 @@ self.addEventListener('activate', e => {
     await self.clients.claim();
   }));
 });
-self.addEventListener('fetch', e => {
-  const req=e.request;
-  if(req.method!=='GET' || new URL(req.url).origin !== self.location.origin) return;
-  const url=new URL(req.url);
-  // Never cache dynamic Firebase endpoints, auth, user-generated images, or uploads.
-  const path=url.pathname;
-  if (path.includes('/__/') || /\/(?:api|uploads|storage)\//i.test(path)) return;
-  if(req.mode === 'navigate') {
-    e.respondWith(fetch(new Request(req,{cache:'no-store'})).catch(()=>caches.match(req).then(r=>r||Response.error())));
-    return;
-  }
-  const allowed = /\/(?:css|js|icons)\/[^/]+\.(?:css|js|png|webp|svg)$/.test(path);
-  if(!allowed || /firebase-config\.js$/.test(path)) return;
-  e.respondWith(fetch(new Request(req,{cache:'no-store'})).then(r=>{
-    if(r.ok) {
-      const copy=r.clone();
-      caches.open(CACHE).then(c=>c.put(req,copy)).catch(()=>{});
-    }
-    return r;
-  }).catch(()=>caches.match(req).then(r=>r||Response.error())));
-});
+// v4.11.84 : ne pas intercepter les navigations, CSS ni JavaScript.
+// Cela empêche les anciennes versions en cache d'être servies à la place du nouveau site.
+self.addEventListener('fetch', e => { /* network handled by browser */ });
 
 // Notifications FCM recues même si JJ3D est fermé (data-only, sans notification automatique doublée).
 try {

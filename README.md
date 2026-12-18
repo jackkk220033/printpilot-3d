@@ -1,11 +1,10 @@
-# JJ3D v4.11.83 — Tableau de bord vérifié
+# JJ3D v4.11.84 — Dashboard style Les Tricots de Jo (reprise propre)
 
-Correction du chargement de l’ancien dashboard : les fichiers `js/app-v4.11.83.js` et `css/style-v4.11.83.css` sont désormais **présents** et explicitement chargés par `index.html`. Les fichiers originaux `js/app.js` et `css/style.css` sont conservés.
-
-Accueil: quatre indicateurs en haut (ventes, profits, compteur réel Kobra X, filament réel si connu) et quatre grands panneaux. Statistiques historiques dans la page `Statistiques détaillées`. Le dernier relevé communiqué pour la Kobra X est de **1431,6 heures**, enregistré comme valeur initiale, modifiable dans `Hardware`. Les **691 h** sont des heures de production enregistrées, pas le compteur machine. Les **8,83 kg** sont une estimation issue de l'inventaire; ce ne sont pas un total réel prouvé. Sans relevé manuel en kg, le dashboard affiche **Non renseigné**.
-
-Le service worker utilise désormais une nouvelle version de cache et des téléchargements réseau sans cache pour les fichiers statiques.
-
-**Publier entièrement le contenu décompressé du ZIP à la racine du dépôt GitHub Pages, y compris `js/`, `css/` et `sw.js`.** Attendre GitHub Actions, puis recharger avec Ctrl+Maj+R. La page principale doit afficher `JJ3D · VUE ESSENTIELLE · v4.11.83`. Aucun changement de données. Sauvegarder les données JSON avant toute publication.
-
-Vérifications locales: noms de fichiers HTML réels, présence des assets, `node --check` sur `app.js`, `app-v4.11.83.js`, `sw.js`, intégrité ZIP. **Pas de test réel du site GitHub/Firebase**.
+- Fichiers de la dernière base au chargement confirmé (v4.11.80), avec **les noms habituels** `css/style.css` et `js/app.js`, jamais des fichiers versionnés renommés.
+- Dashboard **vraiment refait** selon la structure du tableau de bord Les Tricots de Jo : navigation mois précédent/suivant, 4 cartes, graphique des ventes 6 mois, Top 5, Atelier en cours, Impression & filament, panneau de statistiques détaillées séparé.
+- **Compteur réel Kobra X : 1 431,6 h** (dernier relevé fourni le 17 décembre 2026), distinct de 691 h historiques de production enregistrée. Mise à jour manuelle par fiche imprimante.
+- **Filament réel : non renseigné** tant que le propriétaire n'a pas saisi une valeur (kg) dans la fiche imprimante. Le total **estimé** des impressions est présenté distinctement et clairement étiqueté. Il n'existe aucun accès au compteur réel des kg de filament depuis ce site.
+- Règles : aucune modification aux transactions, stocks ou collections Firebase. Le tableau n'écrit aucune donnée; seuls les champs optionnels du profil imprimante enregistrent un relevé si l'utilisateur le saisit.
+- Le `sw.js` actuel n'intercepte plus les HTML, CSS, JS afin d'éviter la page blanche par ressources incohérentes en cache.
+- **Livraison complète** : remplacer tous les fichiers et dossiers, pas simplement la racine HTML. Atelier + Boutique v4.11.84.
+- Validation inclut vérification de syntaxe JS, liens aux assets, essais navigateur local sur desktop/mobile, sans connexion à Firebase.

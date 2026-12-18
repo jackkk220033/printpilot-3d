@@ -2,27 +2,26 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100c1f">
-<title>JJ3D v4.11.83</title>
-<meta name="jj3d-application-build" content="v4.11.83">
-<link rel="stylesheet" href="css/style-v4.11.83.css?v=4.11.83">
+<title>JJ3D v4.11.84</title>
+<link rel="stylesheet" href="css/style.css?v=4.11.84">
 <!-- Handlebars est facultatif : si ce CDN est bloqué, les fonctions continuent de marcher. -->
 <script defer src="https://cdn.jsdelivr.net/npm/handlebars@4.7.8/dist/handlebars.min.js"></script>
 <!-- Données Excel volontairement absentes des fichiers publiables : elles viennent du stockage local ou de Firebase. -->
 <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
-<script defer src="js/invoices.js?v=4.11.83"></script>
-<script defer src="js/pro-tools.js?v=4.11.83"></script>
-<script defer src="js/app-v4.11.83.js?v=4.11.83"></script>
-<script defer src="js/firebase-config.js?v=4.11.83"></script>
-<script defer src="js/notifications.js?v=4.11.83"></script>
-<script defer src="js/push-mobile.js?v=4.11.83"></script>
-<script type="module" src="js/cloud.js?v=4.11.83"></script>
+<script defer src="js/invoices.js?v=4.11.84"></script>
+<script defer src="js/pro-tools.js?v=4.11.84"></script>
+<script defer src="js/app.js?v=4.11.84"></script>
+<script defer src="js/firebase-config.js?v=4.11.84"></script>
+<script defer src="js/notifications.js?v=4.11.84"></script>
+<script defer src="js/push-mobile.js?v=4.11.84"></script>
+<script type="module" src="js/cloud.js?v=4.11.84"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="JJ3D">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script defer src="js/pwa-install.js?v=4.11.83"></script>
+<script defer src="js/pwa-install.js?v=4.11.84"></script>
 <style id="jj3d-brand-styles">
 /* Identité JJ3D — texte et page de démarrage (sans modifier les modules métier). */
 #jj3d-splash {position:fixed;z-index:2147483647;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle at 50% 38%,#312052,#110d20 65%,#090b17);color:#f8f5ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;opacity:1;transition:opacity .4s ease;pointer-events:auto}
@@ -35,7 +34,7 @@
 @keyframes jj3d-load{from{transform:translateX(-80%)}to{transform:translateX(280%)}}
 @media(prefers-reduced-motion:reduce){#jj3d-splash .jj3d-loading span{animation:none;width:100%}#jj3d-splash{transition:none}}
 </style>
-<style id="jj3d-header-logo-css">.jj3d-header-logo{width:44px;height:44px;object-fit:contain;vertical-align:middle;border-radius:11px;margin-right:10px;box-shadow:0 2px 12px #a34af555}.brand .jj3d-header-logo{flex-shrink:0}@media(max-width:600px){.jj3d-header-logo{width:36px;height:36px;margin-right:7px}}</style><link rel="stylesheet" href="css/invoices.css?v=4.11.83">
+<style id="jj3d-header-logo-css">.jj3d-header-logo{width:44px;height:44px;object-fit:contain;vertical-align:middle;border-radius:11px;margin-right:10px;box-shadow:0 2px 12px #a34af555}.brand .jj3d-header-logo{flex-shrink:0}@media(max-width:600px){.jj3d-header-logo{width:36px;height:36px;margin-right:7px}}</style><link rel="stylesheet" href="css/invoices.css?v=4.11.84">
 </head>
 <body>
 <div id="jj3d-splash" role="status" aria-label="Ouverture de JJ3D">
@@ -98,13 +97,13 @@ setTimeout(removeSplash,4200)})();</script>
      </div>
    </details>
  </nav>
- <div class="sidebar-foot"><div class="local-label" id="sidebar-storage">● &nbsp;Stockage local actif</div><p>v4.11.83 • Synchronisation Firebase</p></div>
+ <div class="sidebar-foot"><div class="local-label" id="sidebar-storage">● &nbsp;Stockage local actif</div><p>v4.11.84 • Synchronisation Firebase</p></div>
  </aside>
  <div class="workarea">
  <header class="topbar"><div><button type="button" id="menu-toggle" aria-label="Ouvrir le menu">☰</button><span>Atelier / <b id="page-name">Tableau de bord</b></span></div><div class="topright"><button type="button" class="secondary-btn cloud-open" id="open-cloud">☁ Synchronisation</button><button type="button" id="jj3d-live-bell" class="jj3d-live-bell" title="Centre de notifications" aria-label="Ouvrir le centre de notifications" aria-expanded="false" aria-controls="jj3d-notify-panel">🔔 <span id="jj3d-live-bell-count">0</span></button><span id="jj3d-boutique-sync-indicator" data-state="idle" role="status" aria-live="polite" class="jj3d-sync-pill">Boutique : connexion…</span><span id="today"></span><span class="avatar">3D</span></div></header>
  <section id="jj3d-notify-panel" class="jj3d-notify-panel" hidden aria-label="Notifications JJ3D"><header><strong>🔔 Notifications JJ3D</strong><button type="button" id="jj3d-notify-close" aria-label="Fermer">×</button></header><p id="jj3d-notify-status">Les alertes arrivent automatiquement lorsque JJ3D est ouvert.</p><div class="jj3d-notify-actions"><button type="button" id="jj3d-notify-enable">Activer les alertes du navigateur</button><button type="button" id="jj3d-notify-read">Tout marquer comme lu</button><button type="button" id="jj3d-notify-clear">🗑 Supprimer toutes les notifications</button><button type="button" data-jj3d-push>📱 Activer les notifications sur téléphone</button></div><div id="jj3d-notify-items" role="list"></div><small data-jj3d-push-status>Pour recevoir les alertes lorsque JJ3D est fermé, configure Firebase Cloud Messaging et active les notifications sur ton téléphone.</small></section>
  <div id="pp-notification-where" class="pp-notification-where" hidden aria-live="polite"></div>
- <main id="app" class="page"><p>Chargement de JJ3D…</p></main>
+ <main id="app" class="page"><p>Chargement de JJ3D v4.11.84…</p></main>
  </div>
 </div>
 <nav class="mobile-navigation" id="mobile-navigation" aria-label="Navigation mobile">
@@ -383,8 +382,8 @@ setTimeout(removeSplash,4200)})();</script>
    <label>Matériaux compatibles<input name="materials" maxlength="150" placeholder="Ex. PLA, PETG, TPU"></label>
    <label>Compteur réel affiché par l’imprimante (h)<input name="actualHours" type="number" min="0" max="1000000" step="0.1" placeholder="Ex. 1431.6"><small>Relève manuellement le compteur dans ton imprimante; JJ3D ne lit pas son firmware.</small></label>
    <label>Date du relevé<input name="actualHoursDate" type="date"></label>
-   <label>Filament réellement consommé (kg) — relevé manuel<input name="actualFilamentKg" type="number" min="0" max="1000000" step="0.01" placeholder="Ex. 12.50"><small>Facultatif. Ne pas copier l’estimation calculée depuis le stock; entrer un total réel seulement si tu le connais.</small></label>
-   <label>Date du relevé filament<input name="actualFilamentDate" type="date"></label>
+<label>Filament réellement consommé (kg) — relevé manuel<input name="actualFilamentKg" type="number" min="0" step="0.01" placeholder="Ex. 12,50"><small>Uniquement si tu connais le total réel. L’estimation de JJ3D reste séparée.</small></label>
+<label>Date du relevé filament<input name="actualFilamentDate" type="date"></label>
    <label>Heures antérieures non enregistrées (calcul estimé seulement)<input name="priorHours" type="number" min="0" max="1000000" step="0.1" placeholder="0"></label>
    <label>Compteur au dernier entretien (h)<input name="lastServiceHours" type="number" min="0" max="1000000" step="0.1" placeholder="0"></label>
    <label>Intervalle de rappel entretien (h)<input name="serviceInterval" type="number" min="0" max="1000000" step="1" placeholder="Ex. 100"></label>
@@ -399,22 +398,5 @@ setTimeout(removeSplash,4200)})();</script>
  <div class="dialog-head"><h2 id="printer-history-title">Historique de l'imprimante</h2><button type="button" id="printer-history-close" class="close" aria-label="Fermer">×</button></div>
  <div id="printer-history-content"></div>
 </dialog>
-<div id="pwa-install-area" style="position:fixed;right:14px;bottom:76px;z-index:1500"><button type="button" id="pwa-install" title="Installer JJ3D sur cet appareil" style="background:#4966d6;color:white;border:1px solid #8498ff;border-radius:12px;padding:10px 14px;box-shadow:0 3px 14px #0006;cursor:pointer">📲 Installer JJ3D</button><div id="pwa-install-help" role="status" hidden style="max-width:300px;background:#1b2944;color:white;padding:10px;border-radius:10px;margin-top:8px;font-size:13px"></div></div><script>
-// Diagnostic de version, sans toucher aux donnees Firebase.
-window.addEventListener('load',function(){
-  setTimeout(function(){
-    var p=(location.hash||'#dashboard').slice(1);
-    if(p!=='dashboard')return;
-    var main=document.getElementById('app');
-    if(main&&!main.querySelector('.jj79-dashboard')){
-      console.error('JJ3D v4.11.83 : un ancien JavaScript est encore execute.');
-      var info=document.createElement('div');
-      info.setAttribute('role','alert');
-      info.style.cssText='position:fixed;left:16px;right:16px;bottom:15px;padding:14px;background:#57213d;color:white;border:2px solid #ff8eb4;z-index:2147483600;border-radius:12px;font:600 13px system-ui';
-      info.textContent='Mise a jour incomplète : le navigateur utilise encore un ancien JavaScript JJ3D. Recharge sans cache (Ctrl + Maj + R) et verifie les fichiers GitHub.';
-      document.body.appendChild(info);
-    }
-  },3500);
-});
-</script></body>
+<div id="pwa-install-area" style="position:fixed;right:14px;bottom:76px;z-index:1500"><button type="button" id="pwa-install" title="Installer JJ3D sur cet appareil" style="background:#4966d6;color:white;border:1px solid #8498ff;border-radius:12px;padding:10px 14px;box-shadow:0 3px 14px #0006;cursor:pointer">📲 Installer JJ3D</button><div id="pwa-install-help" role="status" hidden style="max-width:300px;background:#1b2944;color:white;padding:10px;border-radius:10px;margin-top:8px;font-size:13px"></div></div></body>
 </html>
