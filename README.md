@@ -1,15 +1,11 @@
-# JJ3D v4.11.82 — RÉPARATION DU CHARGEMENT
+# JJ3D v4.11.83 — Tableau de bord vérifié
 
-**Correctif urgent de la version 4.11.81** : la page n’était plus stylisée et restait bloquée sur « Chargement de JJ3D ».
+Correction du chargement de l’ancien dashboard : les fichiers `js/app-v4.11.83.js` et `css/style-v4.11.83.css` sont désormais **présents** et explicitement chargés par `index.html`. Les fichiers originaux `js/app.js` et `css/style.css` sont conservés.
 
-- Les chemins d'origine `css/style.css` et `js/app.js` sont rétablis dans `index.html` et `sw.js`.
-- Le cache PWA passe à `printpilot-static-v4.11.82` et les URLs des scripts/feuilles de style portent `?v=4.11.82`.
-- Les fichiers temporaires `css/style-v4.11.81.css` et `js/app-v4.11.81.js` ne sont plus nécessaires.
-- Le dashboard épuré de la version précédente, le relevé Kobra X (1 431,6 h déclaré) et la saisie des kilos réels sont conservés.
-- Aucune donnée Firestore n'est modifiée par ce ZIP.
+Accueil: quatre indicateurs en haut (ventes, profits, compteur réel Kobra X, filament réel si connu) et quatre grands panneaux. Statistiques historiques dans la page `Statistiques détaillées`. Le dernier relevé communiqué pour la Kobra X est de **1431,6 heures**, enregistré comme valeur initiale, modifiable dans `Hardware`. Les **691 h** sont des heures de production enregistrées, pas le compteur machine. Les **8,83 kg** sont une estimation issue de l'inventaire; ce ne sont pas un total réel prouvé. Sans relevé manuel en kg, le dashboard affiche **Non renseigné**.
 
-## Installation sur GitHub Pages
+Le service worker utilise désormais une nouvelle version de cache et des téléchargements réseau sans cache pour les fichiers statiques.
 
-**Déployer TOUT le contenu du ZIP, y compris les répertoires `css/` et `js/`.** Vérifier que GitHub Actions termine et que les fichiers `https://jackkk220033.github.io/printpilot-3d/css/style.css` et `https://jackkk220033.github.io/printpilot-3d/js/app.js` répondent bien.
+**Publier entièrement le contenu décompressé du ZIP à la racine du dépôt GitHub Pages, y compris `js/`, `css/` et `sw.js`.** Attendre GitHub Actions, puis recharger avec Ctrl+Maj+R. La page principale doit afficher `JJ3D · VUE ESSENTIELLE · v4.11.83`. Aucun changement de données. Sauvegarder les données JSON avant toute publication.
 
-En cas de page blanche : effectuer Ctrl+Maj+R sur le site et vérifier que `css/style.css?v=4.11.82` et `js/app.js?v=4.11.82` retournent HTTP 200 dans l'onglet Réseau des outils développeur. Ne pas effacer les données du site/localStorage sans sauvegarde préalable.
+Vérifications locales: noms de fichiers HTML réels, présence des assets, `node --check` sur `app.js`, `app-v4.11.83.js`, `sw.js`, intégrité ZIP. **Pas de test réel du site GitHub/Firebase**.
