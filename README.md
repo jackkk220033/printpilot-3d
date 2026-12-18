@@ -1,12 +1,15 @@
-# JJ3D v4.11.91 — Hors production, logo et JJ3D Data
+# JJ3D v4.11.92 — Hors production et JJ3D Data
 
-- Bouton **Classer hors production** visible sur toutes les fiches produits actives dans Produits et Impressions, même si le compteur d’unités fabriquées n’est pas renseigné. Ce classement masque la fiche du catalogue actif **sans modifier les stocks, heures ni filaments**.
-- **Déplacer des unités** est une action distincte lorsque les quantités stock et fabriquées le permettent; elle conserve les contrôles existants.
-- Favicon JJ3D (`icons/icon-192.png`) déclaré sur toutes les pages et mis en cache avec version 4.11.91.
-- JJ3D Data reste dans l’Atelier (`#jj3d-data`) avec menu gauche et graphique mensuel. `jj3d-data.html` est conservé comme page dédiée pour l’affichage embarqué.
-- Retour aux chemins stables `js/app.js` et `css/style.css`; leur paramètre de version change.
+## Corrections
+- `Classer hors production` sur **toutes les cartes actives**. Le JS principal produit le bouton; un garde indépendant dans `index.html` l’insère si un vieux rendu produit l’omet.
+- Le clic utilise la fonction existante de classement, et **ne déduit pas le stock ni le filament**.
+- La page JJ3D Data intégrée conserve son iframe lors des synchronisations Firebase, au lieu de recommencer le chargement à chaque rendu.
+- Accès de secours « Ouvrir en pleine page » dans la même page.
+- Les chemins habituels des ressources ont été conservés; versions cohérentes des deux interfaces.
+- Aucun changement aux données Firebase lors de la publication.
 
-## Vérifications
-Tests de syntaxe JavaScript, présence des fichiers, test d’ouverture dans Chromium avec données locales fictives. Firebase réel et publication GitHub non testés.
+## Publication
+Faire une sauvegarde JSON puis déployer tout le contenu du ZIP à la racine du dépôt GitHub. Ne jamais remplacer un dossier incomplet. Pour vérifier, afficher les boutons « Classer hors production » sur Produits et ouvrir JJ3D Data via le menu.
 
-Sauvegarde JSON avant publication. Publier tous les fichiers **et tous les sous-dossiers** à la racine du dépôt, sans ajouter un dossier enveloppe.
+## Tests
+Tests automatisés locaux uniquement, sans connexion aux données Firebase de production.
