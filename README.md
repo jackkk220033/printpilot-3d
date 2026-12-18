@@ -10,9 +10,17 @@
 - Validation inclut vérification de syntaxe JS, liens aux assets, essais navigateur local sur desktop/mobile, sans connexion à Firebase.
 
 
-## v4.11.85 — JJ3D DATA
+## v4.11.86 — JJ3D DATA
 Nouvelle page **jj3d-data.html** avec le même agencement que le tableau de bord des Tricots de Jo, en couleurs JJ3D. Accessible depuis le menu Atelier sous Tableau de bord. Elle est indépendante et en lecture seule, n'altère aucune commande/facture/stock.
 Données lues de Firestore `workspaces/{uid}.data` lorsque connecté; solution de repli localStorage du navigateur courant. En cas de déconnexion ou de données indisponibles, la page l'indique.
 Ventes, profits, top cinq, canaux et commission calculés depuis les ventes non annulées/masquées; temps mensuel depuis impressions datées; stock depuis les produits enregistrés. L'historique des versements de commission n'est pas établi dans la vente standard : indiqué comme non suivi, sans inventer de paiement.
 
 Pour charger l'interface, il faut publier TOUS les fichiers du ZIP (`jj3d-data.html`, `css/jj3d-data.css`, `js/jj3d-data.js` inclus).
+
+
+## v4.11.86 — Classement hors production accessible
+- Le bouton « Classer hors production » est affiché sur toutes les fiches produits, même si stock=0 ou fabriqués=0.
+- Avec des unités fabriquées et disponibles : l’action existante « Déplacer des unités » est conservée.
+- Sinon : classement administratif de la fiche (masquée du catalogue actif), sans toucher aux quantités, au temps, aux consommations ni aux ventes.
+- Rétablissement possible depuis « Personnel / Échecs / Tests » → « Produits classés hors production ».
+- Le filtre « hiddenOffProduction » déjà en place est réutilisé pour éviter les doubles statuts.
