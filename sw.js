@@ -1,8 +1,8 @@
-/* JJ3D — PWA 4.11.94
+/* JJ3D — PWA 4.11.95
    Cache uniquement les ressources locales statiques et les pages publiques.
    Les requêtes Firebase, APIs, auth et images distantes ne sont pas interceptées.
    L'installation ne garantit pas le fonctionnement hors ligne des données Firebase. */
-const CACHE = 'printpilot-static-v4.11.94';
+const CACHE = 'printpilot-static-v4.11.95';
 const STATIC = [
   './', './jj3d-data.html', './index.html', './boutique.html', './atelier-plus.html', './messages.html',
   './css/jj3d-data.css', './css/style.css', './css/boutique.css', './css/atelier-plus.css',
@@ -25,7 +25,7 @@ self.addEventListener('activate', e => {
     await self.clients.claim();
   }));
 });
-// v4.11.94 : ne pas intercepter les navigations, CSS ni JavaScript.
+// v4.11.95 : ne pas intercepter les navigations, CSS ni JavaScript.
 // Cela empêche les anciennes versions en cache d'être servies à la place du nouveau site.
 self.addEventListener('fetch', e => { /* network handled by browser */ });
 
