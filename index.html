@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100c1f">
-<title>JJ3D v4.11.99</title>
-<link rel="stylesheet" href="css/style.css?v=4.11.99">
+<title>JJ3D v4.12.00</title>
+<link rel="stylesheet" href="css/style.css?v=4.12.00">
 <!-- Handlebars est facultatif : si ce CDN est bloqué, les fonctions continuent de marcher. -->
 <script defer src="https://cdn.jsdelivr.net/npm/handlebars@4.7.8/dist/handlebars.min.js"></script>
 <!-- Données Excel volontairement absentes des fichiers publiables : elles viennent du stockage local ou de Firebase. -->
@@ -11,18 +11,18 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 
 
-<!-- JJ3D app v4.11.99 inline at end of body; cannot drift from HTML build -->
-<script defer src="js/firebase-config.js?v=4.11.99"></script>
-<script defer src="js/notifications.js?v=4.11.99"></script>
-<script defer src="js/push-mobile.js?v=4.11.99"></script>
-<script type="module" src="js/cloud.js?v=4.11.99"></script>
+<!-- JJ3D app v4.12.00 inline at end of body; cannot drift from HTML build -->
+<script defer src="js/firebase-config.js?v=4.12.00"></script>
+<script defer src="js/notifications.js?v=4.12.00"></script>
+<script defer src="js/push-mobile.js?v=4.12.00"></script>
+<script type="module" src="js/cloud.js?v=4.12.00"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="JJ3D">
-<meta name="jj3d-build" content="4.11.99">
+<meta name="jj3d-build" content="4.12.00">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script defer src="js/pwa-install.js?v=4.11.99"></script>
+<script defer src="js/pwa-install.js?v=4.12.00"></script>
 <style id="jj3d-brand-styles">
 /* Identité JJ3D — texte et page de démarrage (sans modifier les modules métier). */
 #jj3d-splash {position:fixed;z-index:2147483647;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle at 50% 38%,#312052,#110d20 65%,#090b17);color:#f8f5ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;opacity:1;transition:opacity .4s ease;pointer-events:auto}
@@ -35,7 +35,7 @@
 @keyframes jj3d-load{from{transform:translateX(-80%)}to{transform:translateX(280%)}}
 @media(prefers-reduced-motion:reduce){#jj3d-splash .jj3d-loading span{animation:none;width:100%}#jj3d-splash{transition:none}}
 </style>
-<style id="jj3d-header-logo-css">.jj3d-header-logo{width:44px;height:44px;object-fit:contain;vertical-align:middle;border-radius:11px;margin-right:10px;box-shadow:0 2px 12px #a34af555}.brand .jj3d-header-logo{flex-shrink:0}@media(max-width:600px){.jj3d-header-logo{width:36px;height:36px;margin-right:7px}}</style><link rel="stylesheet" href="css/invoices.css?v=4.11.99">
+<style id="jj3d-header-logo-css">.jj3d-header-logo{width:44px;height:44px;object-fit:contain;vertical-align:middle;border-radius:11px;margin-right:10px;box-shadow:0 2px 12px #a34af555}.brand .jj3d-header-logo{flex-shrink:0}@media(max-width:600px){.jj3d-header-logo{width:36px;height:36px;margin-right:7px}}</style><link rel="stylesheet" href="css/invoices.css?v=4.12.00">
 <style id="jj90-integrated-data-css">
 /* JJ3D Data lives in the standard Atelier shell; no global stylesheet overrides. */
 #app:has(.jj90-data-wrap){padding:0!important;max-width:none!important;overflow:visible!important}
@@ -43,7 +43,7 @@
 .jj90-data-frame{display:block;width:100%;height:1050px;min-height:850px;border:0;background:#101222;overflow:hidden}
 @media(max-width:650px){.jj90-data-frame{min-height:1000px}}
 </style>
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4.11.99">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4.12.00">
 <style id="jj92-verified-fixes">
 .jj92-data-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 18px;background:#191f35;color:#e5d8ff;font-weight:750;border-bottom:1px solid #554473}
 .jj92-data-toolbar a{font-size:13px;border:1px solid #705b9b;background:#2a2545;padding:9px 12px;border-radius:10px;color:#fff;text-decoration:none}
@@ -113,13 +113,13 @@ setTimeout(removeSplash,4200)})();</script>
      </div>
    </details>
  </nav>
- <div class="sidebar-foot"><div class="local-label" id="sidebar-storage">● &nbsp;Stockage local actif</div><p>v4.11.99 • Synchronisation Firebase</p></div>
+ <div class="sidebar-foot"><div class="local-label" id="sidebar-storage">● &nbsp;Stockage local actif</div><p>v4.12.00 • Synchronisation Firebase</p></div>
  </aside>
  <div class="workarea">
  <header class="topbar"><div><button type="button" id="menu-toggle" aria-label="Ouvrir le menu">☰</button><span>Atelier / <b id="page-name">Tableau de bord</b></span></div><div class="topright"><button type="button" class="secondary-btn cloud-open" id="open-cloud">☁ Synchronisation</button><button type="button" id="jj3d-live-bell" class="jj3d-live-bell" title="Centre de notifications" aria-label="Ouvrir le centre de notifications" aria-expanded="false" aria-controls="jj3d-notify-panel">🔔 <span id="jj3d-live-bell-count">0</span></button><span id="jj3d-boutique-sync-indicator" data-state="idle" role="status" aria-live="polite" class="jj3d-sync-pill">Boutique : connexion…</span><span id="today"></span><span class="avatar">3D</span></div></header>
  <section id="jj3d-notify-panel" class="jj3d-notify-panel" hidden aria-label="Notifications JJ3D"><header><strong>🔔 Notifications JJ3D</strong><button type="button" id="jj3d-notify-close" aria-label="Fermer">×</button></header><p id="jj3d-notify-status">Les alertes arrivent automatiquement lorsque JJ3D est ouvert.</p><div class="jj3d-notify-actions"><button type="button" id="jj3d-notify-enable">Activer les alertes du navigateur</button><button type="button" id="jj3d-notify-read">Tout marquer comme lu</button><button type="button" id="jj3d-notify-clear">🗑 Supprimer toutes les notifications</button><button type="button" data-jj3d-push>📱 Activer les notifications sur téléphone</button></div><div id="jj3d-notify-items" role="list"></div><small data-jj3d-push-status>Pour recevoir les alertes lorsque JJ3D est fermé, configure Firebase Cloud Messaging et active les notifications sur ton téléphone.</small></section>
  <div id="pp-notification-where" class="pp-notification-where" hidden aria-live="polite"></div>
- <main id="app" class="page"><p>Chargement de JJ3D v4.11.99…</p></main>
+ <main id="app" class="page"><p>Chargement de JJ3D v4.12.00…</p></main>
  </div>
 </div>
 <nav class="mobile-navigation" id="mobile-navigation" aria-label="Navigation mobile">
@@ -447,7 +447,7 @@ function refreshOffDropdown(){
  if(!form||!sel)return;
  let products=[];
  try{const adapter=window.PrintPilotCloudAdapter;if(adapter&&typeof adapter.exportState==='function'){const x=adapter.exportState();products=Array.isArray(x?.products)?x.products:[];}}
- catch(e){console.warn('JJ3D v4.11.99 diagnostic des produits',e);}
+ catch(e){console.warn('JJ3D v4.12.00 diagnostic des produits',e);}
  if(!products.length)return;
  products=products.filter(p=>!p.hiddenOffProduction).sort((a,b)=>(Number(a.shopId)||0)-(Number(b.shopId)||0));
  const q=(document.getElementById('off-product-search')?.value||'').trim().toLocaleLowerCase('fr-CA');
@@ -480,11 +480,11 @@ document.addEventListener('DOMContentLoaded',schedule);schedule();
 })();
 </script>
 
-<!-- JJ3D v4.11.99: code métier embarqué avec le HTML pour éliminer le décalage du cache js/app.js -->
-<script src="js/invoices.js?v=4.11.99"></script>
-<script src="js/pro-tools.js?v=4.11.99"></script>
-<script id="jj3d-v98-engine">
-/* JJ3D v4.11.99 — HTML/CSS/JavaScript natif, sans Node.js.
+<!-- JJ3D v4.12.00: code métier embarqué avec le HTML pour éliminer le décalage du cache js/app.js -->
+<script src="js/invoices.js?v=4.12.00"></script>
+<script src="js/pro-tools.js?v=4.12.00"></script>
+<script id="jj3d-v41200-engine">
+/* JJ3D v4.12.00 — HTML/CSS/JavaScript natif, sans Node.js.
    Handlebars améliore facultativement le rendu des cartes, mais n'est pas nécessaire. */
 (() => {
  'use strict';
@@ -859,7 +859,7 @@ document.addEventListener('DOMContentLoaded',schedule);schedule();
   render();notify('✓ '+changes.length+' variantes corrigées. Réattribue leurs photos individuellement.');
  }
  function productPage(){const p=commercialProducts();return header('CATALOGUE','Mes produits','Tes modèles et leurs prix. Pour fabriquer un nouveau modèle, utilise « Impressions » : la fiche se crée automatiquement.',`<div class="header-actions"><button type="button" class="secondary-btn" data-go="commandes-perso">📝 Commandes personnalisées</button><button type="button" class="secondary-btn" id="repair-variant-ids">🔧 Réparer ID variantes</button><button type="button" class="primary-btn" id="add-product">＋ Ajouter un produit</button>${importButton()}</div>`)+warning()+(p.length?'':excelNotice())+`<div class="stats-grid three">${statCard('⬡',number(p.length),'Produits / variantes')}${statCard('▣',number(p.reduce((s,r)=>s+safeNum(r.stock),0)),'Unités en stock')}${statCard('$',money(p.reduce((s,r)=>s+safeNum(r.stock)*safeNum(r.price),0)),'Valeur stock au prix de vente')}</div><section class="panel"><div class="panel-head"><div><h2>Tous mes produits</h2><p>Produits Excel et produits créés dans PrintPilot.</p></div><input class="table-filter" id="product-search" placeholder="Rechercher un produit…" type="search"></div>${filterToolbar('produits')}<div id="product-results">${productRows('')}</div></section>`;}
- function productRows(searchTerm){const p=filteredProducts('produits',searchTerm);return p.length?`<div class="inventory-card-grid">${p.map(r=>`<article class="inventory-card"><button type="button" class="admin-product-preview" data-view-admin-product="${esc(r.shopId)}" aria-label="Agrandir ${esc(r.name)}">${productThumb(r,'product-card-image')}</button><div class="inventory-card-head"><div><h3>${esc(r.name)}</h3><small>ID stock #${esc(r.shopId)} · ${esc(r.id)}</small></div><strong>${money(r.price)}</strong></div><div class="detail-grid"><div><small>Catégorie</small><strong>${esc(r.category||'—')}</strong></div><div><small>Couleurs</small><strong>${esc(r.colors||'—')}</strong></div><div><small>En stock</small><strong>${number(r.stock)}</strong></div><div><small>Temps d’impression</small><strong>${esc(excelPrintDuration(r))}</strong></div><div><small>Coût / unité</small><strong>${money(r.unitCost)}</strong></div><div><small>Montant du temps facturé (${money(r.hourlyRate??2)}/h)</small><strong>${money(r.printTimeCost??safeNum(r.timeDays)*24*2)}</strong></div><div><small>Profit estimé</small><strong>${money(r.unitProfit)}</strong></div></div><div class="actions" data-jj3d-product-actions-build="4.11.99"><button type="button" class="secondary-btn" data-edit-product="${esc(r.shopId)}">✎ Modifier</button><button type="button" class="secondary-btn" data-new-print-product="${esc(r.id)}">＋ Impression</button><button type="button" class="secondary-btn" data-new-sale-product="${esc(r.id)}">＄ Vente</button><button type="button" class="secondary-btn jj3d-off-action" data-open-move-off="${esc(r.id)}">↪ Hors production</button><button type="button" class="secondary-btn" data-archive-product-off="${esc(r.id)}">⚠ Retirer la fiche</button><button type="button" class="secondary-btn" data-upload-product="${esc(r.shopId)}">🖼 Importer photo</button><button type="button" class="secondary-btn" data-camera-product="${esc(r.shopId)}">📸 Prendre photo</button></div></article>`).join('')}</div>`:'<p class="empty">Aucun produit à afficher.</p>';}
+ function productRows(searchTerm){const p=filteredProducts('produits',searchTerm);return p.length?`<div class="inventory-card-grid">${p.map(r=>`<article class="inventory-card"><button type="button" class="admin-product-preview" data-view-admin-product="${esc(r.shopId)}" aria-label="Agrandir ${esc(r.name)}">${productThumb(r,'product-card-image')}</button><div class="inventory-card-head"><div><h3>${esc(r.name)}</h3><small>ID stock #${esc(r.shopId)} · ${esc(r.id)}</small></div><strong>${money(r.price)}</strong></div><div class="detail-grid"><div><small>Catégorie</small><strong>${esc(r.category||'—')}</strong></div><div><small>Couleurs</small><strong>${esc(r.colors||'—')}</strong></div><div><small>En stock</small><strong>${number(r.stock)}</strong></div><div><small>Temps d’impression</small><strong>${esc(excelPrintDuration(r))}</strong></div><div><small>Coût / unité</small><strong>${money(r.unitCost)}</strong></div><div><small>Montant du temps facturé (${money(r.hourlyRate??2)}/h)</small><strong>${money(r.printTimeCost??safeNum(r.timeDays)*24*2)}</strong></div><div><small>Profit estimé</small><strong>${money(r.unitProfit)}</strong></div></div><div class="actions" data-jj3d-product-actions-build="4.12.00"><button type="button" class="secondary-btn" data-edit-product="${esc(r.shopId)}">✎ Modifier</button><button type="button" class="secondary-btn" data-new-print-product="${esc(r.id)}">＋ Impression</button><button type="button" class="secondary-btn" data-new-sale-product="${esc(r.id)}">＄ Vente</button><button type="button" class="secondary-btn jj3d-off-action" data-open-move-off="${esc(r.id)}">↪ Hors production</button><button type="button" class="secondary-btn" data-archive-product-off="${esc(r.id)}">⚠ Retirer la fiche</button><button type="button" class="secondary-btn" data-upload-product="${esc(r.shopId)}">🖼 Importer photo</button><button type="button" class="secondary-btn" data-camera-product="${esc(r.shopId)}">📸 Prendre photo</button></div></article>`).join('')}</div>`:'<p class="empty">Aucun produit à afficher.</p>';}
 
  function fixChristmasColors(){
   const expected=[['20','Bleu'],['21','Blanc'],['22','Or / Mauve']];
@@ -1085,6 +1085,27 @@ document.addEventListener('DOMContentLoaded',schedule);schedule();
   const pic=await getPhoto('print:'+id);if(pic&&document.getElementById('product-dialog').open){newProductPhotoDraft=pic;const img=document.createElement('img');img.src=pic;img.alt='Photo de l’impression';document.getElementById('product-new-photo-preview').replaceChildren(img);}
   updateProductCost();
  }
+
+ function jjAllocateInitialProductStock(quantity){
+  if(!quantity)return {usage:[],nextRolls:rolls};
+  const rows=[...document.querySelectorAll('#product-material-lines .product-material-line')].filter(x=>x.querySelector('.product-grams')?.value.trim());
+  if(!rows.length)return {error:'Indique le filament utilisé pour les unités déjà produites (ou crée la fiche avec stock 0).'};
+  const available=new Map(rolls.map(r=>[r.id,Number(r.remaining)||0]));const applied=new Map();
+  for(const row of rows){
+   const unit=Number(row.querySelector('.product-grams').value),total=Math.round(unit*quantity*1000)/1000;
+   if(!Number.isFinite(total)||total<=0)return {error:'Grammes par unité invalides.'};
+   const color=row.querySelector('.jj-filament-color')?.value||'';
+   const manual=color==='__manual__',brand=row.querySelector('.jj-filament-brand')?.value||'',material=row.querySelector('.jj-filament-material')?.value||'';
+   const candidates=manual?rolls.filter(r=>r.id===row.querySelector('.jj-filament-manual')?.value):rolls.filter(r=>filamentColorKey(r.color)===filamentColorKey(color)&&filamentKey(r.material)===filamentKey(material)&&(!brand||filamentKey(r.brand)===filamentKey(brand)));
+   if(!candidates.length)return {error:'Aucune bobine compatible pour '+(color||'la ligne de filament')+'.'};
+   let need=total;
+   for(const r of candidates){const take=Math.min(need,Math.max(0,available.get(r.id)||0));if(take<=0)continue;available.set(r.id,Math.round((available.get(r.id)-take)*1000)/1000);applied.set(r.id,(applied.get(r.id)||0)+take);need=Math.round((need-take)*1000)/1000;if(need<0.00001)break;}
+   if(need>0.00001)return {error:'Filament insuffisant ('+(color||candidates[0].color)+') : '+number(need,2)+' g manquants. Stock et produit inchangés.'};
+  }
+  const nextRolls=rolls.map(r=>({...r,remaining:available.get(r.id)}));
+  const usage=[...applied].map(([rollId,grams])=>({rollId,grams,label:(rolls.find(r=>r.id===rollId)?.brand||'')+' — '+(rolls.find(r=>r.id===rollId)?.color||'')}));
+  return {usage,nextRolls};
+ }
  function saveProduct(event){
   event.preventDefault();const f=event.currentTarget,raw=Object.fromEntries(new FormData(f)),err=document.getElementById('product-form-error');err.textContent='';
   const name=String(raw.name||'').trim(),originalId=String(raw.originalId||''),originalShopId=String(raw.originalShopId||''),id=String(raw.id||'').trim()||originalId||'PROD-'+Date.now().toString(36).toUpperCase(),resolvedMaterials=productMaterialLines(),materialsRaw=resolvedMaterials.materials;
@@ -1107,10 +1128,19 @@ document.addEventListener('DOMContentLoaded',schedule);schedule();
   // Commission en modèle Excel : fraction 0..1. Existing XLSM uses e.g. 0.30.
   const next={...extras,products:ensureShopIds(prev?extras.products.map(p=>String(p.shopId)===originalShopId?row:p):[...extras.products,row])};
   if(convertingPrintId){
+   // Cette impression a déjà consommé ses grammes : ne jamais les reprendre.
    const nextPrints=prints.map(p=>p.id===convertingPrintId?{...p,productId:id}:p);
    if(!persistWorkshop(rolls,nextPrints,next)){err.textContent='Impossible de créer le produit associé.';return;}
+  }else if(!prev&&stock>0){
+   // Nouvelle fiche avec unités physiquement déjà fabriquées : production initiale réelle.
+   const initial=jjAllocateInitialProductStock(stock);
+   if(initial.error){err.textContent=initial.error;return;}
+   const now=new Date().toISOString();const minutes=hours*60+mins;
+   const entry={id:'print-initial-'+crypto.randomUUID(),date:now.slice(0,10),productId:id,product:name,printer:row.printer,quantity:stock,minutes,notes:'Production initiale enregistrée à la création de la fiche — débit filament automatique.',usage:initial.usage,hardwareUsage:[],status:'active',createdAt:now,updatedAt:now,source:'product-initial-v4.12.00'};
+   const nextProducts=next.products.map(p=>p.id===id?{...p,printed:stock}:p);
+   if(!persistWorkshop(initial.nextRolls,[...prints,entry],{...next,products:nextProducts})){err.textContent='Impossible de sauvegarder la production initiale.';return;}
   }else if(!persistExtras(next)){err.textContent='Impossible de sauvegarder le produit.';return;}
-  convertingPrintId=null;document.getElementById('product-dialog').close();render();notify(prev?'✓ Variante #'+originalShopId+' mise à jour. Stock et filament inchangés.':'✓ Produit créé, impression reliée, catalogue mis à jour. Aucun filament déduit en double.');
+  convertingPrintId=null;document.getElementById('product-dialog').close();render();notify(prev?'✓ Fiche mise à jour (aucun débit filament par simple édition).':stock>0?'✓ Produit et production initiale enregistrés : filament déduit, temps et stock suivis.':'✓ Fiche produit créée (stock 0) : aucun filament débité.');
   // Le numéro de stock suit la photo malgré les modifications de l'ID descriptif.
   if(newProductPhotoDraft){const image=newProductPhotoDraft;newProductPhotoDraft=null;const saved=next.products.find(p=>p.id===id&&(!prev||String(p.shopId)===originalShopId));if(saved)setPhoto(uniqueProductPhotoKey(saved),image).then(()=>hydratePhotos()).catch(e=>{console.error(e);notify('Produit enregistré, mais photo non synchronisée. Réessaie sur la fiche.',true);});}
  }
@@ -1127,6 +1157,7 @@ document.addEventListener('DOMContentLoaded',schedule);schedule();
   const result=existing.filter(v=>!(v.invoiceId&&v.source==='JJ3D Facture'));
   for(const invoice of invoices){
    if(!invoice?.id)continue;
+   if(invoice.saleId && existing.some(v=>String(v.id)===String(invoice.saleId)&&v.status!=='cancelled'))continue;
    const old=generated.get(String(invoice.id))||{};
    const lines=Array.isArray(invoice.lines)?invoice.lines:[];
    const subtotal=lines.reduce((a,l)=>a+(Number(l.qty)||0)*(Number(l.price)||0),0);
@@ -1150,7 +1181,54 @@ document.addEventListener('DOMContentLoaded',schedule);schedule();
   for(const [id,sale] of generated){if(!byId.has(id))result.push({...sale,status:'cancelled',gross:0,profit:0,cost:0});}
   return {...next,sales:result};
  }
- function persistExtras(next){backupBeforeChange();try{next=window.JJ3DPro?.audit(extras,next)||next;next=reconcileInvoiceSales(next);const str=JSON.stringify(next);localStorage.setItem(EXTRA_KEY,str);if(localStorage.getItem(EXTRA_KEY)!==str)throw Error('Échec de vérification');extras=next;queueMicrotask(()=>window.dispatchEvent(new Event('printpilot:changed')));return true;}catch(e){console.error('Sauvegarde hardware:',e);notify('Impossible de sauvegarder le hardware.',true);return false;}}
+
+ // JJ3D v4.12.00 : mouvement d'inventaire idempotent, lié à la facture.
+ // Les anciennes factures payées sont hors périmètre (pas de déduction rétroactive).
+ function reconcileInvoiceInventory(next){
+  const before=new Map((extras.invoices||[]).filter(x=>x?.id).map(x=>[String(x.id),x]));
+  const current=(next.invoices||[]).map(x=>({...x}));
+  const products=(next.products||[]).map(x=>({...x}));
+  let changed=false;
+  const qtyMap=inv=>{
+   const counts=new Map();
+   for(const line of inv.lines||[]){
+    const id=String(line.productId||'');const shop=String(line.shopId||'');
+    if(!id&&!shop)continue; // Ligne libre : jamais de déduction basée sur le nom.
+    const product=products.find(p=>(id&&String(p.id)===id)||(shop&&String(p.shopId)===shop));
+    if(!product)throw Error('Produit de facture introuvable : '+(line.name||id||shop)+'. Aucun stock modifié.');
+    const qty=Number(line.qty);
+    if(!Number.isInteger(qty)||qty<=0)throw Error('Quantité de facture invalide pour '+product.name);
+    counts.set(product.id,(counts.get(product.id)||0)+qty);
+   }
+   return counts;
+  };
+  const saleIds=new Set((next.sales||[]).filter(x=>x.status!=='cancelled').map(x=>String(x.id)));
+  for(let i=0;i<current.length;i++){
+   const inv=current[i],old=before.get(String(inv.id));
+   if(!inv.id)continue;
+   // La facture d'une vente déjà enregistrée n'enlève jamais le stock à nouveau.
+   if(inv.saleId&&saleIds.has(String(inv.saleId)))continue;
+   const wasApplied=!!old?.stockAppliedV412;
+   const shouldApply=inv.status==='paid'&&(!old||old.status!=='paid'||wasApplied);
+   // Une facture déjà payée avant cette version est préservée, même si on l'édite.
+   if(old?.status==='paid'&&!wasApplied)continue;
+   if(!wasApplied&&!shouldApply)continue;
+   const previous=wasApplied?qtyMap(old):new Map();
+   const target=inv.status==='paid'?qtyMap(inv):new Map();
+   const ids=new Set([...previous.keys(),...target.keys()]);
+   for(const id of ids){
+    const p=products.find(x=>x.id===id);const delta=(target.get(id)||0)-(previous.get(id)||0);
+    if(delta>Number(p.stock||0)+1e-7)throw Error('Stock insuffisant pour '+p.name+' : '+p.stock+' disponible(s), '+delta+' requis. Facture non enregistrée.');
+    p.stock=Math.round((Number(p.stock||0)-delta)*1000)/1000;
+    p.sold=Math.max(0,Number(p.sold||0)+delta);
+    changed=changed||!!delta;
+   }
+   current[i]={...inv,stockAppliedV412:inv.status==='paid',stockAppliedAt:inv.status==='paid'?(old?.stockAppliedAt||new Date().toISOString()):null};
+   changed=true;
+  }
+  return changed?{...next,products,invoices:current}:next;
+ }
+ function persistExtras(next){backupBeforeChange();try{next=window.JJ3DPro?.audit(extras,next)||next;next=reconcileInvoiceInventory(next);next=reconcileInvoiceSales(next);const str=JSON.stringify(next);localStorage.setItem(EXTRA_KEY,str);if(localStorage.getItem(EXTRA_KEY)!==str)throw Error('Échec de vérification');extras=next;queueMicrotask(()=>window.dispatchEvent(new Event('printpilot:changed')));return true;}catch(e){console.error('Sauvegarde hardware:',e);notify(e?.message||'Impossible de sauvegarder.',true);return false;}}
  function openHardware(id){const r=id?extras.hardware.find(x=>x.id===id):null;const f=document.getElementById('hardware-form');f.reset();document.getElementById('hardware-error').textContent='';document.getElementById('hardware-dialog-title').textContent=r?'Modifier du hardware':'Ajouter du hardware';if(r){for(const [k,v] of Object.entries(r)){const inp=f.elements.namedItem(k);if(inp)inp.value=v??'';}f.elements.namedItem('originalId').value=r.id;}else{f.elements.namedItem('originalId').value='';f.elements.namedItem('initial').value='1';f.elements.namedItem('remaining').value='1';f.elements.namedItem('threshold').value='5';f.elements.namedItem('unitCost').value='0';}document.getElementById('hardware-dialog').showModal();}
  function saveHardware(e){e.preventDefault();const f=e.currentTarget;const data=Object.fromEntries(new FormData(f));const originalId=data.originalId;const id=data.id.trim();const row={...(extras.hardware.find(r=>r.id===originalId)||{}),id,name:data.name.trim(),category:data.category.trim(),initial:Number(data.initial),remaining:Number(data.remaining),threshold:Number(data.threshold),unitCost:Number(data.unitCost),supplier:data.supplier.trim(),notes:data.notes.trim()};const err=document.getElementById('hardware-error');if(!id||!row.name||!Number.isFinite(row.initial)||row.initial<0||!Number.isFinite(row.remaining)||row.remaining<0||!Number.isFinite(row.threshold)||row.threshold<0||!Number.isFinite(row.unitCost)||row.unitCost<0){err.textContent='Vérifie le nom, la référence et les valeurs numériques (0 ou plus).';return;}if(extras.hardware.some(r=>r.id===id&&r.id!==originalId)){err.textContent='Cet ID existe déjà : choisis une référence unique.';return;}const next={...extras,hardware:originalId?extras.hardware.map(r=>r.id===originalId?row:r):[...extras.hardware,row]};if(!persistExtras(next))return;document.getElementById('hardware-dialog').close();render();notify('✓ Hardware enregistré.');}
  function deleteHardware(id){const r=extras.hardware.find(x=>x.id===id);if(!r||!confirm(`Mettre ${r.name} (${id}) à la corbeille ?`))return;const arc=archiveBeforeRemoval('hardware',r);if(!arc)return;const next={...extras,hardware:extras.hardware.filter(x=>x.id!==id)};if(persistExtras(next)){render();notify('Accessoire placé dans la corbeille.');}else undoArchive(arc.trashId); }
@@ -1271,7 +1349,7 @@ document.addEventListener('DOMContentLoaded',schedule);schedule();
   const hiddenDuplicates=extras.sales.filter(v=>v.status==='duplicate');
   const hiddenInfo=hiddenDuplicates.length?`<details class="jj-hidden-sales" style="margin-top:18px;padding:14px 16px;border:1px solid var(--border, #38445e);border-radius:12px"><summary>${hiddenDuplicates.length} doublon(s) masqué(s) — exclu(s) du total et du journal</summary><div class="actions" style="margin-top:12px;flex-wrap:wrap">${hiddenDuplicates.map(v=>`<button type="button" class="secondary-btn" data-restore-duplicate-sale="${esc(v.id)}">Rétablir : ${esc(v.product||'Vente')} (${money(v.gross)})</button>`).join('')}</div></details>`:'';
   if(!records.length)return '<p class="empty">Aucune vente visible.</p>'+hiddenInfo;
-  return `<div class="inventory-card-grid">${records.map(v=>{const editable=Boolean(v.id&&String(v.id).startsWith('sale-'));const canceled=v.status==='cancelled';const linkedInvoice=v.source==='JJ3D Facture';return `<article class="inventory-card"><div class="inventory-card-head"><div><h3>${esc(v.product||'Produit')}</h3><small>${esc(v.date||'Date Excel non précisée')} · ${esc(v.channel||'Autre')} · ${v.shopId?'ID #'+esc(v.shopId):'Vente Excel'}</small></div><span class="pill ${canceled?'low':'ok'}">${canceled?'Annulée':(linkedInvoice?'Facture payée':editable?'Enregistrée':'Excel')}</span></div><div class="detail-grid"><div><small>Quantité</small><strong>${number(v.quantity)}</strong></div><div><small>Prix unitaire</small><strong>${money(v.unitPrice)}</strong></div><div><small>Vente brute</small><strong>${money(v.gross)}</strong></div><div><small>Commission</small><strong>${money(v.commission)}</strong></div><div><small>Coût total</small><strong>${money(v.cost)}</strong></div><div><small>Profit estimé</small><strong>${money(v.profit)}</strong></div></div>${v.notes?`<p class="small-hint">${esc(v.notes)}</p>`:''}${editable&&!canceled?`<div class="actions"><button type="button" class="secondary-btn" data-edit-sale="${esc(v.id)}">Modifier</button><button type="button" class="secondary-btn danger" data-cancel-sale="${esc(v.id)}">Annuler / remettre le stock</button></div>`:''}</article>`}).join('')}</div>${hiddenInfo}`;
+  return `<div class="inventory-card-grid">${records.map(v=>{const editable=Boolean(v.id&&String(v.id).startsWith('sale-'));const canceled=v.status==='cancelled';const linkedInvoice=v.source==='JJ3D Facture';return `<article class="inventory-card"><div class="inventory-card-head"><div><h3>${esc(v.product||'Produit')}</h3><small>${esc(v.date||'Date Excel non précisée')} · ${esc(v.channel||'Autre')} · ${v.shopId?'ID #'+esc(v.shopId):'Vente Excel'}</small></div><span class="pill jj-sales-status-pill ${canceled?'low':'ok'}">${canceled?'Annulée':(linkedInvoice?'Facture payée':editable?'Enregistrée':'Excel')}</span></div><div class="detail-grid"><div><small>Quantité</small><strong>${number(v.quantity)}</strong></div><div><small>Prix unitaire</small><strong>${money(v.unitPrice)}</strong></div><div><small>Vente brute</small><strong>${money(v.gross)}</strong></div><div><small>Commission</small><strong>${money(v.commission)}</strong></div><div><small>Coût total</small><strong>${money(v.cost)}</strong></div><div><small>Profit estimé</small><strong>${money(v.profit)}</strong></div></div>${v.notes?`<p class="small-hint">${esc(v.notes)}</p>`:''}${editable&&!canceled?`<div class="actions"><button type="button" class="secondary-btn" data-edit-sale="${esc(v.id)}">Modifier</button><button type="button" class="secondary-btn danger" data-cancel-sale="${esc(v.id)}">Annuler / remettre le stock</button></div>`:''}</article>`}).join('')}</div>${hiddenInfo}`;
  }
  function openSale(id=null, preselect=null){
   const prev=id?extras.sales.find(s=>s.id===id&&s.status!=='cancelled'):null;
@@ -1870,7 +1948,7 @@ document.addEventListener('DOMContentLoaded',schedule);schedule();
   return header('HORS PRODUCTION','Personnel / Échecs / Tests','Les heures comptent dans le temps global; aucun produit n’est ajouté au catalogue.',`<button type="button" class="primary-btn" id="add-off">＋ Enregistrer une utilisation</button>`)
     +`<div class="notice">ⓘ <b>Nouvelle impression :</b> les grammes consommés sont déduits de tes bobines. <b>Ancien produit Excel :</b> le filament est déjà inclus dans ton inventaire et ne sera pas redéduit. Un déplacement retire les unités concernées du stock commercial et transfère leur temps.</div>`
     +`<div class="stats-grid three">${statCard('⚠',clockDuration(m.minutes),'Temps hors production')}${statCard('◉',number(m.grams,1)+' g','Filament historique / hors production')}${statCard('▤',number(m.items),'Entrées hors production')}</div>`
-    +`<section class="panel"><div class="panel-head"><div><h2>Hors production — tous les produits <small style="font-size:11px;color:#bfa6ff">Moteur v4.11.99 · code intégré</small></h2><p><strong>${products.length} produits actifs</strong> dans la liste, jusqu’au numéro <strong>#${Math.max(0,...products.map(x=>Number(x.shopId)||0))}</strong>. <span id="jj96-off-count" style="color:#bda4fa">Vérification de la liste en cours…</span> Les nouveaux produits seront ajoutés automatiquement. Les produits sans stock peuvent être retirés du catalogue sans déduction.</p></div></div><form id="move-off-form" class="pp-off-form"><div class="pp-off-formgrid"><label>Rechercher par nom ou numéro<input type="search" id="off-product-search" placeholder="Ex. 197, vase, Poinsettia" autocomplete="off"></label><label>Produit existant<select required name="productId"><option value="">Sélectionner un produit…</option>${products.map(p=>`<option value="${esc(p.id)}">#${esc(p.shopId)} · ${esc(p.name)} (${number(p.stock)} en stock)</option>`).join('')}</select></label><label>Nombre d’unités à déplacer<input type="number" name="quantity" min="1" step="1" value="1" required></label><label>Classer comme<select name="kind"><option value="failed">Impression ratée</option><option value="personal">Personnel</option><option value="test">Test / calibration</option></select></label></div><div class="actions"><button type="button" id="move-off-action" class="secondary-btn">↪ Déplacer les unités hors production</button><button type="button" id="archive-off-selected" class="secondary-btn">⚠ Retirer la fiche du catalogue actif</button></div><p id="move-off-feedback" class="form-error" role="alert" aria-live="assertive"></p></form></section>`
+    +`<section class="panel"><div class="panel-head"><div><h2>Hors production — tous les produits <small style="font-size:11px;color:#bfa6ff">Moteur v4.12.00 · code intégré</small></h2><p><strong>${products.length} produits actifs</strong> dans la liste, jusqu’au numéro <strong>#${Math.max(0,...products.map(x=>Number(x.shopId)||0))}</strong>. <span id="jj96-off-count" style="color:#bda4fa">Vérification de la liste en cours…</span> Les nouveaux produits seront ajoutés automatiquement. Les produits sans stock peuvent être retirés du catalogue sans déduction.</p></div></div><form id="move-off-form" class="pp-off-form"><div class="pp-off-formgrid"><label>Rechercher par nom ou numéro<input type="search" id="off-product-search" placeholder="Ex. 197, vase, Poinsettia" autocomplete="off"></label><label>Produit existant<select required name="productId"><option value="">Sélectionner un produit…</option>${products.map(p=>`<option value="${esc(p.id)}">#${esc(p.shopId)} · ${esc(p.name)} (${number(p.stock)} en stock)</option>`).join('')}</select></label><label>Nombre d’unités à déplacer<input type="number" name="quantity" min="1" step="1" value="1" required></label><label>Classer comme<select name="kind"><option value="failed">Impression ratée</option><option value="personal">Personnel</option><option value="test">Test / calibration</option></select></label></div><div class="actions"><button type="button" id="move-off-action" class="secondary-btn">↪ Déplacer les unités hors production</button><button type="button" id="archive-off-selected" class="secondary-btn">⚠ Retirer la fiche du catalogue actif</button></div><p id="move-off-feedback" class="form-error" role="alert" aria-live="assertive"></p></form></section>`
     +`<section class="panel"><div class="panel-head"><div><h2>Produits classés hors production</h2><p>Fiches retirées du catalogue actif sans retrait supplémentaire de stock, de filament ou d’heures.</p></div></div>${archivedProducts.length?`<div class="table-wrap"><table><thead><tr><th>PRODUIT</th><th>STOCK CONSERVÉ</th><th>ACTION</th></tr></thead><tbody>${archivedProducts.map(p=>`<tr><td><b>${esc(p.name)}</b><small class="code">ID #${esc(p.shopId)}</small></td><td>${number(p.stock)}</td><td><button type="button" class="secondary-btn" data-unarchive-product-off="${esc(p.id)}">↩ Remettre au catalogue actif</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Aucun produit classé sans déplacement d’unités.</p>'}</section>`
     +`<section class="panel"><div class="panel-head"><div><h2>Historique hors production</h2><p>${entries.length} entrée(s) enregistrée(s)</p></div></div>${rows?`<div class="table-wrap"><table><thead><tr><th>OBJET / TYPE</th><th>QTÉ</th><th>DURÉE</th><th>FILAMENT</th><th>COMPTABILISATION</th><th>ACTIONS</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="empty">Aucun échec, projet personnel ou test enregistré.</p>'}</section>`;
  }
@@ -2585,7 +2663,7 @@ document.addEventListener('DOMContentLoaded',schedule);schedule();
  async function updateCustomOrderStatus(id,status){if(!Object.hasOwn(customOrderStages,status))return;const row=customOrders().find(x=>x.id===id);if(!row)return;const updated={...row,status,updatedAt:new Date().toISOString()};if(persistExtras({...extras,customOrders:customOrders().map(x=>x.id===id?updated:x)})){render();try{await window.JJ3DSyncOrderQueue?.(updated);notify('✓ Statut et tâche liée mis à jour.');}catch(err){notify('Statut sauvé, mais À imprimer non actualisé : '+(err.message||err),true);}}}
 
  function jj3dDataEmbeddedPage(){
-  return `<div class="jj90-data-wrap"><div class="jj92-data-toolbar"><span>JJ3D Data · tableau mensuel</span><a href="jj3d-data.html?v=4.11.99" target="_blank" rel="noopener">Ouvrir en pleine page ↗</a></div><p id="jj96-data-status" style="margin:8px 18px;color:#c7b6df">Ouverture du tableau JJ3D Data… <a href="jj3d-data.html?v=4.11.99" target="_blank" rel="noopener" style="color:#d8bcff;text-decoration:underline">Ouvrir directement</a></p><iframe id="jj90-data-frame" class="jj90-data-frame" src="jj3d-data.html?embedded=1&v=4.11.99" title="JJ3D Data — Tableau de bord" loading="eager" scrolling="no"></iframe></div>`;
+  return `<div class="jj90-data-wrap"><div class="jj92-data-toolbar"><span>JJ3D Data · tableau mensuel</span><a href="jj3d-data.html?v=4.12.00" target="_blank" rel="noopener">Ouvrir en pleine page ↗</a></div><p id="jj96-data-status" style="margin:8px 18px;color:#c7b6df">Ouverture du tableau JJ3D Data… <a href="jj3d-data.html?v=4.12.00" target="_blank" rel="noopener" style="color:#d8bcff;text-decoration:underline">Ouvrir directement</a></p><iframe id="jj90-data-frame" class="jj90-data-frame" src="jj3d-data.html?embedded=1&v=4.12.00" title="JJ3D Data — Tableau de bord" loading="eager" scrolling="no"></iframe></div>`;
  }
  // The read-only dashboard shares the same origin and responds with its actual height.
  window.addEventListener('message',event=>{

@@ -1,11 +1,17 @@
-# JJ3D v4.11.99 — Restauration du dashboard classique
+# JJ3D v4.12.00 — Ajustements inventaire et production
 
-La page **Tableau de bord** (`#dashboard`) affiche de nouveau **l'ancien tableau de bord complet** avec ses sections Production, Produits et valeur du stock, Filaments, Ventes et les statistiques habituelles.
+Cette archive est le site complet, basé sur v4.11.99, incluant Atelier et Boutique.
 
-**JJ3D Data** (`#jj3d-data`) reste la page séparée au style Jo, avec le menu de gauche.
+## Changements
+- Badge « Facture payée » non compressible.
+- Nouvelle fiche produit AVEC stock : allocation automatique des grammes aux bobines compatibles, production initiale datée (temps × unités) et enregistrement atomique bobines + impression + catalogue. Une fiche à stock 0 ne consomme rien. Convertir une impression préexistante ne débite pas de nouveau.
+- Nouveau paiement complet / facture payée : déduction du stock catalogue liée à des IDs de produits, avec marqueur d'idempotence et protection des factures anciennes et factures liées à une vente déjà enregistrée. Annulation et ajustement d'une facture suivie rétablissent uniquement la différence. Lignes libres sans ID produit : pas de déduction par nom.
+- JJ3D Data : durée mensuelle des impressions datées, y compris les productions initiales de nouvelles fiches, et mention que d'anciennes productions peuvent être manquantes.
 
-La logique **Hors production v4.11.98** est identique : aucun changement à ses calculs, à ses validations ou aux produits. Aucune donnée Firebase modifiée par la mise à jour.
+## Limites importantes
+- Les factures payées avant cette version ne sont JAMAIS déduites rétroactivement.
+- Une facture brouillon ne réserve pas le stock : seules les nouvelles factures payées modifient le stock.
+- Une simple modification manuelle du nombre « en stock » ne crée pas automatiquement d'impression. Utiliser « + Impression » pour une nouvelle production d'un produit existant.
+- Aucun test en écriture sur ton véritable compte Firebase n'a été réalisé.
 
-Le code de l'Atelier est intégré dans `index.html`, et sa copie `js/app.js` reste identique sur la fonction de dashboard. Publier tous les fichiers à la racine du dépôt GitHub Pages.
-
-Vérification : intégrité du ZIP, syntaxe de l'application extraite, présence du menu JJ3D Data et séparation des deux dashboards. Le rendu sur les données réelles Firebase n'est pas vérifié.
+Avant publication : exporter la sauvegarde JSON complète. Tester un nouveau produit avec faible quantité et une nouvelle facture brouillon puis payée sur des données de test.
