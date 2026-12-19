@@ -2,27 +2,27 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100c1f">
-<title>JJ3D v4.11.95</title>
-<link rel="stylesheet" href="css/style.css?v=4.11.95">
+<title>JJ3D v4.11.96</title>
+<link rel="stylesheet" href="css/style.css?v=4.11.96">
 <!-- Handlebars est facultatif : si ce CDN est bloqué, les fonctions continuent de marcher. -->
 <script defer src="https://cdn.jsdelivr.net/npm/handlebars@4.7.8/dist/handlebars.min.js"></script>
 <!-- Données Excel volontairement absentes des fichiers publiables : elles viennent du stockage local ou de Firebase. -->
 <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
-<script defer src="js/invoices.js?v=4.11.95"></script>
-<script defer src="js/pro-tools.js?v=4.11.95"></script>
-<script defer src="js/app.js?v=4.11.95" onerror="document.addEventListener('DOMContentLoaded',function(){var el=document.getElementById('app');if(el)el.innerHTML='<section style=&quot;padding:26px;border:1px solid #bd6479;border-radius:12px;background:#1b2038;color:#fff&quot;><h2>Fichier JJ3D manquant</h2><p>Le fichier js/app.js n’est pas accessible sur GitHub Pages. Republie les dossiers js et css du ZIP complet.</p></section>';});"></script>
-<script defer src="js/firebase-config.js?v=4.11.95"></script>
-<script defer src="js/notifications.js?v=4.11.95"></script>
-<script defer src="js/push-mobile.js?v=4.11.95"></script>
-<script type="module" src="js/cloud.js?v=4.11.95"></script>
+<script defer src="js/invoices.js?v=4.11.96"></script>
+<script defer src="js/pro-tools.js?v=4.11.96"></script>
+<script defer src="js/app.js?v=4.11.96" onerror="document.addEventListener('DOMContentLoaded',function(){var el=document.getElementById('app');if(el)el.innerHTML='<section style=&quot;padding:26px;border:1px solid #bd6479;border-radius:12px;background:#1b2038;color:#fff&quot;><h2>Fichier JJ3D manquant</h2><p>Le fichier js/app.js n’est pas accessible sur GitHub Pages. Republie les dossiers js et css du ZIP complet.</p></section>';});"></script>
+<script defer src="js/firebase-config.js?v=4.11.96"></script>
+<script defer src="js/notifications.js?v=4.11.96"></script>
+<script defer src="js/push-mobile.js?v=4.11.96"></script>
+<script type="module" src="js/cloud.js?v=4.11.96"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="JJ3D">
-<meta name="jj3d-build" content="4.11.95">
+<meta name="jj3d-build" content="4.11.96">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script defer src="js/pwa-install.js?v=4.11.95"></script>
+<script defer src="js/pwa-install.js?v=4.11.96"></script>
 <style id="jj3d-brand-styles">
 /* Identité JJ3D — texte et page de démarrage (sans modifier les modules métier). */
 #jj3d-splash {position:fixed;z-index:2147483647;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle at 50% 38%,#312052,#110d20 65%,#090b17);color:#f8f5ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;opacity:1;transition:opacity .4s ease;pointer-events:auto}
@@ -35,7 +35,7 @@
 @keyframes jj3d-load{from{transform:translateX(-80%)}to{transform:translateX(280%)}}
 @media(prefers-reduced-motion:reduce){#jj3d-splash .jj3d-loading span{animation:none;width:100%}#jj3d-splash{transition:none}}
 </style>
-<style id="jj3d-header-logo-css">.jj3d-header-logo{width:44px;height:44px;object-fit:contain;vertical-align:middle;border-radius:11px;margin-right:10px;box-shadow:0 2px 12px #a34af555}.brand .jj3d-header-logo{flex-shrink:0}@media(max-width:600px){.jj3d-header-logo{width:36px;height:36px;margin-right:7px}}</style><link rel="stylesheet" href="css/invoices.css?v=4.11.95">
+<style id="jj3d-header-logo-css">.jj3d-header-logo{width:44px;height:44px;object-fit:contain;vertical-align:middle;border-radius:11px;margin-right:10px;box-shadow:0 2px 12px #a34af555}.brand .jj3d-header-logo{flex-shrink:0}@media(max-width:600px){.jj3d-header-logo{width:36px;height:36px;margin-right:7px}}</style><link rel="stylesheet" href="css/invoices.css?v=4.11.96">
 <style id="jj90-integrated-data-css">
 /* JJ3D Data lives in the standard Atelier shell; no global stylesheet overrides. */
 #app:has(.jj90-data-wrap){padding:0!important;max-width:none!important;overflow:visible!important}
@@ -43,7 +43,7 @@
 .jj90-data-frame{display:block;width:100%;height:1050px;min-height:850px;border:0;background:#101222;overflow:hidden}
 @media(max-width:650px){.jj90-data-frame{min-height:1000px}}
 </style>
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4.11.95">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4.11.96">
 <style id="jj92-verified-fixes">
 .jj92-data-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 18px;background:#191f35;color:#e5d8ff;font-weight:750;border-bottom:1px solid #554473}
 .jj92-data-toolbar a{font-size:13px;border:1px solid #705b9b;background:#2a2545;padding:9px 12px;border-radius:10px;color:#fff;text-decoration:none}
@@ -68,6 +68,7 @@ setTimeout(removeSplash,4200)})();</script>
  <nav id="navigation" aria-label="Navigation principale">
    <a href="#dashboard" data-page="dashboard" class="nav active"><span>▦</span> Tableau de bord</a>
    <a href="#jj3d-data" data-page="jj3d-data" class="nav"><span>▥</span> JJ3D Data · Nouveau</a>
+  <a href="jj3d-data.html?v=4.11.96" class="nav" target="_blank" rel="noopener" style="font-size:12px;opacity:.88;padding-top:5px;padding-bottom:9px" title="Ouvrir JJ3D Data directement, même si le cadre du menu ne fonctionne pas">↗ Ouvrir JJ3D Data directement</a>
    <a href="#atelier-queue" data-page="atelier-queue" class="nav"><span>🖨</span> À imprimer</a>
    <a href="#notifications" data-page="notifications" class="nav"><span>🔔</span> Notifications <span class="message-badge" data-jj3d-notif-count hidden></span></a>
    <a href="#factures" data-page="factures" class="nav"><span>🧾</span> Factures</a>
@@ -113,13 +114,13 @@ setTimeout(removeSplash,4200)})();</script>
      </div>
    </details>
  </nav>
- <div class="sidebar-foot"><div class="local-label" id="sidebar-storage">● &nbsp;Stockage local actif</div><p>v4.11.95 • Synchronisation Firebase</p></div>
+ <div class="sidebar-foot"><div class="local-label" id="sidebar-storage">● &nbsp;Stockage local actif</div><p>v4.11.96 • Synchronisation Firebase</p></div>
  </aside>
  <div class="workarea">
  <header class="topbar"><div><button type="button" id="menu-toggle" aria-label="Ouvrir le menu">☰</button><span>Atelier / <b id="page-name">Tableau de bord</b></span></div><div class="topright"><button type="button" class="secondary-btn cloud-open" id="open-cloud">☁ Synchronisation</button><button type="button" id="jj3d-live-bell" class="jj3d-live-bell" title="Centre de notifications" aria-label="Ouvrir le centre de notifications" aria-expanded="false" aria-controls="jj3d-notify-panel">🔔 <span id="jj3d-live-bell-count">0</span></button><span id="jj3d-boutique-sync-indicator" data-state="idle" role="status" aria-live="polite" class="jj3d-sync-pill">Boutique : connexion…</span><span id="today"></span><span class="avatar">3D</span></div></header>
  <section id="jj3d-notify-panel" class="jj3d-notify-panel" hidden aria-label="Notifications JJ3D"><header><strong>🔔 Notifications JJ3D</strong><button type="button" id="jj3d-notify-close" aria-label="Fermer">×</button></header><p id="jj3d-notify-status">Les alertes arrivent automatiquement lorsque JJ3D est ouvert.</p><div class="jj3d-notify-actions"><button type="button" id="jj3d-notify-enable">Activer les alertes du navigateur</button><button type="button" id="jj3d-notify-read">Tout marquer comme lu</button><button type="button" id="jj3d-notify-clear">🗑 Supprimer toutes les notifications</button><button type="button" data-jj3d-push>📱 Activer les notifications sur téléphone</button></div><div id="jj3d-notify-items" role="list"></div><small data-jj3d-push-status>Pour recevoir les alertes lorsque JJ3D est fermé, configure Firebase Cloud Messaging et active les notifications sur ton téléphone.</small></section>
  <div id="pp-notification-where" class="pp-notification-where" hidden aria-live="polite"></div>
- <main id="app" class="page"><p>Chargement de JJ3D v4.11.95…</p></main>
+ <main id="app" class="page"><p>Chargement de JJ3D v4.11.96…</p></main>
  </div>
 </div>
 <nav class="mobile-navigation" id="mobile-navigation" aria-label="Navigation mobile">
@@ -437,5 +438,47 @@ window.addEventListener('error',function(ev){
 })();
 </script>
 
+<script id="jj96-dom-resilience">
+(function(){
+'use strict';
+function escapeHtml(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function refreshOffDropdown(){
+ if(location.hash!=='#horsproduction')return;
+ const form=document.getElementById('move-off-form'), sel=form?.querySelector('select[name="productId"]');
+ if(!form||!sel)return;
+ let products=[];
+ try{const adapter=window.PrintPilotCloudAdapter;if(adapter&&typeof adapter.exportState==='function'){const x=adapter.exportState();products=Array.isArray(x?.products)?x.products:[];}}
+ catch(e){console.warn('JJ3D v4.11.96 diagnostic des produits',e);}
+ if(!products.length)return;
+ products=products.filter(p=>!p.hiddenOffProduction).sort((a,b)=>(Number(a.shopId)||0)-(Number(b.shopId)||0));
+ const q=(document.getElementById('off-product-search')?.value||'').trim().toLocaleLowerCase('fr-CA');
+ const filtered=products.filter(p=>!q||[p.shopId,p.name,p.id,p.category].join(' ').toLocaleLowerCase('fr-CA').includes(q));
+ const id=sel.value;const actualIds=Array.from(sel.options).slice(1).map(o=>o.value);
+ const expectedIds=filtered.map(p=>String(p.id));
+ // Rebuild only when a difference exists. Does not mutate a product or a Firebase record.
+ if(actualIds.length!==expectedIds.length||actualIds.some((v,i)=>v!==expectedIds[i])){
+   sel.innerHTML='<option value="">Sélectionner un produit…</option>'+filtered.map(p=>'<option value="'+escapeHtml(p.id)+'">#'+escapeHtml(p.shopId)+' · '+escapeHtml(p.name)+' ('+Number(p.stock||0).toLocaleString('fr-CA')+' en stock)</option>').join('');
+   if(expectedIds.includes(id))sel.value=id;
+ }
+ const max=products.reduce((n,p)=>Math.max(n,Number(p.shopId)||0),0);
+ const info=document.getElementById('jj96-off-count');
+ if(info)info.textContent='Données actuellement chargées : '+products.length+' produits, numéro maximum #'+max+(max<197?' · ⚠ Le #197 est absent de la session chargée. Vérifie la synchronisation Firebase.':' · Liste complète vérifiée.');
+}
+function refreshDashboard(){
+ if(location.hash!=='#jj3d-data')return;
+ const frame=document.getElementById('jj90-data-frame');if(!frame||frame.dataset.jj96Ready)return;
+ frame.dataset.jj96Ready='1';
+ frame.addEventListener('load',()=>{const x=document.getElementById('jj96-data-status');if(x)x.textContent='JJ3D Data chargé. Si les données restent absentes, utilise « Ouvrir en pleine page ». ';});
+ frame.addEventListener('error',()=>{const x=document.getElementById('jj96-data-status');if(x)x.textContent='Le tableau intégré n’a pas chargé. Utilise « Ouvrir en pleine page ».';});
+}
+let scheduled=false;
+function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;refreshOffDropdown();refreshDashboard();});}
+window.addEventListener('hashchange',schedule);window.addEventListener('printpilot:changed',schedule);
+document.addEventListener('input',e=>{if(e.target.id==='off-product-search')queueMicrotask(schedule)});
+new MutationObserver(schedule).observe(document.getElementById('app')||document.body,{childList:true,subtree:false});
+window.setInterval(()=>{if(location.hash==='#horsproduction'||location.hash==='#jj3d-data')schedule();},1300);
+document.addEventListener('DOMContentLoaded',schedule);schedule();
+})();
+</script>
 </body>
 </html>
