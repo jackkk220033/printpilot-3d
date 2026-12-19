@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100c1f">
-<title>JJ3D v4.12.00</title>
-<link rel="stylesheet" href="css/style.css?v=4.12.00">
+<title>JJ3D v4.12.02</title>
+<link rel="stylesheet" href="css/style.css?v=4.12.02">
 <!-- Handlebars est facultatif : si ce CDN est bloqué, les fonctions continuent de marcher. -->
 <script defer src="https://cdn.jsdelivr.net/npm/handlebars@4.7.8/dist/handlebars.min.js"></script>
 <!-- Données Excel volontairement absentes des fichiers publiables : elles viennent du stockage local ou de Firebase. -->
@@ -11,18 +11,18 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 
 
-<!-- JJ3D app v4.12.00 inline at end of body; cannot drift from HTML build -->
-<script defer src="js/firebase-config.js?v=4.12.00"></script>
-<script defer src="js/notifications.js?v=4.12.00"></script>
-<script defer src="js/push-mobile.js?v=4.12.00"></script>
-<script type="module" src="js/cloud.js?v=4.12.00"></script>
+<!-- JJ3D app v4.12.02 inline at end of body; cannot drift from HTML build -->
+<script defer src="js/firebase-config.js?v=4.12.02"></script>
+<script defer src="js/notifications.js?v=4.12.02"></script>
+<script defer src="js/push-mobile.js?v=4.12.02"></script>
+<script type="module" src="js/cloud.js?v=4.12.02"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="JJ3D">
-<meta name="jj3d-build" content="4.12.00">
+<meta name="jj3d-build" content="4.12.01">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script defer src="js/pwa-install.js?v=4.12.00"></script>
+<script defer src="js/pwa-install.js?v=4.12.02"></script>
 <style id="jj3d-brand-styles">
 /* Identité JJ3D — texte et page de démarrage (sans modifier les modules métier). */
 #jj3d-splash {position:fixed;z-index:2147483647;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle at 50% 38%,#312052,#110d20 65%,#090b17);color:#f8f5ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;opacity:1;transition:opacity .4s ease;pointer-events:auto}
@@ -35,7 +35,7 @@
 @keyframes jj3d-load{from{transform:translateX(-80%)}to{transform:translateX(280%)}}
 @media(prefers-reduced-motion:reduce){#jj3d-splash .jj3d-loading span{animation:none;width:100%}#jj3d-splash{transition:none}}
 </style>
-<style id="jj3d-header-logo-css">.jj3d-header-logo{width:44px;height:44px;object-fit:contain;vertical-align:middle;border-radius:11px;margin-right:10px;box-shadow:0 2px 12px #a34af555}.brand .jj3d-header-logo{flex-shrink:0}@media(max-width:600px){.jj3d-header-logo{width:36px;height:36px;margin-right:7px}}</style><link rel="stylesheet" href="css/invoices.css?v=4.12.00">
+<style id="jj3d-header-logo-css">.jj3d-header-logo{width:44px;height:44px;object-fit:contain;vertical-align:middle;border-radius:11px;margin-right:10px;box-shadow:0 2px 12px #a34af555}.brand .jj3d-header-logo{flex-shrink:0}@media(max-width:600px){.jj3d-header-logo{width:36px;height:36px;margin-right:7px}}</style><link rel="stylesheet" href="css/invoices.css?v=4.12.02">
 <style id="jj90-integrated-data-css">
 /* JJ3D Data lives in the standard Atelier shell; no global stylesheet overrides. */
 #app:has(.jj90-data-wrap){padding:0!important;max-width:none!important;overflow:visible!important}
@@ -43,7 +43,7 @@
 .jj90-data-frame{display:block;width:100%;height:1050px;min-height:850px;border:0;background:#101222;overflow:hidden}
 @media(max-width:650px){.jj90-data-frame{min-height:1000px}}
 </style>
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4.12.00">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4.12.02">
 <style id="jj92-verified-fixes">
 .jj92-data-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 18px;background:#191f35;color:#e5d8ff;font-weight:750;border-bottom:1px solid #554473}
 .jj92-data-toolbar a{font-size:13px;border:1px solid #705b9b;background:#2a2545;padding:9px 12px;border-radius:10px;color:#fff;text-decoration:none}
@@ -113,13 +113,13 @@ setTimeout(removeSplash,4200)})();</script>
      </div>
    </details>
  </nav>
- <div class="sidebar-foot"><div class="local-label" id="sidebar-storage">● &nbsp;Stockage local actif</div><p>v4.12.00 • Synchronisation Firebase</p></div>
+ <div class="sidebar-foot"><div class="local-label" id="sidebar-storage">● &nbsp;Stockage local actif</div><p>v4.12.02 • Synchronisation Firebase</p></div>
  </aside>
  <div class="workarea">
  <header class="topbar"><div><button type="button" id="menu-toggle" aria-label="Ouvrir le menu">☰</button><span>Atelier / <b id="page-name">Tableau de bord</b></span></div><div class="topright"><button type="button" class="secondary-btn cloud-open" id="open-cloud">☁ Synchronisation</button><button type="button" id="jj3d-live-bell" class="jj3d-live-bell" title="Centre de notifications" aria-label="Ouvrir le centre de notifications" aria-expanded="false" aria-controls="jj3d-notify-panel">🔔 <span id="jj3d-live-bell-count">0</span></button><span id="jj3d-boutique-sync-indicator" data-state="idle" role="status" aria-live="polite" class="jj3d-sync-pill">Boutique : connexion…</span><span id="today"></span><span class="avatar">3D</span></div></header>
  <section id="jj3d-notify-panel" class="jj3d-notify-panel" hidden aria-label="Notifications JJ3D"><header><strong>🔔 Notifications JJ3D</strong><button type="button" id="jj3d-notify-close" aria-label="Fermer">×</button></header><p id="jj3d-notify-status">Les alertes arrivent automatiquement lorsque JJ3D est ouvert.</p><div class="jj3d-notify-actions"><button type="button" id="jj3d-notify-enable">Activer les alertes du navigateur</button><button type="button" id="jj3d-notify-read">Tout marquer comme lu</button><button type="button" id="jj3d-notify-clear">🗑 Supprimer toutes les notifications</button><button type="button" data-jj3d-push>📱 Activer les notifications sur téléphone</button></div><div id="jj3d-notify-items" role="list"></div><small data-jj3d-push-status>Pour recevoir les alertes lorsque JJ3D est fermé, configure Firebase Cloud Messaging et active les notifications sur ton téléphone.</small></section>
  <div id="pp-notification-where" class="pp-notification-where" hidden aria-live="polite"></div>
- <main id="app" class="page"><p>Chargement de JJ3D v4.12.00…</p></main>
+ <main id="app" class="page"><p>Chargement de JJ3D v4.12.02…</p></main>
  </div>
 </div>
 <nav class="mobile-navigation" id="mobile-navigation" aria-label="Navigation mobile">
@@ -447,7 +447,7 @@ function refreshOffDropdown(){
  if(!form||!sel)return;
  let products=[];
  try{const adapter=window.PrintPilotCloudAdapter;if(adapter&&typeof adapter.exportState==='function'){const x=adapter.exportState();products=Array.isArray(x?.products)?x.products:[];}}
- catch(e){console.warn('JJ3D v4.12.00 diagnostic des produits',e);}
+ catch(e){console.warn('JJ3D v4.12.02 diagnostic des produits',e);}
  if(!products.length)return;
  products=products.filter(p=>!p.hiddenOffProduction).sort((a,b)=>(Number(a.shopId)||0)-(Number(b.shopId)||0));
  const q=(document.getElementById('off-product-search')?.value||'').trim().toLocaleLowerCase('fr-CA');
@@ -480,11 +480,11 @@ document.addEventListener('DOMContentLoaded',schedule);schedule();
 })();
 </script>
 
-<!-- JJ3D v4.12.00: code métier embarqué avec le HTML pour éliminer le décalage du cache js/app.js -->
-<script src="js/invoices.js?v=4.12.00"></script>
-<script src="js/pro-tools.js?v=4.12.00"></script>
-<script id="jj3d-v41200-engine">
-/* JJ3D v4.12.00 — HTML/CSS/JavaScript natif, sans Node.js.
+<!-- JJ3D v4.12.02: code métier embarqué avec le HTML pour éliminer le décalage du cache js/app.js -->
+<script src="js/invoices.js?v=4.12.02"></script>
+<script src="js/pro-tools.js?v=4.12.02"></script>
+<script id="jj3d-v41202-engine">
+/* JJ3D v4.12.01 — HTML/CSS/JavaScript natif, sans Node.js.
    Handlebars améliore facultativement le rendu des cartes, mais n'est pas nécessaire. */
 (() => {
  'use strict';
@@ -1182,7 +1182,7 @@ document.addEventListener('DOMContentLoaded',schedule);schedule();
   return {...next,sales:result};
  }
 
- // JJ3D v4.12.00 : mouvement d'inventaire idempotent, lié à la facture.
+ // JJ3D v4.12.01 : mouvement d'inventaire idempotent, lié à la facture.
  // Les anciennes factures payées sont hors périmètre (pas de déduction rétroactive).
  function reconcileInvoiceInventory(next){
   const before=new Map((extras.invoices||[]).filter(x=>x?.id).map(x=>[String(x.id),x]));
@@ -1394,7 +1394,7 @@ document.addEventListener('DOMContentLoaded',schedule);schedule();
   p.stock=safeNum(p.stock)+safeNum(old.quantity);const sales=extras.sales.map(x=>x.id===id?{...x,status:'cancelled',cancelledAt:new Date().toISOString()}:x);
   if(persistExtras({...extras,products,sales})){render();notify('✓ Vente annulée et stock produit rétabli.');}
  }
- function loadExtras(){try{const raw=localStorage.getItem(EXTRA_KEY);const obj=raw?JSON.parse(raw):{};extras={products:ensureShopIds(Array.isArray(obj.products)?obj.products:[]),hardware:Array.isArray(obj.hardware)?obj.hardware:[],sales:Array.isArray(obj.sales)?obj.sales:[],nonCommercial:Array.isArray(obj.nonCommercial)?obj.nonCommercial:[],printers:Array.isArray(obj.printers)?obj.printers:[],invoices:Array.isArray(obj.invoices)?obj.invoices:[],stockSlips:Array.isArray(obj.stockSlips)?obj.stockSlips:[],invoiceSettings:obj.invoiceSettings&&typeof obj.invoiceSettings==='object'?obj.invoiceSettings:{},packingSlips:Array.isArray(obj.packingSlips)?obj.packingSlips:[],customOrders:Array.isArray(obj.customOrders)?obj.customOrders:[],clientProfiles:Array.isArray(obj.clientProfiles)?obj.clientProfiles:[],proTools:obj.proTools&&typeof obj.proTools==='object'?obj.proTools:{}};if(JSON.stringify(extras.products)!==JSON.stringify(obj.products||[])){try{localStorage.setItem(EXTRA_KEY,JSON.stringify(extras));}catch(e){console.warn('IDs numériques non persistés:',e);}}}catch(e){console.error('Extras invalides:',e);extras={products:[],hardware:[],sales:[],nonCommercial:[],printers:[],invoices:[],stockSlips:[],invoiceSettings:{},packingSlips:[],customOrders:[],clientProfiles:[],proTools:{}};}}
+ function loadExtras(){try{const raw=localStorage.getItem(EXTRA_KEY);const obj=raw?JSON.parse(raw):{};extras={products:ensureShopIds(Array.isArray(obj.products)?obj.products:[]),hardware:Array.isArray(obj.hardware)?obj.hardware:[],sales:Array.isArray(obj.sales)?obj.sales:[],nonCommercial:Array.isArray(obj.nonCommercial)?obj.nonCommercial:[],printers:Array.isArray(obj.printers)?obj.printers:[],invoices:Array.isArray(obj.invoices)?obj.invoices:[],stockSlips:Array.isArray(obj.stockSlips)?obj.stockSlips:[],invoiceSettings:obj.invoiceSettings&&typeof obj.invoiceSettings==='object'?obj.invoiceSettings:{},packingSlips:Array.isArray(obj.packingSlips)?obj.packingSlips:[],customOrders:Array.isArray(obj.customOrders)?obj.customOrders:[],clientProfiles:Array.isArray(obj.clientProfiles)?obj.clientProfiles:[],filamentReconciliations:Array.isArray(obj.filamentReconciliations)?obj.filamentReconciliations:[],proTools:obj.proTools&&typeof obj.proTools==='object'?obj.proTools:{}};if(JSON.stringify(extras.products)!==JSON.stringify(obj.products||[])){try{localStorage.setItem(EXTRA_KEY,JSON.stringify(extras));}catch(e){console.warn('IDs numériques non persistés:',e);}}}catch(e){console.error('Extras invalides:',e);extras={products:[],hardware:[],sales:[],nonCommercial:[],printers:[],invoices:[],stockSlips:[],invoiceSettings:{},packingSlips:[],customOrders:[],clientProfiles:[],filamentReconciliations:[],proTools:{}};}}
  // Les produits importés du classeur représentent une production historique agrégée.
  // Ces chiffres sont affichés dans les stats, JAMAIS ajoutés au journal transactionnel
  // et JAMAIS déduits à nouveau de l'inventaire des bobines.
@@ -1572,7 +1572,56 @@ document.addEventListener('DOMContentLoaded',schedule);schedule();
  }
  function materialChart(){const totals={};rolls.forEach(r=>{const mat=String(r.material||'Autre');totals[mat]=(totals[mat]||0)+Number(r.remaining)});const entries=Object.entries(totals).sort((a,b)=>b[1]-a[1]);const max=Math.max(1,...entries.map(x=>x[1]));return entries.length?`<div class="bars">${entries.map(([name,value])=>`<div class="bar-row"><b>${esc(name)}</b><div class="bar-track"><span style="width:${Math.round(value/max*100)}%"></span></div><strong>${number(value/1000,2)} kg</strong></div>`).join('')}</div>`:'<p class="empty">Le graphique apparaîtra dès que tu ajouteras un rouleau.</p>';}
  function tableRows(){const filtered=rolls.filter(r=>safeNum(r.remaining)>0).filter(r=>`${r.brand} ${r.color} ${r.material} ${r.code||''}`.toLowerCase().includes(search.toLowerCase()));if(!filtered.length)return `<div class="empty">${rolls.length?'Aucun résultat pour cette recherche.':'Aucun rouleau enregistré. Clique sur « Ajouter un rouleau » pour commencer.'}</div>`;return `<div class="table-wrap"><table><thead><tr><th>FILAMENT</th><th>TYPE</th><th>RESTANT</th><th>PRIX</th><th>ÉTAT</th><th>ACTIONS</th></tr></thead><tbody>${filtered.map(r=>{const p=Math.round(Number(r.remaining)/Number(r.initial)*100);return `<tr data-roll-row="${esc(r.id)}"><td><i class="dot" style="background:${safeColor(r.swatch)}"></i><b>${esc(r.brand)} — ${esc(r.color)}</b><small class="code">${esc(r.code||'')}</small></td><td>${esc(r.material)}</td><td><b>${number(r.remaining)} / ${number(r.initial)} g</b><div class="progress"><span style="width:${p}%"></span></div></td><td>${money(r.price||0)}</td><td><span class="pill ${Number(r.remaining)<200?'low':'ok'}">${Number(r.remaining)<200?'Stock faible':'OK'}</span></td><td class="actions"><button type="button" class="secondary-btn" data-edit="${esc(r.id)}">Modifier</button><button type="button" class="secondary-btn danger" data-delete="${esc(r.id)}">Supprimer</button></td></tr>`}).join('')}</tbody></table></div>`;}
- function filaments(){const m=metrics();const emptyRolls=rolls.filter(r=>safeNum(r.remaining)<=0);return header('INVENTAIRE','Mes filaments','Ajoute et gère tes rouleaux. Données enregistrées dans ce navigateur.',`<div class="header-actions"><button type="button" id="add-roll" class="primary-btn">＋ Ajouter un rouleau</button>${importButton()}</div>`)+warning()+`<div class="notice">ⓘ &nbsp; Version locale : les données ne sont pas encore synchronisées avec ton téléphone. Évite toute donnée professionnelle ou sensible.</div><div class="stats-grid three">${statCard('◉',number(m.count),'Rouleaux')}${statCard('▥',number(m.grams/1000,2)+' kg','Poids restant')}${statCard('⚠',number(m.low),'Stock faible : moins de 200 g')}</div><section class="panel"><div class="panel-head inventory-title"><div><h2>Inventaire</h2><p>Modifie ou supprime tes rouleaux à droite.</p></div><div class="inventory-tools"><input type="search" id="roll-search" placeholder="Rechercher un rouleau…" value="${esc(search)}" aria-label="Rechercher un rouleau"><button type="button" class="secondary-btn" id="export-json">Exporter JSON</button></div></div><div id="inventory-rows">${tableRows()}</div></section><section class="panel"><div class="panel-head"><div><h2>Bobines vides (${emptyRolls.length})</h2><p>Historique conservé. Les bobines à 0 g ne sont plus proposées pour les nouvelles impressions.</p></div></div>${emptyRolls.length?`<div class="inventory-card-grid">${emptyRolls.map(r=>`<div class="inventory-card"><h3>${esc(r.brand)} — ${esc(r.color)}</h3><small>${esc(r.code||r.id)}</small><p>0 g restant · ${esc(r.material)}</p><button type="button" class="secondary-btn" data-edit="${esc(r.id)}">Modifier / réapprovisionner</button></div>`).join('')}</div>`:'<p class="empty">Aucune bobine vide.</p>'}</section>`;}
+ // Reconciliation historique guidée : audit uniquement avant validation explicite.
+ // Les stocks importés et les impressions déjà déduites ne sont JAMAIS débités sans sélection.
+ function filamentReconcileRecords(){return Array.isArray(extras.filamentReconciliations)?extras.filamentReconciliations:[];}
+ function filamentAudit(){
+  const completed=new Set(filamentReconcileRecords().map(x=>String(x.productId)));
+  return (extras.products||[]).filter(p=>p&&p.id).map(p=>{
+   const related=prints.filter(x=>String(x.productId||'')===String(p.id)&&x.status==='active');
+   const old=completed.has(String(p.id));
+   const qty=Math.max(0,Math.floor(safeNum(p.stock)));
+   const parts=Array.isArray(p.materials)?p.materials.filter(m=>safeNum(m.grams)>0):[];
+   const resolved=parts.map(m=>({roll:rolls.find(r=>String(r.id)===String(m.id)||String(r.code)===String(m.id)),grams:safeNum(m.grams)}));
+   const hasMissing=resolved.some(x=>!x.roll);
+   // Historique Excel, pièces déjà imprimées dans l'application : risque de double débit.
+   const risk=related.length?'Impression déjà enregistrée dans JJ3D':String(p.source||'').toLowerCase().includes('excel')?'Produit importé Excel — consommation historique possiblement déjà déduite':'';
+   const grams=resolved.reduce((a,x)=>a+x.grams,0)*qty;
+   const status=old?'Déjà réconcilié':!qty?'Aucun stock actuel':!parts.length?'Grammes par unité absents':hasMissing?'Bobine historique introuvable':related.length?'Déjà suivi par une impression':risk?'À vérifier : historique Excel':'À vérifier : ancien stock';
+   return {p,qty,grams,parts:resolved,status,old,selectable:!old&&qty>0&&parts.length&&!hasMissing&&!related.length,risk};
+  }).filter(x=>x.qty||x.old).sort((a,b)=>(Number(a.p.shopId)||0)-(Number(b.p.shopId)||0));
+ }
+ function filamentAuditPanel(){
+  const audits=filamentAudit(),ready=audits.filter(x=>x.selectable),already=audits.filter(x=>x.old);
+  const rows=audits.map(x=>`<tr><td>${x.selectable?`<input type="checkbox" class="jj-filament-audit-check" value="${esc(x.p.id)}" aria-label="Réconcilier ${esc(x.p.name)}">`:''}</td><td><strong>#${esc(x.p.shopId||'—')} · ${esc(x.p.name)}</strong><br><small>${esc(x.p.source||'JJ3D')}</small></td><td>${number(x.qty)}</td><td>${number(x.grams,1)} g</td><td><small>${esc(x.parts.map(z=>z.roll?`${z.roll.brand} — ${z.roll.color}`:'Bobine introuvable').join(', ')||'—')}</small></td><td><small>${esc(x.status)}</small></td></tr>`).join('');
+  return `<section class="panel" id="filament-audit"><div class="panel-head"><div><h2>🧮 Réconcilier mes filaments</h2><p>Analyse les produits existants et leurs grammes pour retrouver des productions anciennes qui n’ont peut-être pas réduit le stock des bobines.</p></div></div>
+  <div class="notice warning"><strong>Important :</strong> JJ3D ne peut pas déterminer avec certitude si les grammes d'un ancien produit ont déjà été déduits, notamment depuis Excel. <strong>Aucune correction automatique.</strong> Sélectionne uniquement les produits dont le filament n'a réellement jamais été débité. Les nouvelles productions v4.12 sont déjà suivies.</div>
+  <p>${audits.length} produits avec du stock ou déjà réconciliés · ${ready.length} à examiner · ${already.length} réconciliés. La quantité de référence est le <strong>stock actuel</strong>, pas toutes les unités vendues historiquement. Les produits sans bobine identifiable nécessitent d'abord une correction de leur fiche.</p>
+  <div class="actions"><button type="button" class="secondary-btn" id="jj-audit-check-all">Sélectionner les produits admissibles</button><button type="button" class="secondary-btn" id="jj-audit-clear">Tout désélectionner</button><button type="button" class="primary-btn" id="jj-audit-preview">Vérifier les grammes sélectionnés</button></div>
+  <div class="table-wrap" style="max-height:480px;overflow:auto"><table><thead><tr><th>Choix</th><th>Produit</th><th>Stock</th><th>Consommation potentielle</th><th>Bobines enregistrées</th><th>État</th></tr></thead><tbody>${rows||'<tr><td colspan="6">Aucun produit à examiner.</td></tr>'}</tbody></table></div><p class="small-hint">Aucune vente, aucun stock de produit ni aucune facture ne seront modifiés. Après validation, seuls les grammes des bobines sélectionnées seront ajustés et chaque produit sera marqué comme réconcilié.</p></section>`;
+ }
+ function filamentAuditApply(){
+  const selected=[...document.querySelectorAll('.jj-filament-audit-check:checked')].map(x=>x.value);
+  if(!selected.length)return notify('Sélectionne au moins un produit à vérifier.',true);
+  const audit=filamentAudit();const selectedRows=selected.map(id=>audit.find(x=>x.p.id===id));
+  if(selectedRows.some(x=>!x||!x.selectable))return notify('Liste modifiée : recharge et recommence.',true);
+  const available=new Map(rolls.map(r=>[r.id,safeNum(r.remaining)]));const debit=new Map();
+  for(const x of selectedRows)for(const part of x.parts){const id=part.roll.id;const grams=Math.round(part.grams*x.qty*1000)/1000;available.set(id,Math.round(((available.get(id)||0)-grams)*1000)/1000);debit.set(id,(debit.get(id)||0)+grams);}
+  const negative=[...available].filter(([,v])=>v < -0.0001);
+  if(negative.length)return notify('Stock de bobine insuffisant : '+negative.map(([id,v])=>{const r=rolls.find(z=>z.id===id);return `${r?.color||id} : manque ${number(-v,1)} g`}).join('; ')+'. Aucune donnée modifiée.',true);
+  const total=[...debit.values()].reduce((a,b)=>a+b,0);
+  const summary=[...debit].map(([id,g])=>{const r=rolls.find(z=>z.id===id);return `${r?.brand||''} ${r?.color||id} : -${number(g,1)} g`}).join('\n');
+  if(!confirm(`RÉCONCILIATION DE FILAMENT — OPÉRATION RÉELLE\n\n${selectedRows.length} fiche(s), ${number(total,1)} g à déduire.\n\n${summary}\n\nATTENTION : si ces grammes ont déjà été déduits, tu vas les déduire une DEUXIÈME fois.\n\nAs-tu vérifié ta sauvegarde JSON et la consommation de ces produits?\n\nConfirmer la déduction UNE SEULE FOIS?`))return;
+  // Revalider immédiatement avant l'écriture pour bloquer un deuxième clic.
+  const locked=new Set(filamentReconcileRecords().map(x=>String(x.productId)));
+  if(selectedRows.some(x=>locked.has(String(x.p.id))))return notify('Ces produits viennent d’être réconciliés. Aucune nouvelle déduction.',true);
+  const now=new Date().toISOString();const record=selectedRows.map(x=>({productId:x.p.id,shopId:x.p.shopId,name:x.p.name,quantity:x.qty,grams:x.grams,date:now,usage:x.parts.map(z=>({rollId:z.roll.id,grams:z.grams*x.qty}))}));
+  const nextRolls=rolls.map(r=>({...r,remaining:Math.max(0,Math.round((available.get(r.id)||0)*1000)/1000)}));
+  const nextExtras={...extras,filamentReconciliations:[...filamentReconcileRecords(),...record]};
+  if(!persistWorkshop(nextRolls,prints,nextExtras))return;
+  render();notify(`✓ ${selectedRows.length} produit(s) réconcilié(s), ${number(total,1)} g déduits une seule fois.`);
+ }
+ function filaments(){const m=metrics();const emptyRolls=rolls.filter(r=>safeNum(r.remaining)<=0);return header('INVENTAIRE','Mes filaments','Ajoute et gère tes rouleaux. Données enregistrées dans ce navigateur.',`<div class="header-actions"><button type="button" id="add-roll" class="primary-btn">＋ Ajouter un rouleau</button>${importButton()}</div>`)+warning()+`<div class="notice">ⓘ &nbsp; Version locale : les données ne sont pas encore synchronisées avec ton téléphone. Évite toute donnée professionnelle ou sensible.</div><div class="stats-grid three">${statCard('◉',number(m.count),'Rouleaux')}${statCard('▥',number(m.grams/1000,2)+' kg','Poids restant')}${statCard('⚠',number(m.low),'Stock faible : moins de 200 g')}</div><section class="panel"><div class="panel-head inventory-title"><div><h2>Inventaire</h2><p>Modifie ou supprime tes rouleaux à droite.</p></div><div class="inventory-tools"><input type="search" id="roll-search" placeholder="Rechercher un rouleau…" value="${esc(search)}" aria-label="Rechercher un rouleau"><button type="button" class="secondary-btn" id="export-json">Exporter JSON</button></div></div><div id="inventory-rows">${tableRows()}</div></section>${filamentAuditPanel()}<section class="panel"><div class="panel-head"><div><h2>Bobines vides (${emptyRolls.length})</h2><p>Historique conservé. Les bobines à 0 g ne sont plus proposées pour les nouvelles impressions.</p></div></div>${emptyRolls.length?`<div class="inventory-card-grid">${emptyRolls.map(r=>`<div class="inventory-card"><h3>${esc(r.brand)} — ${esc(r.color)}</h3><small>${esc(r.code||r.id)}</small><p>0 g restant · ${esc(r.material)}</p><button type="button" class="secondary-btn" data-edit="${esc(r.id)}">Modifier / réapprovisionner</button></div>`).join('')}</div>`:'<p class="empty">Aucune bobine vide.</p>'}</section>`;}
 
  function printPage(){const active=prints.filter(p=>p.status==='active');const grams=active.reduce((a,p)=>a+p.usage.reduce((b,u)=>b+Number(u.grams),0),0);const mins=active.reduce((a,p)=>a+Number(p.minutes||0),0);const production=combinedProductionMetrics();
   const rows=prints.slice().reverse().map(p=>{const used=p.usage.map(u=>{const r=rolls.find(x=>x.id===u.rollId);return esc(r?(r.brand+' — '+r.color):(u.label||u.rollId))+' · '+number(u.grams,1)+' g'}).join('<br>');return `<tr><td><div class="print-product-cell">${thumb(p.id)}<div><b>${esc(p.product||'Impression libre')}</b><small class="code">${esc(p.date||'')} · ${esc(p.printer||'—')}</small><small class="code">${esc(p.id)}</small></div></div></td><td>${number(p.quantity||1)}</td><td>${used}</td><td>${number(p.usage.reduce((a,u)=>a+Number(u.grams),0),1)} g</td><td>${clockDuration(p.minutes||0)}</td><td><span class="pill ${p.status==='active'?'ok':'low'}">${p.status==='active'?'Enregistrée':p.status==='noncommercial'?'Hors production':'Annulée'}</span></td><td>${p.status==='active'?`<div class="actions"><button type="button" class="secondary-btn" data-edit-print="${esc(p.id)}">Modifier</button>${!p.productId?`<button type="button" class="secondary-btn" data-convert-print="${esc(p.id)}">📦 Créer la fiche Produit</button>`:""}<button type="button" class="secondary-btn danger" data-move-print-off="${esc(p.id)}">⚠ Déplacer hors production</button><button type="button" class="secondary-btn danger" data-cancel-print="${esc(p.id)}">Annuler</button></div>`:'—'}</td></tr>`}).join('');
@@ -2663,7 +2712,7 @@ document.addEventListener('DOMContentLoaded',schedule);schedule();
  async function updateCustomOrderStatus(id,status){if(!Object.hasOwn(customOrderStages,status))return;const row=customOrders().find(x=>x.id===id);if(!row)return;const updated={...row,status,updatedAt:new Date().toISOString()};if(persistExtras({...extras,customOrders:customOrders().map(x=>x.id===id?updated:x)})){render();try{await window.JJ3DSyncOrderQueue?.(updated);notify('✓ Statut et tâche liée mis à jour.');}catch(err){notify('Statut sauvé, mais À imprimer non actualisé : '+(err.message||err),true);}}}
 
  function jj3dDataEmbeddedPage(){
-  return `<div class="jj90-data-wrap"><div class="jj92-data-toolbar"><span>JJ3D Data · tableau mensuel</span><a href="jj3d-data.html?v=4.12.00" target="_blank" rel="noopener">Ouvrir en pleine page ↗</a></div><p id="jj96-data-status" style="margin:8px 18px;color:#c7b6df">Ouverture du tableau JJ3D Data… <a href="jj3d-data.html?v=4.12.00" target="_blank" rel="noopener" style="color:#d8bcff;text-decoration:underline">Ouvrir directement</a></p><iframe id="jj90-data-frame" class="jj90-data-frame" src="jj3d-data.html?embedded=1&v=4.12.00" title="JJ3D Data — Tableau de bord" loading="eager" scrolling="no"></iframe></div>`;
+  return `<div class="jj90-data-wrap"><div class="jj92-data-toolbar"><span>JJ3D Data · tableau mensuel</span><a href="jj3d-data.html?v=4.12.02" target="_blank" rel="noopener">Ouvrir en pleine page ↗</a></div><p id="jj96-data-status" style="margin:8px 18px;color:#c7b6df">Ouverture du tableau JJ3D Data… <a href="jj3d-data.html?v=4.12.02" target="_blank" rel="noopener" style="color:#d8bcff;text-decoration:underline">Ouvrir directement</a></p><iframe id="jj90-data-frame" class="jj90-data-frame" src="jj3d-data.html?embedded=1&v=4.12.02" title="JJ3D Data — Tableau de bord" loading="eager" scrolling="no"></iframe></div>`;
  }
  // The read-only dashboard shares the same origin and responds with its actual height.
  window.addEventListener('message',event=>{
@@ -2677,6 +2726,11 @@ document.addEventListener('DOMContentLoaded',schedule);schedule();
  function removeRoll(id){const r=rolls.find(x=>x.id===id);if(prints.some(p=>p.status==='active'&&p.usage.some(u=>u.rollId===id))){notify('Cette bobine est liée à une impression active. Annule d’abord cette impression.',true);return;}if(!r||!confirm(`Mettre ${r.brand} — ${r.color} à la corbeille ?`))return;const arc=archiveBeforeRemoval('roll',r);if(!arc)return;const next=rolls.filter(x=>x.id!==id);if(persist(next)){rolls=next;render();notify('Bobine placée dans la corbeille.');}else undoArchive(arc.trashId); }
  function exportData(){const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),filaments:rolls},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='printpilot-filaments.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Export JSON créé.');}
  // LISTENER DIRECT permanent : il n'est jamais détruit lors d'un render().
+ document.addEventListener('click',e=>{
+  if(e.target.closest('#jj-audit-check-all'))document.querySelectorAll('.jj-filament-audit-check').forEach(x=>x.checked=true);
+  if(e.target.closest('#jj-audit-clear'))document.querySelectorAll('.jj-filament-audit-check').forEach(x=>x.checked=false);
+  if(e.target.closest('#jj-audit-preview'))filamentAuditApply();
+ });
  form.addEventListener('submit',saveRoll);
  // Clic sur le fond sombre : ferme seulement si le clic est en dehors du panneau.
  // Ne ferme pas lors d'un clic dans les champs, même quand le dialogue occupe tout l'écran.
@@ -2808,19 +2862,39 @@ document.addEventListener('DOMContentLoaded',schedule);schedule();
  });
  document.getElementById('today').textContent=new Intl.DateTimeFormat('fr-CA',{day:'numeric',month:'long',year:'numeric'}).format(new Date());
  // Interface volontairement limitée au jeu de données de l’atelier; pas de photos IndexedDB.
+
+ // JJ3D Data : rattrapage des HEURES historiques (aucun changement de stock, bobines ou factures).
+ window.addEventListener('message',event=>{
+   const frame=document.getElementById('jj90-data-frame');
+   if(event.origin!==location.origin || !frame || event.source!==frame.contentWindow)return;
+   const msg=event.data;if(!msg||msg.type!=='jj3d:time-backfill')return;
+   const reply=(ok,error='')=>frame.contentWindow?.postMessage({type:'jj3d:time-backfill-result',ok,error,entries:extras.timeBackfills||[]},location.origin);
+   const entries=Array.isArray(extras.timeBackfills)?extras.timeBackfills:[];
+   if(msg.action==='remove'){
+     const id=String(msg.id||'');const old=entries.find(x=>x.id===id);
+     if(!old)return reply(false,'Entrée introuvable.');
+     return reply(persistExtras({...extras,timeBackfills:entries.filter(x=>x.id!==id)}));
+   }
+   if(msg.action!=='add')return;
+   const date=String(msg.date||''),hours=Number(msg.hours),minutes=Number(msg.minutes),note=String(msg.note||'').trim().slice(0,180);
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||!Number.isInteger(hours)||hours<0||hours>10000||!Number.isInteger(minutes)||minutes<0||minutes>59||hours*60+minutes<1)return reply(false,'Date ou durée invalide.');
+   const record={id:'time-legacy-'+crypto.randomUUID(),date,minutes:hours*60+minutes,note,source:'historique-sans-date',createdAt:new Date().toISOString()};
+   const ok=persistExtras({...extras,timeBackfills:[...entries,record]});
+   reply(ok,ok?'':'Impossible de sauvegarder les heures.');
+ });
  window.PrintPilotCloudAdapter = {
-  exportState(){return {version:3,rolls:structuredClone(rolls),prints:structuredClone(prints),products:structuredClone(extras.products),hardware:structuredClone(extras.hardware),sales:structuredClone(extras.sales),...(offEntries().length?{nonCommercial:structuredClone(offEntries())}:{}),printers:structuredClone(extras.printers||[]),invoices:structuredClone(extras.invoices||[]),stockSlips:structuredClone(extras.stockSlips||[]),packingSlips:structuredClone(extras.packingSlips||[]),customOrders:structuredClone(extras.customOrders||[]),invoiceSettings:structuredClone(extras.invoiceSettings||{}),clientProfiles:structuredClone(extras.clientProfiles||[])};},
+  exportState(){return {version:3,rolls:structuredClone(rolls),prints:structuredClone(prints),products:structuredClone(extras.products),hardware:structuredClone(extras.hardware),sales:structuredClone(extras.sales),...(offEntries().length?{nonCommercial:structuredClone(offEntries())}:{}),printers:structuredClone(extras.printers||[]),invoices:structuredClone(extras.invoices||[]),stockSlips:structuredClone(extras.stockSlips||[]),packingSlips:structuredClone(extras.packingSlips||[]),customOrders:structuredClone(extras.customOrders||[]),invoiceSettings:structuredClone(extras.invoiceSettings||{}),clientProfiles:structuredClone(extras.clientProfiles||[]),filamentReconciliations:structuredClone(extras.filamentReconciliations||[]),timeBackfills:structuredClone(extras.timeBackfills||[])};},
   applyState(snapshot){
    if(!snapshot || !Array.isArray(snapshot.rolls) || !Array.isArray(snapshot.prints) || !Array.isArray(snapshot.products) || !Array.isArray(snapshot.hardware) || !Array.isArray(snapshot.sales)) throw Error('Sauvegarde cloud incomplète');
    if(!snapshot.rolls.every(rollOk)||!snapshot.prints.every(validPrint)) throw Error('Données de bobines ou impressions invalides');
    const oldState=localStorage.getItem(STATE_KEY),oldExtras=localStorage.getItem(EXTRA_KEY);
    try {
     const nextState=JSON.stringify({version:2,rolls:snapshot.rolls,prints:snapshot.prints});
-    const nextExtras=JSON.stringify({products:ensureShopIds(snapshot.products),hardware:snapshot.hardware,sales:snapshot.sales,nonCommercial:Array.isArray(snapshot.nonCommercial)?snapshot.nonCommercial:[],printers:Array.isArray(snapshot.printers)?snapshot.printers:[],invoices:Array.isArray(snapshot.invoices)?snapshot.invoices:[],stockSlips:Array.isArray(snapshot.stockSlips)?snapshot.stockSlips:(extras.stockSlips||[]),packingSlips:Array.isArray(snapshot.packingSlips)?snapshot.packingSlips:(extras.packingSlips||[]),customOrders:Array.isArray(snapshot.customOrders)?snapshot.customOrders:(extras.customOrders||[]),invoiceSettings:snapshot.invoiceSettings&&typeof snapshot.invoiceSettings==='object'?snapshot.invoiceSettings:{},clientProfiles:Array.isArray(snapshot.clientProfiles)?snapshot.clientProfiles:[]});
+    const nextExtras=JSON.stringify({products:ensureShopIds(snapshot.products),hardware:snapshot.hardware,sales:snapshot.sales,nonCommercial:Array.isArray(snapshot.nonCommercial)?snapshot.nonCommercial:[],printers:Array.isArray(snapshot.printers)?snapshot.printers:[],invoices:Array.isArray(snapshot.invoices)?snapshot.invoices:[],stockSlips:Array.isArray(snapshot.stockSlips)?snapshot.stockSlips:(extras.stockSlips||[]),packingSlips:Array.isArray(snapshot.packingSlips)?snapshot.packingSlips:(extras.packingSlips||[]),customOrders:Array.isArray(snapshot.customOrders)?snapshot.customOrders:(extras.customOrders||[]),invoiceSettings:snapshot.invoiceSettings&&typeof snapshot.invoiceSettings==='object'?snapshot.invoiceSettings:{},clientProfiles:Array.isArray(snapshot.clientProfiles)?snapshot.clientProfiles:[],filamentReconciliations:Array.isArray(snapshot.filamentReconciliations)?snapshot.filamentReconciliations:(extras.filamentReconciliations||[]),timeBackfills:Array.isArray(snapshot.timeBackfills)?snapshot.timeBackfills:(extras.timeBackfills||[])});
     localStorage.setItem(STATE_KEY,nextState);localStorage.setItem(EXTRA_KEY,nextExtras);
     if(localStorage.getItem(STATE_KEY)!==nextState || localStorage.getItem(EXTRA_KEY)!==nextExtras)throw Error('Écriture locale non confirmée');
    }catch(e){try{if(oldState===null)localStorage.removeItem(STATE_KEY);else localStorage.setItem(STATE_KEY,oldState);if(oldExtras===null)localStorage.removeItem(EXTRA_KEY);else localStorage.setItem(EXTRA_KEY,oldExtras);}catch(_){}throw e;}
-   rolls=snapshot.rolls.map(x=>({...x}));prints=snapshot.prints.map(x=>({...x}));extras={products:ensureShopIds(snapshot.products),hardware:snapshot.hardware,sales:snapshot.sales,nonCommercial:Array.isArray(snapshot.nonCommercial)?snapshot.nonCommercial:[],printers:Array.isArray(snapshot.printers)?snapshot.printers:[],invoices:Array.isArray(snapshot.invoices)?snapshot.invoices:[],stockSlips:Array.isArray(snapshot.stockSlips)?snapshot.stockSlips:(extras.stockSlips||[]),packingSlips:Array.isArray(snapshot.packingSlips)?snapshot.packingSlips:(extras.packingSlips||[]),customOrders:Array.isArray(snapshot.customOrders)?snapshot.customOrders:(extras.customOrders||[]),invoiceSettings:snapshot.invoiceSettings&&typeof snapshot.invoiceSettings==='object'?snapshot.invoiceSettings:{},clientProfiles:Array.isArray(snapshot.clientProfiles)?snapshot.clientProfiles:[]};
+   rolls=snapshot.rolls.map(x=>({...x}));prints=snapshot.prints.map(x=>({...x}));extras={products:ensureShopIds(snapshot.products),hardware:snapshot.hardware,sales:snapshot.sales,nonCommercial:Array.isArray(snapshot.nonCommercial)?snapshot.nonCommercial:[],printers:Array.isArray(snapshot.printers)?snapshot.printers:[],invoices:Array.isArray(snapshot.invoices)?snapshot.invoices:[],stockSlips:Array.isArray(snapshot.stockSlips)?snapshot.stockSlips:(extras.stockSlips||[]),packingSlips:Array.isArray(snapshot.packingSlips)?snapshot.packingSlips:(extras.packingSlips||[]),customOrders:Array.isArray(snapshot.customOrders)?snapshot.customOrders:(extras.customOrders||[]),invoiceSettings:snapshot.invoiceSettings&&typeof snapshot.invoiceSettings==='object'?snapshot.invoiceSettings:{},clientProfiles:Array.isArray(snapshot.clientProfiles)?snapshot.clientProfiles:[],filamentReconciliations:Array.isArray(snapshot.filamentReconciliations)?snapshot.filamentReconciliations:(extras.filamentReconciliations||[]),timeBackfills:Array.isArray(snapshot.timeBackfills)?snapshot.timeBackfills:(extras.timeBackfills||[])};
    search='';render();return true;
   },
   closeAllDialogs(){for(const d of document.querySelectorAll('dialog[open]'))d.close();}
