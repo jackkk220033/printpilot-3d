@@ -1,11 +1,11 @@
-# JJ3D v4.11.98 — Déplacement hors production / chargement fiable
+# JJ3D v4.11.99 — Restauration du dashboard classique
 
-- `index.html` contient le moteur `app.js` **intégré** : plus de risque d’un `index.html` en version 98 qui exécute un vieux `app.js` en cache.
-- `js/app.js` est conservé pour référence et autres usages, mais la page Atelier démarre depuis le moteur intégré.
-- Validation du transfert uniquement sur le stock disponible (`stock >= quantité`), même si `printed=0`.
-- Le menu inclut tout le catalogue actif, sans limite de numéro.
-- Les autres pages et le dashboard sont préservés.
+La page **Tableau de bord** (`#dashboard`) affiche de nouveau **l'ancien tableau de bord complet** avec ses sections Production, Produits et valeur du stock, Filaments, Ventes et les statistiques habituelles.
 
-## Déploiement
-Publier le contenu du ZIP **à la racine** du dépôt. Vérifier « Moteur v4.11.98 · code intégré » dans Hors production. Sans cette mention, le navigateur charge une ancienne page HTML.
-Ne pas supprimer les données Firebase ou les données du navigateur.
+**JJ3D Data** (`#jj3d-data`) reste la page séparée au style Jo, avec le menu de gauche.
+
+La logique **Hors production v4.11.98** est identique : aucun changement à ses calculs, à ses validations ou aux produits. Aucune donnée Firebase modifiée par la mise à jour.
+
+Le code de l'Atelier est intégré dans `index.html`, et sa copie `js/app.js` reste identique sur la fonction de dashboard. Publier tous les fichiers à la racine du dépôt GitHub Pages.
+
+Vérification : intégrité du ZIP, syntaxe de l'application extraite, présence du menu JJ3D Data et séparation des deux dashboards. Le rendu sur les données réelles Firebase n'est pas vérifié.
